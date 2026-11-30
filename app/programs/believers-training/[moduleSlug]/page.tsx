@@ -21,6 +21,9 @@ export default async function ModulePage({ params }: { params: Promise<{ moduleS
             <Link href={believersPath}>Believers Training</Link>
           </nav>
           <h1>Module {m.number} · {m.title}</h1>
+          <div className="videoslot"><div className="frame">
+            <iframe src={`https://www.youtube-nocookie.com/embed/${m.video}`} title={`${m.title} teaching video`} allow="encrypted-media; picture-in-picture" allowFullScreen />
+          </div></div>
           <p className="lesson-meta">
             <span className={`badge ${done ? "done" : "open"}`}>{done ? `Assessment submitted · ${score}/15` : "In progress"}</span>
             <span>{m.lessons.length - 1} lessons and a review · 15-question assessment</span>
@@ -31,7 +34,7 @@ export default async function ModulePage({ params }: { params: Promise<{ moduleS
               <strong>Your next action:</strong>{" "}
               {done
                 ? following ? `you have finished this module. Module ${following.number} is open.` : "you have finished all seven modules."
-                : `read the lessons in order, then submit all 15 answers in the assessment${following ? ` to unlock Module ${following.number}` : ""}.`}
+                : `watch the teaching video above, then read the lessons in order, then submit all 15 answers in the assessment${following ? ` to unlock Module ${following.number}` : ""}.`}
             </p>
             <div className="action-row">
               {done ? (
@@ -63,10 +66,7 @@ export default async function ModulePage({ params }: { params: Promise<{ moduleS
         </section>
 
         <section aria-labelledby="teaching-title">
-          <h2 id="teaching-title">Module teaching video</h2>
-          <div className="videoslot"><div className="frame">
-            <iframe src={`https://www.youtube-nocookie.com/embed/${m.video}`} title={m.title} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen />
-          </div></div>
+          <h2 id="teaching-title">Module audio</h2>
           {m.opening.map((t) => <details key={t.id}><summary>{t.title} audio</summary><BelieversAudio id={t.id} title={`${t.title} audio`} /></details>)}
           {m.closing.map((t) => <details key={t.id}><summary>{t.title} audio</summary><BelieversAudio id={t.id} title={`${t.title} audio`} /></details>)}
         </section>

@@ -3,14 +3,11 @@ import Link from "next/link";
 
 import { PROGRAMS } from "@/lib/programs";
 import { PRICING, getCurriculum } from "@/lib/curriculum";
-import { getRegistrationDeadline, isRegistrationOpen } from "@/lib/registration";
 
 export const metadata: Metadata = { title: "Tuition" };
-export const dynamic = "force-dynamic";
 
-export default async function PricingPage() {
+export default function PricingPage() {
   const { program, grading } = getCurriculum();
-  const registrationOpen = isRegistrationOpen(new Date(), await getRegistrationDeadline());
 
   return (
     <main className="shell" id="main-content" tabIndex={-1}>
@@ -47,18 +44,15 @@ export default async function PricingPage() {
             <h3 className="plan">One certificate</h3>
             <div className="amount">{PRICING.certificate.label}</div>
             <p className="blurb">Study all courses in one certificate. You can continue with another certificate later.</p>
-            {registrationOpen && <Link href="/enroll?plan=certificate" className="btn primary">Choose a certificate</Link>}
+            <Link href="/enroll?plan=certificate" className="btn primary">Single certificate enrollment</Link>
           </div>
           <div className="price">
             <h3 className="plan">Full program</h3>
             <div className="amount">{PRICING.advanced.label}</div>
             <p className="blurb">Study all {program.total_certificates} certificates, covering {program.total_courses} courses and {program.total_hours} program hours.</p>
-            {registrationOpen && <Link href="/enroll?plan=advanced" className="btn primary">Choose the full program</Link>}
+            <Link href="/enroll?plan=advanced" className="btn primary">Full program enrollment</Link>
           </div>
         </div>
-        {!registrationOpen && (
-          <p>Advanced Certificate enrollment is closed. <Link href="/programs/advanced-certificate">View the program</Link> or <a href={`mailto:${program.contact.email}`}>ask about the next intake</a>.</p>
-        )}
         <details className="prose">
           <summary>Assessment and graduation requirements</summary>
           <p>Pass each topic and course with a score of at least {grading.pass_mark}% to move on.</p>

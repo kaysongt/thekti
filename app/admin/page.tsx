@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import AdminNav from "@/components/AdminNav";
 import { currentStudent, isStaff } from "@/lib/auth";
 import { getCurriculum } from "@/lib/curriculum";
+import { BELIEVERS } from "@/lib/program-membership";
+import { getProgram, programOffer } from "@/lib/programs";
 import { db } from "@/lib/db";
 import { paymentEvidenceLabel } from "@/lib/registration-groups";
 import { staffLoginPath, STAFF_ACCESS_REQUIRED_PATH } from "@/lib/login-redirect";
@@ -96,17 +98,42 @@ const reminderMilestoneLabels: Record<string, string> = {
   started: "Opening-day reminder",
 };
 
+const rowsPerPage = 12;
+
+function listingPage(value: string | undefined, count: number) {
+  const total = Math.max(1, Math.ceil(count / rowsPerPage));
+  const requested = Number(value);
+  const current = Number.isSafeInteger(requested) ? Math.min(total, Math.max(1, requested)) : 1;
+  const start = (current - 1) * rowsPerPage;
+  return { current, total, start, end: start + rowsPerPage };
+}
+
+function PageLinks({ label, page, href }: {
+  label: string;
+  page: ReturnType<typeof listingPage>;
+  href: (page: number) => string;
+}) {
+  if (page.total === 1) return null;
+  return (
+    <nav className="admin-pagination" aria-label={label}>
+      {page.current > 1 && <Link className="btn quiet sm" href={href(page.current - 1)}>Previous</Link>}
+      <span>Page {page.current} of {page.total}</span>
+      {page.current < page.total && <Link className="btn quiet sm" href={href(page.current + 1)}>Next</Link>}
+    </nav>
+  );
+}
+
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ reset?: string; role?: string; q?: string; status?: string }>;
+  searchParams: Promise<{ reset?: string; role?: string; q?: string; status?: string; page?: string; account?: string; accountPage?: string }>;
 }) {
   const staff = await currentStudent();
   if (!staff) redirect(staffLoginPath("/admin"));
   if (!isStaff(staff)) redirect(STAFF_ACCESS_REQUIRED_PATH);
 
   const isAdministrator = staff.role === "admin";
-  const { reset, role, q, status } = await searchParams;
+  const { reset, role, q, status, page, account, accountPage } = await searchParams;
   const query = (q ?? "").trim();
   const activeStatus = REGISTRATION_FILTERS.some((f) => f.key === status) ? status! : "all";
   const resetMessage = reset ? resetMessages[reset] : null;
@@ -124,6 +151,11 @@ export default async function AdminPage({
   const moduleNames = new Map(
     getCurriculum().modules.map((module) => [module.slug, module.short_title])
   );
+  function programTitle(product: string) {
+    if (product === "advanced") return getProgram("advanced").title;
+    if (product === BELIEVERS) return getProgram("believers").title;
+    return programOffer(product)?.title ?? moduleNames.get(product) ?? product;
+  }
   const enrollmentIds = registrations.map((enrollment) => enrollment.id);
   const [paymentAttempts, paymentReminders] = await Promise.all([
     listLatestStripePaymentAttempts(enrollmentIds),
@@ -151,6 +183,25 @@ export default async function AdminPage({
       matchesQuery([enrollment.student.fullName, enrollment.student.email, enrollment.student.country], query)
     );
   });
+  const accountQuery = (account ?? "").trim();
+  const visibleAccounts = students.filter((student) =>
+    matchesQuery([student.fullName, student.email, student.role], accountQuery)
+  );
+  const registrationPage = listingPage(page, visibleRegistrations.length);
+  const peoplePage = listingPage(accountPage, visibleAccounts.length);
+
+  function listingUrl(section: "registrations" | "students", pageNumber: number, status = activeStatus) {
+    const params = new URLSearchParams();
+    if (query) params.set("q", query);
+    if (status !== "all") params.set("status", status);
+    if (accountQuery) params.set("account", accountQuery);
+    const registrationNumber = section === "registrations" ? pageNumber : registrationPage.current;
+    const peopleNumber = section === "students" ? pageNumber : peoplePage.current;
+    if (section === "registrations" || registrationNumber > 1) params.set("page", String(registrationNumber));
+    if (section === "students" || peopleNumber > 1) params.set("accountPage", String(peopleNumber));
+    return `/admin${params.size ? `?${params}` : ""}#${section}`;
+  }
+
   const filtered = activeStatus !== "all" || query !== "";
 
   // Money, which the card list alone never added up. It matters more now that a
@@ -185,279 +236,254 @@ export default async function AdminPage({
   return (
     <main className="shell admin-shell" id="main-content" tabIndex={-1}>
       <header className="pagehead">
-        <div className="eyebrow">KingsWord team</div>
         <h1>Staff operations</h1>
-        <p className="deck">
-          Review scholarship requests and registrations, activate verified payments, grade
-          submitted work, and moderate engagement.
-        </p>
       </header>
 
       <AdminNav pendingScholarshipCount={pendingScholarships} pendingGradingCount={assessments.length} />
 
-      <div className="admin-overview-grid">
-        <Link className="admin-overview-card" href="/admin/scholarships?status=pending"><span>Scholarships to review</span><strong>{pendingScholarships}</strong><small>Review financial assistance →</small></Link>
-        <Link className="admin-overview-card" href="/admin/grading"><span>Academic operations</span><strong>{assessments.length} to grade</strong><small>Open assessment grading →</small></Link>
-        <Link className="admin-overview-card" href="/admin/settings"><span>People & permissions</span><strong>Admin settings</strong><small>Find accounts and manage access →</small></Link>
-      </div>
+      <nav className="admin-overview-grid" id="assessments" aria-label="Grading and scholarships" style={{ scrollMarginTop: 90 }}>
+        <Link className="admin-overview-card" href="/admin/grading">
+          <strong>Grading queue</strong>
+          <small>{assessments.length} awaiting review</small>
+        </Link>
+        <Link className="admin-overview-card" href="/admin/grading/results">
+          <strong>Completed grades</strong>
+          <small>Find scores and instructor feedback</small>
+        </Link>
+        <Link className="admin-overview-card" href="/admin/scholarships?status=pending">
+          <strong>Scholarships</strong>
+          <small>{pendingScholarships} awaiting review</small>
+        </Link>
+      </nav>
 
       <section className="admin-section" id="registrations" style={{ scrollMarginTop: 90 }}>
         <div className="admin-section-head admin-export-head">
           <div>
             <h2>Student registrations</h2>
-            <p>Everyone who has registered through the website, newest first.</p>
+            <p>Enrollments, newest first. <Link href="/admin/registrations">View registration groups</Link></p>
           </div>
           <a className="btn" href="/admin/registrations/export">
-            Download all registrations (CSV)
+            Export all accounts (CSV)
           </a>
         </div>
-        <p className="admin-form-note">
-          Export all {students.length} accounts, including unpaid registrations and accounts without an enrollment.
-          One row per person, regardless of the filters below. Opens in Excel or Google Sheets.
-          Enrollment status does not necessarily mean tuition has been paid.
-          {" "}<Link href="/admin/registrations">View registration groups →</Link>
-        </p>
-        <div className="admin-money-summary" aria-label="Tuition totals">
-          <div>
-            <dt>Activated tuition value</dt>
-            <dd>{tuition(money.collectedMinor / 100, "USD")}</dd>
-            <small>After scholarships and discounts; not a bank reconciliation</small>
-          </div>
-          <div>
-            <dt>Scholarships & discounts</dt>
-            <dd>{tuition(money.discountedMinor / 100, "USD")}</dd>
-            <small>
-              {money.freeSeats} {money.freeSeats === 1 ? "seat" : "seats"} fully free
-            </small>
-          </div>
-          <div>
-            <dt>Outstanding</dt>
-            <dd>{tuition(money.outstandingMinor / 100, "USD")}</dd>
-            <small>Reserved but not yet paid</small>
-          </div>
-        </div>
-        {promotionRows.length ? (
-          <div className="admin-promo-usage" aria-label="Promotion code use">
-            <span className="admin-promo-label">Codes redeemed</span>
-            {promotionRows.map(([code, count]) => (
-              <span className="admin-promo-chip" key={code}>
-                <strong>{code}</strong> &times;{count}
-              </span>
-            ))}
-          </div>
-        ) : null}
-        <div className="admin-registration-summary" aria-label="Filter registrations">
-          {REGISTRATION_FILTERS.map((filter) => {
-            const count =
-              filter.key === "all"
-                ? registrations.length
-                : filter.key === "pending"
-                  ? registrationCounts.pending
-                  : filter.key === "active"
-                    ? registrationCounts.active
-                    : filter.key === "review"
-                      ? registrationCounts.stripeReview
-                      : registrationCounts.suspended;
-            const params = new URLSearchParams();
-            if (filter.key !== "all") params.set("status", filter.key);
-            if (query) params.set("q", query);
-            const href = `/admin${params.size ? `?${params}` : ""}#registrations`;
-            return (
-              <Link
-                key={filter.key}
-                href={href}
-                className={filter.key === activeStatus ? "is-active" : undefined}
-                aria-current={filter.key === activeStatus ? "true" : undefined}
-              >
-                <strong>{count}</strong> {filter.label}
-              </Link>
-            );
-          })}
-        </div>
-
-        <form className="admin-search" method="get" action="/admin" role="search">
-          {activeStatus !== "all" ? <input type="hidden" name="status" value={activeStatus} /> : null}
-          <label className="sr-only" htmlFor="registrant-search">
-            Search registrants by name, email, or country
-          </label>
-          <input
-            id="registrant-search"
-            name="q"
-            type="search"
-            defaultValue={query}
-            placeholder="Search name, email, or country"
-          />
-          <button type="submit" className="btn quiet sm">
-            Search
-          </button>
-          {filtered ? (
-            <Link href="/admin#registrations" className="admin-search-clear">
-              Clear
-            </Link>
-          ) : null}
-        </form>
-
-        {filtered ? (
-          <p className="admin-filter-note">
-            Showing {visibleRegistrations.length} of {registrations.length}
-            {query ? ` matching "${query}"` : ""}
-            {activeStatus !== "all"
-              ? ` in ${REGISTRATION_FILTERS.find((f) => f.key === activeStatus)?.label.toLowerCase()}`
-              : ""}
-            .
-          </p>
-        ) : null}
-        {visibleRegistrations.length ? (
-          <div className="admin-list">
-            {visibleRegistrations.map((enrollment) => {
-              const paymentAttempt = paymentAttempts.get(enrollment.id);
-              const paymentReminder = paymentReminders.get(enrollment.id);
+        <details className="learning-course" open={page !== undefined || q !== undefined || status !== undefined}>
+          <summary>Find a registration or manage payments ({registrations.length})</summary>
+          <details className="learning-course">
+            <summary>Tuition totals and promotion codes</summary>
+            <dl className="admin-money-summary" aria-label="Tuition totals">
+              <div>
+                <dt>Activated tuition value</dt>
+                <dd>{tuition(money.collectedMinor / 100, "USD")}</dd>
+                <small>After scholarships and discounts. Confirm receipts against bank records.</small>
+              </div>
+              <div>
+                <dt>Scholarships & discounts</dt>
+                <dd>{tuition(money.discountedMinor / 100, "USD")}</dd>
+                <small>
+                  {money.freeSeats} {money.freeSeats === 1 ? "seat" : "seats"} fully free
+                </small>
+              </div>
+              <div>
+                <dt>Outstanding</dt>
+                <dd>{tuition(money.outstandingMinor / 100, "USD")}</dd>
+                <small>Reserved but not yet paid</small>
+              </div>
+            </dl>
+            {promotionRows.length ? (
+              <div className="admin-promo-usage" aria-label="Promotion code use">
+                <span className="admin-promo-label">Codes redeemed</span>
+                {promotionRows.map(([code, count]) => (
+                  <span className="admin-promo-chip" key={code}>
+                    <strong>{code}</strong> &times;{count}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+          </details>
+          <div className="admin-registration-summary" aria-label="Filter registrations">
+            {REGISTRATION_FILTERS.map((filter) => {
+              const count =
+                filter.key === "all"
+                  ? registrations.length
+                  : filter.key === "pending"
+                    ? registrationCounts.pending
+                    : filter.key === "active"
+                      ? registrationCounts.active
+                      : filter.key === "review"
+                        ? registrationCounts.stripeReview
+                        : registrationCounts.suspended;
               return (
-              <article className="admin-card admin-registration-card" key={enrollment.id}>
-                <div className="admin-registration-person">
-                  <div className="admin-registration-title">
-                    <strong>{enrollment.student.fullName}</strong>
-                    <span
-                      className={`registration-status ${
-                        enrollment.accessSuspendedAt ? "suspended" : enrollment.status
-                      }`}
-                    >
-                      {enrollment.accessSuspendedAt
-                        ? "Access suspended"
-                        : enrollment.status === "pending"
-                          ? "Awaiting payment"
-                          : enrollment.status}
-                    </span>
-                  </div>
-                  <p>
-                    <a href={`mailto:${enrollment.student.email}`}>{enrollment.student.email}</a>
-                    <span aria-hidden="true"> &middot; </span>
-                    {enrollment.student.country}
-                  </p>
-                  <dl className="admin-registration-meta">
-                    <div>
-                      <dt>Registration</dt>
-                      <dd>
-                        <time dateTime={enrollment.createdAt}>
-                          {registrationDate.format(new Date(enrollment.createdAt))}
-                        </time>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Plan</dt>
-                      <dd>
-                        {enrollment.plan === "advanced" ? "Full program" : "Single certificate"}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Program</dt>
-                      <dd>
-                        {enrollment.product === "advanced"
-                          ? "All five certificates"
-                          : moduleNames.get(enrollment.product) ?? enrollment.product}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Tuition</dt>
-                      <dd>{tuition(enrollment.amount, enrollment.currency)}</dd>
-                    </div>
-                    {paymentAttempt?.discountAmountMinor ? (
-                      <div>
-                        <dt>Promotion</dt>
-                        <dd>
-                          &minus;{tuition(paymentAttempt.discountAmountMinor / 100, enrollment.currency)}
-                          {paymentAttempt.promotionCode ? ` · ${paymentAttempt.promotionCode}` : ""}
-                        </dd>
-                      </div>
-                    ) : null}
-                    <div>
-                      <dt>Online payment</dt>
-                      <dd>
-                        {paymentAttempt
-                          ? paymentEvidenceLabel({ ...paymentAttempt, currency: enrollment.currency })
-                          : "No Stripe attempt"}
-                      </dd>
-                    </div>
-                  </dl>
-                </div>
-                {enrollment.status === "pending" ? (
-                  <div className="admin-payment-column">
-                    {paymentAttempt ? (
-                      <div className={`admin-stripe-state${paymentAttempt.needsReview ? " review" : ""}`}>
-                        <span>{paymentEvidenceLabel({ ...paymentAttempt, currency: enrollment.currency })}</span>
-                        {paymentAttempt.needsReview ? (
-                          <small>{paymentAttempt.reviewReason ?? "Staff review required."}</small>
-                        ) : null}
-                      </div>
-                    ) : null}
-                    {paymentReminder ? (
-                      <div className={`admin-reminder-state ${paymentReminder.status}`}>
-                        <span>{reminderStatusLabels[paymentReminder.status]}</span>
-                        <small>
-                          {reminderMilestoneLabels[paymentReminder.milestone] ?? paymentReminder.milestone}
-                          {paymentReminder.sentAt
-                            ? ` · ${registrationDate.format(new Date(paymentReminder.sentAt))}`
-                            : paymentReminder.status === "failed"
-                              ? ` · ${paymentReminder.attempts} attempts`
-                              : ""}
-                        </small>
-                      </div>
-                    ) : null}
-                    <form action={activateEnrollment} className="admin-inline-form">
-                      <input type="hidden" name="enrollmentId" value={enrollment.id} />
-                      <label>
-                        Bank payment or invoice reference
-                        <input name="paymentReference" required minLength={3} maxLength={120} />
-                      </label>
-                      <button className="btn primary" type="submit">Activate manual payment</button>
-                    </form>
-                  </div>
-                ) : (
-                  <div className="admin-registration-payment">
-                    <span>
-                      {enrollment.status === "active" ? "Access activated" : "Enrollment closed"}
-                    </span>
-                    <strong>{enrollment.providerRef ?? "No payment reference recorded"}</strong>
-                    {enrollment.provider ? <small>Recorded via {enrollment.provider}</small> : null}
-                    {paymentAttempt ? (
-                      <small>
-                        Stripe: {paymentEvidenceLabel({ ...paymentAttempt, currency: enrollment.currency })}
-                        {paymentAttempt.needsReview
-                          ? ` · ${paymentAttempt.reviewReason ?? "Staff review required."}`
-                          : ""}
-                      </small>
-                    ) : null}
-                  </div>
-                )}
-              </article>
+                <Link
+                  key={filter.key}
+                  href={listingUrl("registrations", 1, filter.key)}
+                  className={filter.key === activeStatus ? "is-active" : undefined}
+                  aria-current={filter.key === activeStatus ? "true" : undefined}
+                >
+                  <strong>{count}</strong> {filter.label}
+                </Link>
               );
             })}
           </div>
-        ) : (
-          <p className="admin-empty">
-            {filtered ? "No registrant matches this filter." : "No student has registered yet."}
-          </p>
-        )}
+
+          <form className="admin-search" method="get" action="/admin#registrations" role="search" aria-label="Registrations">
+            {accountQuery && <input type="hidden" name="account" value={accountQuery} />}
+            {peoplePage.current > 1 && <input type="hidden" name="accountPage" value={peoplePage.current} />}
+            {activeStatus !== "all" ? <input type="hidden" name="status" value={activeStatus} /> : null}
+            <label className="sr-only" htmlFor="registrant-search">
+              Search registrants by name, email, or country
+            </label>
+            <input
+              id="registrant-search"
+              name="q"
+              type="search"
+              defaultValue={query}
+              placeholder="Search name, email, or country"
+            />
+            <button type="submit" className="btn quiet sm">
+              Search
+            </button>
+            {filtered ? (
+              <Link href="/admin?page=1#registrations" className="admin-search-clear">
+                Clear
+              </Link>
+            ) : null}
+          </form>
+
+          {filtered ? (
+            <p className="admin-filter-note">
+              {visibleRegistrations.length} of {registrations.length} registrations
+              {query ? ` matching "${query}"` : ""}
+              {activeStatus !== "all"
+                ? ` in ${REGISTRATION_FILTERS.find((f) => f.key === activeStatus)?.label.toLowerCase()}`
+                : ""}
+              .
+            </p>
+          ) : null}
+          {visibleRegistrations.length ? (
+            <div className="admin-list">
+              {visibleRegistrations.slice(registrationPage.start, registrationPage.end).map((enrollment) => {
+                const paymentAttempt = paymentAttempts.get(enrollment.id);
+                const paymentReminder = paymentReminders.get(enrollment.id);
+                return (
+                  <details className="learning-course" key={enrollment.id}>
+                    <summary>
+                      {enrollment.student.fullName} · {programTitle(enrollment.product)}
+                      <span>
+                        {enrollment.accessSuspendedAt ? "Access suspended" : enrollment.status === "pending" ? "Awaiting payment" : enrollment.status}
+                        {paymentAttempt?.needsReview && " · Payment review required"}
+                      </span>
+                    </summary>
+                    <div className="admin-card admin-registration-card">
+                      <div className="admin-registration-person">
+                        <p>
+                          <a href={`mailto:${enrollment.student.email}`}>{enrollment.student.email}</a>
+                          <span aria-hidden="true"> &middot; </span>
+                          {enrollment.student.country}
+                        </p>
+                        <dl className="admin-registration-meta">
+                          <div>
+                            <dt>Registration</dt>
+                            <dd>
+                              <time dateTime={enrollment.createdAt}>
+                                {registrationDate.format(new Date(enrollment.createdAt))}
+                              </time>
+                            </dd>
+                          </div>
+                          {enrollment.plan === "advanced" && (
+                            <div>
+                              <dt>Plan</dt>
+                              <dd>Full program · all five certificates</dd>
+                            </div>
+                          )}
+                          <div>
+                            <dt>Tuition</dt>
+                            <dd>{tuition(enrollment.amount, enrollment.currency)}</dd>
+                          </div>
+                          {paymentAttempt?.discountAmountMinor ? (
+                            <div>
+                              <dt>Promotion</dt>
+                              <dd>
+                                &minus;{tuition(paymentAttempt.discountAmountMinor / 100, enrollment.currency)}
+                                {paymentAttempt.promotionCode ? ` · ${paymentAttempt.promotionCode}` : ""}
+                              </dd>
+                            </div>
+                          ) : null}
+                          <div>
+                            <dt>Online payment</dt>
+                            <dd>
+                              {paymentAttempt
+                                ? paymentEvidenceLabel({ ...paymentAttempt, currency: enrollment.currency })
+                                : "No Stripe attempt"}
+                            </dd>
+                          </div>
+                        </dl>
+                      </div>
+                      {enrollment.status === "pending" ? (
+                        <div className="admin-payment-column">
+                          {paymentAttempt ? (
+                            <div className={`admin-stripe-state${paymentAttempt.needsReview ? " review" : ""}`}>
+                              <span>{paymentEvidenceLabel({ ...paymentAttempt, currency: enrollment.currency })}</span>
+                              {paymentAttempt.needsReview ? (
+                                <small>{paymentAttempt.reviewReason ?? "Staff review required."}</small>
+                              ) : null}
+                            </div>
+                          ) : null}
+                          {paymentReminder ? (
+                            <div className={`admin-reminder-state ${paymentReminder.status}`}>
+                              <span>{reminderStatusLabels[paymentReminder.status]}</span>
+                              <small>
+                                {reminderMilestoneLabels[paymentReminder.milestone] ?? paymentReminder.milestone}
+                                {paymentReminder.sentAt
+                                  ? ` · ${registrationDate.format(new Date(paymentReminder.sentAt))}`
+                                  : paymentReminder.status === "failed"
+                                    ? ` · ${paymentReminder.attempts} attempts`
+                                    : ""}
+                              </small>
+                            </div>
+                          ) : null}
+                          <form action={activateEnrollment} className="admin-inline-form">
+                            <input type="hidden" name="enrollmentId" value={enrollment.id} />
+                            <label>
+                              Bank payment or invoice reference
+                              <input name="paymentReference" required minLength={3} maxLength={120} />
+                            </label>
+                            <button className="btn primary" type="submit">Activate manual payment</button>
+                          </form>
+                        </div>
+                      ) : (
+                        <div className="admin-registration-payment">
+                          <span>
+                            {enrollment.status === "active" ? "Access activated" : "Enrollment closed"}
+                          </span>
+                          <strong>{enrollment.providerRef ?? "No payment reference recorded"}</strong>
+                          {enrollment.provider ? <small>Recorded via {enrollment.provider}</small> : null}
+                          {paymentAttempt ? (
+                            <small>
+                              Stripe: {paymentEvidenceLabel({ ...paymentAttempt, currency: enrollment.currency })}
+                              {paymentAttempt.needsReview
+                                ? ` · ${paymentAttempt.reviewReason ?? "Staff review required."}`
+                                : ""}
+                            </small>
+                          ) : null}
+                        </div>
+                      )}
+                    </div>
+                  </details>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="admin-empty">
+              {filtered ? "No registrant matches this filter." : "No student has registered yet."}
+            </p>
+          )}
+          <PageLinks label="Registration pages" page={registrationPage} href={(n) => listingUrl("registrations", n)} />
+        </details>
       </section>
 
-      <section className="admin-section">
-        <div className="admin-section-head">
-          <h2 id="assessments" style={{ scrollMarginTop: 90 }}>Assessments awaiting review</h2>
-          <span>{assessments.length}</span>
-        </div>
-        {assessments.length ? (
-          <p className="admin-form-note">
-            {assessments.length} written {assessments.length === 1 ? "assessment is" : "assessments are"} waiting.{" "}
-            <Link className="btn primary sm" href="/admin/grading">Open the grading screen</Link>
-          </p>
-        ) : <p className="admin-empty">No written assessment is waiting for review.</p>}
-      </section>
-
-      <section className="admin-section">
-        <div className="admin-section-head">
-          <h2>Community moderation</h2>
-          <span>{posts.length}</span>
-        </div>
+      <details className="learning-course">
+        <summary>Community moderation ({posts.length} recent posts)</summary>
+        {!posts.length && <p className="admin-empty">No recent posts to review.</p>}
         <div className="admin-list">
           {posts.map((post) => (
             <article className="admin-card" key={post.id}>
@@ -479,26 +505,22 @@ export default async function AdminPage({
             </article>
           ))}
         </div>
-      </section>
+      </details>
 
-      {/*
-        * Who can reach this page at all. Read from the student table rather
-        * than from enrolments, because an administrator created by
-        * `npm run admin:create` never enrols and would otherwise be invisible
-        * on the one screen meant to show who holds access.
-        */}
-      <section className="admin-section" id="students" style={{ scrollMarginTop: 90 }}>
-        <div className="admin-section-head">
-          <div>
-            <h2>Everyone enrolled</h2>
-            <p>
-              Every account on the course. Setting a password here replaces the old one
-              immediately — hand the new one to the student yourself.
-            </p>
-          </div>
-          <span>{students.length}</span>
-        </div>
-
+      <details className="learning-course" id="students" style={{ scrollMarginTop: 90 }} open={Boolean(resetMessage || roleMessage) || account !== undefined || accountPage !== undefined}>
+        <summary>Account directory ({students.length})</summary>
+        <form method="get" action="/admin#students" className="admin-search" role="search" aria-label="Accounts">
+          {query && <input type="hidden" name="q" value={query} />}
+          {activeStatus !== "all" && <input type="hidden" name="status" value={activeStatus} />}
+          {registrationPage.current > 1 && <input type="hidden" name="page" value={registrationPage.current} />}
+          <label className="sr-only" htmlFor="account-search">Find an account by name, email or role</label>
+          <input id="account-search" type="search" name="account" defaultValue={accountQuery} placeholder="Search name, email or role" />
+          <button type="submit" className="btn quiet sm">Search accounts</button>
+        </form>
+        <p className="admin-form-note">
+          <Link href="/admin/settings">Account settings</Link>
+          {isAdministrator && " · A password reset takes effect immediately. Share the new password directly with the student."}
+        </p>
         {resetMessage ? (
           <div className={`notice ${resetMessage.tone}`} role="status">
             {resetMessage.text}
@@ -511,9 +533,9 @@ export default async function AdminPage({
           </div>
         ) : null}
 
-        {students.length ? (
+        {visibleAccounts.length ? (
           <div className="admin-student-list">
-            {students.map((person) => (
+            {visibleAccounts.slice(peoplePage.start, peoplePage.end).map((person) => (
               <article className="admin-student-row" key={person.id}>
                 <div className="admin-student-identity">
                   <strong>{person.fullName}</strong>
@@ -551,11 +573,11 @@ export default async function AdminPage({
                     <input
                       id={`pw-${person.id}`}
                       name="newPassword"
-                      type="text"
+                      type="password"
                       placeholder="New password (10+ characters)"
                       minLength={10}
                       maxLength={200}
-                      autoComplete="off"
+                      autoComplete="new-password"
                       required
                     />
                     <button type="submit" className="btn quiet sm">
@@ -567,18 +589,13 @@ export default async function AdminPage({
             ))}
           </div>
         ) : (
-          <p className="admin-empty">No accounts yet.</p>
+          <p className="admin-empty">{accountQuery ? "No accounts match your search." : "No accounts yet."}</p>
         )}
-      </section>
+        <PageLinks label="Account pages" page={peoplePage} href={(n) => listingUrl("students", n)} />
+      </details>
 
-      <section className="admin-section">
-        <div className="admin-section-head">
-          <div>
-            <h2>Team access</h2>
-            <p>Accounts that can open this page. Set access levels in the roster above.</p>
-          </div>
-          <span>{team.length}</span>
-        </div>
+      <details className="learning-course">
+        <summary>Team access ({team.length})</summary>
         {team.length ? (
           <div className="admin-team-list">
             {team.map((member) => (
@@ -594,7 +611,7 @@ export default async function AdminPage({
         ) : (
           <p className="admin-empty">No staff or administrator account exists yet.</p>
         )}
-      </section>
+      </details>
     </main>
   );
 }

@@ -16,9 +16,6 @@ export default async function LessonPage({ params }: { params: Promise<{ moduleS
   const next = m.lessons[index + 1];
   const isReview = index === m.lessons.length - 1;
   const position = isReview ? "Module review" : `Lesson ${index + 1} of ${m.lessons.length - 1}`;
-  const nextAction = next
-    ? <>read this lesson, then continue to <Link href={`${path}/${next.slug}`}>{next.title}</Link>.</>
-    : <>read this review, then take the <Link href={`${path}/assessment`}>Module {m.number} assessment</Link>. Submit all 15 answers to unlock the next module.</>;
 
   return (
     <main className="shell" id="main-content" tabIndex={-1}>
@@ -31,7 +28,6 @@ export default async function LessonPage({ params }: { params: Promise<{ moduleS
           </nav>
           <h1>{lesson.title}</h1>
           <p className="lesson-meta"><span className="num">{position}</span></p>
-          <p className="lesson-next"><strong>Your next action:</strong> {nextAction}</p>
         </header>
         {lesson.audio ? (
           <section aria-labelledby="audio-title" className="lesson-audio">

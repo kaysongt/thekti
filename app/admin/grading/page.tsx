@@ -46,11 +46,10 @@ export default async function GradingPage({
     <main className="shell admin-shell grading-shell" id="main-content" tabIndex={-1}>
       <header className="pagehead">
         <h1>Assessment grading</h1>
-        <p className="deck">Section A is marked automatically out of 40. Read the written work, award up to 60 points, and leave feedback. The student sees the total and your feedback as soon as you record it.</p>
+        <p className="deck">{queue.length === 0 ? "All submitted papers have been marked." : `Written work awaiting review: ${queue.length}.`}</p>
+        <Link className="btn quiet" href="/admin/grading/results">View completed grades <Icon name="arrow-right" /></Link>
       </header>
       <AdminNav pendingScholarshipCount={pendingScholarships} pendingGradingCount={queue.length} />
-
-      <p className="action-row"><Link className="btn primary" href="/admin/grading/results">View completed grades</Link></p>
 
       {error && errors[error] ? <div className="notice bad" role="alert">{errors[error]}</div> : null}
       {justGraded && justGraded.status === "graded" && !error ? (
@@ -60,39 +59,35 @@ export default async function GradingPage({
             <strong>Grade recorded for {justGraded.student.fullName} · {gradedCourse?.course.code ?? justGraded.courseSlug.toUpperCase()}</strong>
             <p>
               Section A {justGraded.sectionAPoints}/40 + written {justGraded.writtenPoints}/60 = <strong>{justGraded.totalScore}/100</strong>,{" "}
-              {(justGraded.totalScore ?? 0) >= grading.pass_mark ? "a pass" : `below the ${grading.pass_mark}% pass mark`}. Their result and feedback now show on My studies and the course assessment page.
+              {(justGraded.totalScore ?? 0) >= grading.pass_mark ? "a pass" : `below the ${grading.pass_mark}% pass mark`}. The student can now see this grade and feedback in My studies.
             </p>
-            {next ? <Link className="btn primary sm" href={`/admin/grading?id=${next.id}`}>Grade the next paper <Icon name="arrow-right" className="arrow" /></Link> : <p>The queue is clear.</p>}
+            {next ? <Link className="btn primary sm" href={`/admin/grading?id=${next.id}#paper`}>Grade the next paper <Icon name="arrow-right" className="arrow" /></Link> : null}
           </div>
         </div>
       ) : null}
 
-      <div className="grading-layout">
+      {queue.length > 0 && <div className="grading-layout">
         <nav className="grading-queue" aria-labelledby="queue-title">
-          <h2 id="queue-title">Waiting for grading <span className="badge review">{queue.length}</span></h2>
-          {queue.length ? (
-            <ol>
+          <h2 id="queue-title">Waiting for grading</h2>
+          <ol>
               {queue.map((item) => {
                 const found = findCourse(item.courseSlug);
                 const current = item.id === selected?.id;
                 return (
                   <li key={item.id}>
-                    <Link href={`/admin/grading?id=${item.id}`} aria-current={current ? "true" : undefined} className={current ? "is-current" : undefined}>
+                    <Link href={`/admin/grading?id=${item.id}#paper`} aria-current={current ? "true" : undefined} className={current ? "is-current" : undefined}>
                       <strong>{item.student.fullName}</strong>
                       <span>{found?.course.code ?? item.courseSlug.toUpperCase()} · {found?.course.title ?? ""}</span>
-                      <small>Submitted {when(item.updatedAt)} · Section A {item.sectionAPoints}/40</small>
+                      <small>{when(item.updatedAt)}</small>
                     </Link>
                   </li>
                 );
               })}
-            </ol>
-          ) : (
-            <p className="hint">No written assessment is waiting for review.</p>
-          )}
+          </ol>
         </nav>
 
         {selected ? (
-          <article className="grading-paper" aria-labelledby="paper-title">
+          <article id="paper" className="grading-paper" aria-labelledby="paper-title">
             <header className="grading-paper-head">
               <div>
                 <p className="grading-course">{course ? `${course.course.code} · ${course.course.title} · Module ${course.module.numeral}, ${course.module.short_title}` : selected.courseSlug.toUpperCase()}</p>
@@ -111,12 +106,12 @@ export default async function GradingPage({
                 {selected.writtenResponse?.trim() ? selected.writtenResponse : "No written response was submitted."}
               </div>
             </section>
-            <GradeForm submissionId={selected.id} sectionAPoints={selected.sectionAPoints} passMark={grading.pass_mark} studentName={selected.student.fullName.split(/\s+/)[0]} />
+            <GradeForm key={selected.id} submissionId={selected.id} sectionAPoints={selected.sectionAPoints} passMark={grading.pass_mark} studentName={selected.student.fullName.split(/\s+/)[0]} />
           </article>
         ) : !justGraded ? (
           <p className="grading-empty">Choose a paper from the queue.</p>
         ) : null}
-      </div>
+      </div>}
     </main>
   );
 }

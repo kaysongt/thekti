@@ -7,7 +7,6 @@ import Icon from "@/components/Icon";
 import { currentStudent } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { currentAdvancedEnrollments } from "@/lib/program-membership";
-import { getProgram } from "@/lib/programs";
 import {
   PRICING,
   getCurriculum,
@@ -17,24 +16,6 @@ import {
 export const metadata = { title: "Advanced Certificate in Biblical Studies" };
 
 export const dynamic = "force-dynamic";
-
-const STUDY_STEPS = [
-  {
-    number: "01",
-    title: "Choose your path",
-    copy: "Reserve your place, choose your certificate path, and begin when its scheduled study window opens.",
-  },
-  {
-    number: "02",
-    title: "Study with a rhythm",
-    copy: "Move through structured topics, customized textbooks, and online resources at the pace that fits your life.",
-  },
-  {
-    number: "03",
-    title: "Demonstrate your learning",
-    copy: "Pass each topic quiz and course assessment at 80% before moving forward with confidence.",
-  },
-];
 
 type FacultyRosterMember = {
   name: string;
@@ -88,7 +69,6 @@ const FACULTY_ROSTER: readonly FacultyRosterMember[] = [
 export default async function AdvancedCertificatePage() {
   const registrationDeadline = await getRegistrationDeadline();
   const registrationOpen = isRegistrationOpen(new Date(), registrationDeadline);
-  const summary = getProgram("advanced");
   const student = await currentStudent();
   const enrolled = Boolean(student && currentAdvancedEnrollments(await db.getEnrollmentsForStudent(student.id)).length);
   const { program, grading } = getCurriculum();
@@ -112,11 +92,7 @@ export default async function AdvancedCertificatePage() {
               <span className={`badge ${registrationOpen ? "open" : "intake"}`}>{registrationOpen ? "Registration open" : "Registration closed"}</span>
               <span>{program.total_hours} program hours · {program.total_certificates} certificates · {program.total_courses} courses</span>
             </div>
-            <dl className="program-facts on-navy">
-              <div><dt>Who it serves</dt><dd>{summary.audience}</dd></div>
-              <div><dt>What you will learn</dt><dd>{summary.learn}</dd></div>
-              <div><dt>What comes next</dt><dd>{summary.next}</dd></div>
-            </dl>
+            <p className="deck">Study Scripture, Christian doctrine, and spiritual formation across five certificates. Take one certificate at a time or enroll in the full program.</p>
             <div className="action-row program-actions">
               {enrolled ? (
                 <Link className="btn gold lg" href="/dashboard?program=advanced">Continue studying <Icon name="arrow-right" className="arrow" /></Link>
@@ -132,17 +108,17 @@ export default async function AdvancedCertificatePage() {
               ) : (
                 <>
                   <Link className="btn gold lg" href="/curriculum?program=advanced">Explore the curriculum</Link>
-                  {student ? null : <Link className="btn ghost lg" href="/login?next=/dashboard">Current students: sign in</Link>}
+                  {student ? null : <Link className="btn ghost lg" href={`/login?next=${encodeURIComponent("/dashboard?program=advanced")}`}>Student sign-in</Link>}
                 </>
               )}
             </div>
-            <p className="program-hero-note">
-              {enrolled
-                ? "You are enrolled. My studies shows your next lesson, payments, and results."
-                : registrationOpen
-                  ? `Registration closes ${formatRegistrationDeadline(registrationDeadline)}. ${PRICING.certificate.label} per certificate or ${PRICING.advanced.label} for the full program.`
-                  : `The current registration window has closed. Enrolled students keep their access. For the next intake, email ${program.contact.email}.`}
-            </p>
+            {!enrolled && (
+              <p className="program-hero-note">
+                {registrationOpen ? `Registration closes ${formatRegistrationDeadline(registrationDeadline)}.` : (
+                  <>For the next intake, <a href={`mailto:${program.contact.email}`}>contact KTI</a>.</>
+                )}
+              </p>
+            )}
           </div>
           <Image
             className="program-hero-photo program-hero-seal"
@@ -159,11 +135,9 @@ export default async function AdvancedCertificatePage() {
         <section className="section home-section intro-video-section" aria-labelledby="intro-video-heading">
           <div className="wide intro-video-layout">
             <div className="intro-video-copy">
-              <div className="eyebrow">Meet the Institute</div>
               <h2 id="intro-video-heading">
                 {program.intro_video.title ?? `Welcome to ${program.institute}`}
               </h2>
-              <p>{program.about}</p>
               {program.intro_video.speaker ? (
                 <p className="intro-video-meta">
                   <strong>{program.intro_video.speaker}</strong>
@@ -196,37 +170,13 @@ export default async function AdvancedCertificatePage() {
         </section>
       ) : null}
 
-      <section className="section home-section gain-section">
-        <div className="wide">
-          <div className="section-lead split-lead">
-            <div>
-              <div className="eyebrow">Rooted for real life</div>
-              <h2>Not just more information. A stronger foundation.</h2>
-            </div>
-            <p>{program.summary}</p>
-          </div>
-          <div className="capability-grid">
-            {program.outcomes.map((outcome, index) => (
-              <div className="capability" key={outcome}>
-                <span className="capability-number">{String(index + 1).padStart(2, "0")}</span>
-                <p>{outcome}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="section home-section path-section">
         <div className="wide">
           <div className="section-lead split-lead">
             <div>
-              <div className="eyebrow">The learning journey</div>
-              <h2>Five certificates, one coherent path.</h2>
+              <h2>Certificate modules</h2>
             </div>
-            <p>
-              Start where you are. Each certificate stands on its own, and together they form the
-              {" "}{program.title}.
-            </p>
+            <p>Choose a module to see its courses and release schedule.</p>
           </div>
           <div className="module-path-grid">
             {moduleStatuses.map(({ module, available }) => (
@@ -240,7 +190,7 @@ export default async function AdvancedCertificatePage() {
                 <h3>{module.short_title}</h3>
                 <p>{module.catalog_blurb}</p>
                 <span className="path-card-meta">
-                  {module.hours} hours <span aria-hidden="true">&middot;</span> {module.courses.length} courses
+                  {module.hours} program hours <span aria-hidden="true">&middot;</span> {module.courses.length} courses
                 </span>
               </Link>
             ))}
@@ -251,32 +201,40 @@ export default async function AdvancedCertificatePage() {
         </div>
       </section>
 
-      <section className="section home-section process-section">
-        <div className="wide process-layout">
-          <div className="process-intro">
-            <div className="eyebrow">A clear way forward</div>
-            <h2>Built around real study, not a rushed finish line.</h2>
-            <p>{program.format}</p>
-            <div className="assessment-callout">
-              <strong>{grading.pass_mark}%</strong>
-              <span>
-                is the clear pass mark for every topic quiz and course assessment.
-              </span>
+      <section className="section home-section tuition-section" id="pricing">
+        <div className="wide">
+          <div className="section-lead centered-lead">
+            <h2>Tuition options</h2>
+          </div>
+          <div className="pricing">
+            <div className="price">
+              <div className="plan">Pay per certificate</div>
+              <div className="amount">
+                {PRICING.certificate.label} <span>/ certificate</span>
+              </div>
+              <p className="blurb">
+                Includes the courses, textbooks, and assessments for one certificate.
+              </p>
+              {registrationOpen && !enrolled && (
+                <Link href="/enroll?plan=certificate" className="btn quiet lg">Choose a certificate</Link>
+              )}
             </div>
-          </div>
-          <div className="process-steps">
-            {STUDY_STEPS.map((step) => (
-              <article className="process-step" key={step.number}>
-                <span>{step.number}</span>
-                <h3>{step.title}</h3>
-                <p>{step.copy}</p>
-              </article>
-            ))}
-          </div>
-          <div className="features-bar" aria-label="Included in every certificate">
-            {program.features.map((feature) => (
-              <span key={feature}>{feature}</span>
-            ))}
+
+            <div className="price feature">
+              {fullProgramSavings > 0 ? (
+                <span className="price-ribbon">Save {fullProgramSavingsLabel}</span>
+              ) : null}
+              <div className="plan">Advanced Certificate</div>
+              <div className="amount">
+                {PRICING.advanced.label} <span>/ full program</span>
+              </div>
+              <p className="blurb">
+                Includes all {program.total_certificates} certificates, {program.total_courses} courses, and {program.total_textbooks} textbooks.
+              </p>
+              {registrationOpen && !enrolled && (
+                <Link href="/enroll?plan=advanced" className="btn primary lg">Choose the full program</Link>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -285,14 +243,8 @@ export default async function AdvancedCertificatePage() {
         <div className="wide">
           <div className="section-lead split-lead faculty-lead">
             <div>
-              <div className="eyebrow">Faculty members</div>
-              <h2>Learn from leaders committed to the Word.</h2>
+              <h2>Faculty</h2>
             </div>
-            <p>
-              Our faculty brings together biblical scholarship, pastoral ministry, teaching,
-              and practical experience to help students understand Scripture and communicate it
-              faithfully.
-            </p>
           </div>
 
           <div className="faculty-feature-grid">
@@ -353,10 +305,9 @@ export default async function AdvancedCertificatePage() {
               <span>Also serving on faculty</span>
             </div>
             <div className="faculty-roster-grid">
-              {FACULTY_ROSTER.map((faculty, index) => (
+              {FACULTY_ROSTER.map((faculty) => (
                 <article className="faculty-roster-card" key={faculty.name}>
                   <div className="faculty-roster-top">
-                    <span className="faculty-roster-index">{String(index + 3).padStart(2, "0")}</span>
                     {faculty.portrait ? (
                       <div
                         className={`faculty-roster-portrait${
@@ -379,64 +330,8 @@ export default async function AdvancedCertificatePage() {
                     )}
                   </div>
                   <h3>{faculty.name}</h3>
-                  <span className="faculty-roster-role">Faculty member</span>
                 </article>
               ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section home-section tuition-section" id="pricing">
-        <div className="wide">
-          <div className="section-lead centered-lead">
-            <div className="eyebrow">Tuition</div>
-            <h2>Begin with one certificate, or commit to the full journey.</h2>
-            <p>{program.graduation_requirements}</p>
-          </div>
-          <div className="pricing">
-            <div className="price">
-              <div className="plan">Pay per certificate</div>
-              <div className="amount">
-                {PRICING.certificate.label} <span>/ certificate</span>
-              </div>
-              <p className="blurb">
-                Start with a certificate and pay as you progress through the program. Complete all
-                five certificates to earn the Advanced Certificate in Biblical Studies.
-              </p>
-              <ul>
-                <li>All courses within that certificate</li>
-                <li>Topic quizzes and course assessments</li>
-                <li>Customized textbooks</li>
-                <li>Modular certificate on completion</li>
-              </ul>
-              <Link href="/enroll?plan=certificate" className="btn quiet lg">
-                Choose a certificate
-              </Link>
-            </div>
-
-            <div className="price feature">
-              {fullProgramSavings > 0 ? (
-                <span className="price-ribbon">Save {fullProgramSavingsLabel}</span>
-              ) : null}
-              <div className="plan">Advanced Certificate</div>
-              <div className="amount">
-                {PRICING.advanced.label} <span>/ full program</span>
-              </div>
-              <p className="blurb">
-                All five certificates, {program.total_hours} hours, and {program.total_courses}
-                {" "}courses. Save {fullProgramSavingsLabel} compared with enrolling in all five
-                separately. Each certificate unlocks according to its release schedule.
-              </p>
-              <ul>
-                <li>Everything in all five certificates</li>
-                <li>{program.total_textbooks} customized textbooks</li>
-                <li>Course assessments and final evaluations</li>
-                <li>Advanced Certificate in Biblical Studies</li>
-              </ul>
-              <Link href="/enroll?plan=advanced" className="btn primary lg">
-                Enroll in the full program
-              </Link>
             </div>
           </div>
         </div>
@@ -445,14 +340,18 @@ export default async function AdvancedCertificatePage() {
       <section className="section home-section faq-section">
         <div className="wide faq-layout">
           <div className="faq-heading">
-            <div className="eyebrow">FAQ</div>
-            <h2>Everything you need to begin with clarity.</h2>
-            <Link href="/pricing" className="text-action">
-              View tuition details <span aria-hidden="true">&rarr;</span>
-            </Link>
+            <h2>Program details</h2>
+            <p><a href="https://drive.google.com/file/d/1Yrnrv8giS8hsRffReOmCZNJFKVVcNYy4/view">Course catalog</a> · <a href="https://drive.google.com/file/d/1-cq9MM3iocHAR7mn3EoOm46kSLnmzDtZ/view">Brochure</a></p>
           </div>
-          <p><a href="https://drive.google.com/file/d/1Yrnrv8giS8hsRffReOmCZNJFKVVcNYy4/view">Full course catalog</a> · <a href="https://drive.google.com/file/d/1-cq9MM3iocHAR7mn3EoOm46kSLnmzDtZ/view">Program brochure</a></p>
           <div className="faq">
+            <details>
+              <summary>What will I learn?</summary>
+              <ul className="ans">{program.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>
+            </details>
+            <details>
+              <summary>What comes with a certificate?</summary>
+              <ul className="ans">{program.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+            </details>
             <details>
               <summary>Who is this program for?</summary>
               <div className="ans">{program.audience.join(", ")}.</div>
@@ -461,9 +360,7 @@ export default async function AdvancedCertificatePage() {
               <summary>How long does it take?</summary>
               <div className="ans">
                 The full program is {program.total_hours} program hours across {program.total_courses}
-                {" "}courses. It is self-paced within a defined time limit, so you can set
-                a steady schedule while working toward a clear finish. Each certificate can be
-                taken on its own.
+                {" "}courses. {program.format}
               </div>
             </details>
             <details>
@@ -489,19 +386,6 @@ export default async function AdvancedCertificatePage() {
         </div>
       </section>
 
-      <section className="final-section">
-        <div className="wide">
-          <div className="final-invite">
-            <div>
-              <div className="eyebrow">Your next chapter</div>
-              <h2>Begin your training in the Word.</h2>
-            </div>
-            <Link href="/enroll?program=advanced" className="btn lg gold">
-              Enroll now
-            </Link>
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

@@ -15,7 +15,8 @@ export default function BasicCertificatesPage() {
         <div className="wrap">
           <Link className="crumb" href="/programs">All programs</Link>
           <h1>Basic Certificates</h1>
-          <p className="deck">Six short certificates in Biblical Studies, each written for a different group. Choose the one track that fits you. Each track is {usd(250)}, one-time. {PAID_AVAILABILITY}.</p>
+          <p className="deck">Choose a Biblical Studies track for your stage of life or ministry.</p>
+          <p className="detail-facts">{usd(250)} per track · {PAID_AVAILABILITY}</p>
         </div>
       </header>
       <div className="wrap section">
@@ -24,14 +25,12 @@ export default function BasicCertificatesPage() {
             <li key={track.slug}>
               <Link className="choice" href={track.href}>
                 <span className="choice-main">
-                  <span className="choice-kicker">For {track.audience}{track.ages ? ` · ${track.ages}` : ""}</span>
-                  <span className="choice-name">{track.name}</span>
+                  <span className="choice-name">{track.audience}{track.ages ? ` · ${track.ages}` : ""}</span>
                   <span className="choice-desc">{track.description}</span>
                 </span>
                 <span className="choice-side">
-                  <strong className="choice-price">{usd(track.price)}</strong>
                   <span>{track.hours} program hours</span>
-                  <span className="choice-go">View track <Icon name="arrow-right" /></span>
+                  <Icon name="arrow-right" />
                 </span>
               </Link>
             </li>

@@ -147,7 +147,7 @@ function ModuleRow({ hub }: { hub: HubModule }) {
         </div>
         <span className={`badge ${BADGE_FOR_STATE[state]}`}>{MODULE_STATE_LABELS[state]}</span>
       </div>
-      <p className="hub-module-explain">{moduleStateExplanation(state, module)}</p>
+      {!open && <p className="hub-module-explain">{moduleStateExplanation(state, module)}</p>}
       {open || hub.topicsDone > 0 ? (
         <>
           <div className="hub-progress">
@@ -178,34 +178,72 @@ function ModuleRow({ hub }: { hub: HubModule }) {
   );
 }
 
-function ResultsPanel({ hub, passMark }: { hub: AdvancedHub; passMark: number }) {
-  if (!hub.pendingGrading.length && !hub.recentFeedback.length) return null;
-  const latest = hub.recentFeedback[0];
+function ResultsPanel({ hub }: { hub: AdvancedHub }) {
+  const [latest, ...earlier] = hub.recentFeedback;
+  if (!latest && !hub.pendingGrading.length) return null;
   return (
     <section className="hub-results" id="results" data-tour="results" aria-labelledby="results-title">
       <h3 id="results-title">Grading and feedback</h3>
-      <ul>
-        {hub.pendingGrading.map((course) => (
-          <li key={course.courseSlug} className="hub-result-row">
-            <Icon name="clock" />
-            <div>
-              <strong>{course.code} assessment is with your instructor</strong>
-              <p>Section A is marked. Your written work will be graded and your result will appear here with feedback.</p>
-            </div>
-          </li>
-        ))}
-        {latest ? (
-          <li className="hub-result-row">
-            <Icon name={latest.assessment === "passed" ? "check-circle" : "alert"} />
-            <div>
-              <strong>{latest.code} result: {latest.score}% · {latest.assessment === "passed" ? "Passed" : `below the ${passMark}% pass mark`}</strong>
-              {latest.feedback ? <blockquote className="hub-feedback">{latest.feedback}</blockquote> : null}
-              <Link href={`/courses/${latest.courseSlug}/assessment`}>{latest.feedback ? "Read instructor feedback" : latest.assessment === "passed" ? "View the full result" : "Retake the assessment"}</Link>
-            </div>
-          </li>
-        ) : null}
-      </ul>
+      {latest && (
+        <div className="hub-result-row">
+          <Icon name={latest.assessment === "passed" ? "check-circle" : "alert"} />
+          <div>
+            <strong>{latest.code} · {latest.score}% · {latest.assessment === "passed" ? "Passed" : "Retake needed"}</strong>
+            <p>{latest.title}</p>
+            {latest.feedback && (
+              <details className="hub-courses">
+                <summary>Read feedback <Icon name="chevron-right" className="disclosure-icon" /></summary>
+                <blockquote className="hub-feedback" style={{ whiteSpace: "pre-line" }}>{latest.feedback}</blockquote>
+              </details>
+            )}
+            <Link href={`/courses/${latest.courseSlug}/assessment`}>{latest.assessment === "passed" ? "View assessment" : "Review and retake"}</Link>
+          </div>
+        </div>
+      )}
+      {earlier.length > 0 && (
+        <details className="hub-courses">
+          <summary>Earlier results ({earlier.length}) <Icon name="chevron-right" className="disclosure-icon" /></summary>
+          <ul>
+            {earlier.map((course) => (
+              <li key={course.courseSlug}>
+                <Link href={`/courses/${course.courseSlug}/assessment`}>{course.code} · {course.title}</Link>
+                <span className="num">{course.score}% · {course.assessment === "passed" ? "Passed" : "Retake needed"}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {hub.pendingGrading.length > 0 && (
+        <details className="hub-courses" open={!latest}>
+          <summary>Awaiting grading ({hub.pendingGrading.length}) <Icon name="chevron-right" className="disclosure-icon" /></summary>
+          <ul>
+            {hub.pendingGrading.map((course) => (
+              <li key={course.courseSlug}><Link href={`/courses/${course.courseSlug}/assessment`}>{course.code} · {course.title}</Link></li>
+            ))}
+          </ul>
+        </details>
+      )}
     </section>
+  );
+}
+
+function ModuleList({ modules }: { modules: HubModule[] }) {
+  const current = modules.filter((module) => module.state === "available" || module.topicsDone > 0);
+  const remaining = modules.filter((module) => !current.includes(module));
+  return (
+    <>
+      {current.length > 0 && (
+        <ol className="hub-modules">{current.map((module) => <ModuleRow key={module.module.slug} hub={module} />)}</ol>
+      )}
+      {remaining.length > 0 && (
+        <div className="hub-more">
+          <details open={!current.length}>
+            <summary>Module access and release dates <Icon name="chevron-right" className="disclosure-icon" /></summary>
+            <ol className="hub-modules">{remaining.map((module) => <ModuleRow key={module.module.slug} hub={module} />)}</ol>
+          </details>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -298,14 +336,11 @@ export default async function DashboardPage({
                 );
               })}
             </nav>
-          ) : selected ? null : (
-            <p className="deck">You are signed in as {student.email}.</p>
-          )}
+          ) : null}
         </div>
       </header>
 
       <div className="wrap hub-body">
-        <p><Link href="/programs">Browse all KTI programs</Link></p>
         <LearningModeBanner student={student} preview={staffPreview} />
         {accessMessage ? <div className={`notice ${accessMessage.tone}`} role="alert">{accessMessage.text}</div> : null}
         {passwordMessage ? <div className={`notice ${passwordMessage.tone}`} role="status">{passwordMessage.text}</div> : null}
@@ -313,31 +348,30 @@ export default async function DashboardPage({
           <Link href="/admin" className="staff-entry">
             <span className="staff-entry-label">{student.role === "admin" ? "Administrator" : "Staff"} access</span>
             <strong>Open staff operations</strong>
-            <span className="staff-entry-hint">Registrations, payments, scholarships, grading, and every account on the course.</span>
           </Link>
         ) : null}
 
         {staffPreview ? (
           <section className="hub-program" aria-labelledby="preview-title">
-            <h2 id="preview-title">Course preview</h2>
-            <p>Your preview access lets you review completed course content without payment or waiting for student release dates. Previewing does not record grades or student progress.</p>
-            <ul className="hub-preview-list">
-              {getModuleStatuses().map(({ module, coursesComplete }) => (
-                <li key={module.slug}>
-                  <span>Module {module.numeral} · {module.short_title}</span>
-                  <Link href={`/curriculum/${module.slug}`}>{coursesComplete > 0 ? "Preview courses →" : "View module overview →"}</Link>
-                </li>
-              ))}
-            </ul>
+            <details className="hub-courses">
+              <summary id="preview-title">Preview Advanced Certificate courses <Icon name="chevron-right" className="disclosure-icon" /></summary>
+              <p className="hint">Previewing a course keeps your student progress and grades separate.</p>
+              <ul className="hub-preview-list">
+                {getModuleStatuses().map(({ module, coursesComplete }) => (
+                  <li key={module.slug}>
+                    <span>Module {module.numeral} · {module.short_title}</span>
+                    <Link href={`/curriculum/${module.slug}`}>{coursesComplete > 0 ? "Preview courses →" : "View module overview →"}</Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </section>
         ) : null}
 
         {!programs.length && !staffPreview ? (
           <section className="hub-program hub-empty" aria-labelledby="empty-title">
             <h2 id="empty-title">You have not joined a program yet</h2>
-            <p>Choose a program to start studying. Believers Training is free and opens as soon as you join. The Advanced Certificate enrolls by intake; its page shows whether registration is open.</p>
             <NextStep action={CHOOSE_PROGRAM_ACTION} tour />
-            <p><Link href="/programs">Compare programs, prices and availability</Link></p>
           </section>
         ) : null}
 
@@ -387,8 +421,8 @@ export default async function DashboardPage({
               <span className="badge open">{item.completed} of 7 modules</span>
             </div>
             <NextStep action={item.next} tour={index === 0} />
-            <section aria-labelledby="bt-modules-title" data-tour="believers-path">
-              <h3 id="bt-modules-title">Your seven modules</h3>
+            <details className="hub-courses" data-tour="believers-path">
+              <summary>View all seven modules <Icon name="chevron-right" className="disclosure-icon" /></summary>
               <ol className="bt-modules">
                 {item.modules.map((m) => (
                   <li key={m.slug} className={`is-${m.state}`}>
@@ -404,7 +438,7 @@ export default async function DashboardPage({
                   </li>
                 ))}
               </ol>
-            </section>
+            </details>
             <p className="hint">Studying with your church? <Link href="/programs/believers-training/assessment" data-tour="believers-assessment">Download the printable 50-question final assessment</Link>.</p>
           </section>
         ) : (
@@ -420,21 +454,19 @@ export default async function DashboardPage({
             </div>
             <NextStep action={item.next} tour={index === 0 || !multiple} />
             {item.modules.some((m) => m.module.number === 1 && m.state === "available") ? <ModuleOneDeadline /> : null}
-            <ResultsPanel hub={item} passMark={grading.pass_mark} />
+            <ResultsPanel hub={item} />
 
             <div className="hub-grid">
               <section aria-labelledby="modules-title" data-tour="modules">
                 <h3 id="modules-title">Your modules</h3>
-                <ol className="hub-modules">
-                  {item.modules.map((hub) => <ModuleRow key={hub.module.slug} hub={hub} />)}
-                </ol>
+                <ModuleList modules={item.modules} />
                 {item.modules.length < getCurriculum().modules.length ? (
                   <p className="hint">Your plan covers one certificate. <a href={`mailto:${program.contact.email}?subject=${encodeURIComponent("Add a KTI certificate")}`}>Ask KTI about adding another</a>.</p>
                 ) : null}
               </section>
               <aside className="hub-aside">
                 <section className="hub-side-card hub-video" aria-labelledby="weekly-video-title" data-tour="weekly-video">
-                  <h3 id="weekly-video-title">This week’s student video</h3>
+                  <h3 id="weekly-video-title">Student video update</h3>
                   <p className="hint"><time dateTime="2026-11-18">November 18, 2026</time> · Dr. Kay Ijisesan</p>
                   <video controls playsInline preload="none" poster="/assets/kti-student-update-2026-11-18-poster.jpg" width={816} height={540} aria-labelledby="weekly-video-title">
                     <source src="/assets/kti-student-update-2026-11-18.mp4" type="video/mp4" />
@@ -443,7 +475,7 @@ export default async function DashboardPage({
                 </section>
                 <section className="hub-side-card" aria-labelledby="community-title" data-tour="community">
                   <h3 id="community-title">Community groups</h3>
-                  <p>{engagement.posts} {engagement.posts === 1 ? "contribution" : "contributions"} · {engagement.credits} engagement {engagement.credits === 1 ? "credit" : "credits"}. Ask questions and share reflections with classmates and instructors.</p>
+                  <p>{engagement.posts} {engagement.posts === 1 ? "contribution" : "contributions"} · {engagement.credits} engagement {engagement.credits === 1 ? "credit" : "credits"}</p>
                   <Link className="btn quiet" href="/community"><Icon name="message" /> Open community groups</Link>
                 </section>
               </aside>
@@ -487,7 +519,9 @@ export default async function DashboardPage({
         {programs.length ? <StudentWalkthrough /> : null}
 
         <section className="hub-account" id="password" aria-labelledby="account-title">
-          <h2 id="account-title">Account</h2>
+          <h2 id="account-title">Your account</h2>
+          <p>{student.email}</p>
+          {(programs.length > 0 || staffPreview) && <Link href="/programs">Browse all KTI programs</Link>}
           <details open={Boolean(passwordMessage)}>
             <summary>Change your password <Icon name="chevron-right" className="disclosure-icon" /></summary>
             <p>Choose something only you know, at least 10 characters. You will be asked to sign in again after the change, and previous sessions will be signed out.</p>

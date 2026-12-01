@@ -15,13 +15,14 @@ export default function SpecializedAcademiesPage() {
         <div className="wrap">
           <Link className="crumb" href="/programs">All programs</Link>
           <h1>Specialized Academies</h1>
-          <p className="deck">{ACADEMIES_CATALOG.length} academies, each focused on one subject in 20 program hours. Each academy is {usd(50)}, one-time. {PAID_AVAILABILITY}.</p>
+          <p className="deck">Study one subject in depth. Choose from {ACADEMIES_CATALOG.length} academies in biblical studies, ministry, and Christian life.</p>
+          <p className="detail-facts">{usd(50)} per academy · 20 program hours · {PAID_AVAILABILITY}</p>
         </div>
       </header>
       <div className="wrap section">
         <AcademyFinder
           subjects={ACADEMY_SUBJECTS}
-          academies={ACADEMIES_CATALOG.map((a) => ({ slug: a.slug, name: a.name, subject: a.subject, href: a.href, price: usd(a.price), hours: a.hours }))}
+          academies={ACADEMIES_CATALOG.map(({ slug, name, subject, href }) => ({ slug, name, subject, href }))}
         />
       </div>
     </main>

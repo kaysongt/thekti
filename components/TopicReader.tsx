@@ -135,16 +135,10 @@ export default function TopicReader({
 
   return (
     <>
-      {preview ? (
-        <div className="notice">
-          Course preview · explore topics and practice quizzes without recording
-          student progress.
-        </div>
-      ) : null}
       <LessonBody html={sections.teaching} passMark={passMark} />
       {preview ? <LessonBody html={sections.quiz} passMark={passMark} /> : <section className="timed-quiz" aria-label="Timed lesson assessment">
         <h2>Lesson assessment</h2>
-        <p>You have <strong>5 minutes</strong> from selecting Start. Answer all questions before time expires and score at least <strong>{passMark}%</strong>. Time running out automatically fails the attempt. A failed or timed-out attempt requires a <strong>1-hour cooldown</strong>. Refreshing or leaving does not pause the timer.</p>
+        <p>Answer every question within <strong>5 minutes</strong>. Pass mark: <strong>{passMark}%</strong>. The timer keeps running if you leave or refresh. An expired or failed attempt has a one-hour wait before you can try again.</p>
         {timer ? <>
           <QuizCountdown key={timer.id} {...timer} onExpire={() => { setTimer(null); setPassed(false); setRetryAt(timer.deadline + 60 * 60 * 1000); setVerification("Time is up. This attempt failed. Wait one hour before starting again."); }} />
           <LessonBody key={`questions-${timer.id}`} html={sections.quiz} passMark={passMark} onScored={handleScored} />
@@ -152,9 +146,6 @@ export default function TopicReader({
         </> : !complete && !passed ? <button className="btn primary" type="button" disabled={starting || scorePending || !hasQuiz} onClick={startQuiz}>{starting ? "Starting…" : "Start / resume lesson quiz"}</button> : null}
         {retryAt ? <p className="notice bad" role="status">Next attempt available: {formatQuizRetryTime(retryAt)}.</p> : null}
       </section>}
-      <div className="notice">
-        Have a question or insight? <a href="#discussion">Join this lesson’s discussion</a> before you move on.
-      </div>
 
       {verification ? (
         <div className={`notice${passed ? "" : " bad"}`} aria-live="polite">

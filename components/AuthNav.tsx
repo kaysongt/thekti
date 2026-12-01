@@ -51,10 +51,5 @@ export default function AuthNav() {
     );
   }
 
-  return (
-    <>
-      <Link href="/login" className="btn ghost sm nav-signin">Sign in</Link>
-      <Link href="/programs" className="btn gold sm nav-join">Join a program</Link>
-    </>
-  );
+  return <Link href="/login" className="btn gold sm nav-signin">Sign in</Link>;
 }

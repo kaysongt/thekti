@@ -29,24 +29,13 @@ export default async function ModulePage({ params }: { params: Promise<{ moduleS
             <span>{m.lessons.length - 1} lessons and a review · 15-question assessment</span>
           </p>
           <p className="deck">{m.description}</p>
-          <div className="lesson-next">
-            <p>
-              <strong>Your next action:</strong>{" "}
-              {done
-                ? following ? `you have finished this module. Module ${following.number} is open.` : "you have finished all seven modules."
-                : `watch the teaching video above, then read the lessons in order, then submit all 15 answers in the assessment${following ? ` to unlock Module ${following.number}` : ""}.`}
-            </p>
-            <div className="action-row">
-              {done ? (
-                following ? <Link className="btn gold" href={`${believersPath}/${following.slug}`}>Start Module {following.number}</Link>
-                  : <Link className="btn gold" href={`${believersPath}/assessment`}>Get the printable final assessment</Link>
-              ) : (
-                <>
-                  <Link className="btn gold" href={`${path}/${m.lessons[0].slug}`}>Start lesson 1</Link>
-                  <Link className="btn quiet" href={`${path}/assessment`}>Take the Module {m.number} assessment</Link>
-                </>
-              )}
-            </div>
+          <div className="action-row">
+            {done ? (
+              following ? <Link className="btn gold" href={`${believersPath}/${following.slug}`}>Start Module {following.number}</Link>
+                : <Link className="btn gold" href={`${believersPath}/assessment`}>Get the printable final assessment</Link>
+            ) : (
+              <Link className="btn gold" href={`${path}/${m.lessons[0].slug}`}>Start lesson 1</Link>
+            )}
           </div>
         </header>
 
@@ -63,6 +52,10 @@ export default async function ModulePage({ params }: { params: Promise<{ moduleS
               </li>
             ))}
           </ol>
+          {!done && <p>
+            <Link className="btn quiet" href={`${path}/assessment`}>Take the Module {m.number} assessment</Link>
+            {following && <span className="hint"> Submit all 15 answers to unlock Module {following.number}.</span>}
+          </p>}
         </section>
 
         <section aria-labelledby="teaching-title">

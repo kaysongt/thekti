@@ -27,13 +27,9 @@ export default async function LoginPage({
       <div className="authwrap">
         <div className="authcard">
           <h1>{staffSignIn ? "Staff sign in" : "Sign in"}</h1>
-          <p className="sub">
-            {staffSignIn
-              ? "Use a Staff or Administrator account to continue to Staff Operations."
-              : next.startsWith("/enroll")
-                ? "Sign in with your existing KTI account to join this program. You will come straight back here."
-                : "Continue your studies where you left off."}
-          </p>
+          {staffSignIn ? <p className="sub">Use your KTI staff or administrator account.</p>
+            : next.startsWith("/enroll") ? <p className="sub">Sign in to continue your enrollment.</p>
+            : null}
           {reset === "success" ? <div className="notice good" role="status">Your password has been updated. Previous sessions have been signed out. Sign in with your new password.</div> : null}
           <LoginForm next={next} />
           {process.env.NODE_ENV !== "production" ? (

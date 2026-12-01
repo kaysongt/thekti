@@ -94,12 +94,11 @@ export default async function TopicPage({ params }: Props) {
           {audio ? <Link className="btn sm quiet" href={`/courses/${course.slug}#audio-library-title`}><Icon name="play" /> Audiobook</Link> : null}
           <a className="btn sm quiet" href="#discussion"><Icon name="message" /> Discussion</a>
         </div>
-        <p className="lesson-next">
-          <strong>Your next action:</strong>{" "}
+        {!staffPreview && <p className="lesson-next">
           {done.has(row.id)
-            ? nextRow ? <>continue to <Link href={`/courses/${slug}/${nextRow.n}`}>Topic {nextRow.n}, {nextRow.title}</Link>.</> : <>take the <Link href={`/courses/${slug}/assessment`}>{course.code} course assessment</Link>.</>
-            : <>read the lesson, pass the quiz at {grading.pass_mark}%, then select <a href="#mark-complete">Mark complete</a> to unlock {nextRow ? `Topic ${nextRow.n}` : "the course assessment"}.</>}
-        </p>
+            ? nextRow ? <>Continue to <Link href={`/courses/${slug}/${nextRow.n}`}>Topic {nextRow.n}, {nextRow.title}</Link>.</> : <>Take the <Link href={`/courses/${slug}/assessment`}>{course.code} course assessment</Link>.</>
+            : <>Pass the topic quiz at {grading.pass_mark}%, then select <a href="#mark-complete">Mark complete</a> to unlock {nextRow ? `Topic ${nextRow.n}` : "the course assessment"}.</>}
+        </p>}
       </header>
 
       <nav className="topicbar" aria-label={`${course.code} topics`}>

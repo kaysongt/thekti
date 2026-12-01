@@ -19,7 +19,7 @@ export const viewport: Viewport = {
 
 const { program } = getCurriculum();
 
-const instituteDescription = "Explore Bible study and ministry training at KingsWord Training Institute, from free Believers Training to the Advanced Certificate in Biblical Studies.";
+const instituteDescription = "Explore Believers Training, Advanced and Basic Certificates, and Specialized Academies at KingsWord Training Institute.";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${program.contact.website}`;
 

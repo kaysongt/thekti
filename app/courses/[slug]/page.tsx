@@ -49,6 +49,7 @@ export default async function CoursePage({ params }: Props) {
   const done = new Set(progress.map((p) => p.lessonId));
   const completed = rows.filter((r) => done.has(r.id)).length;
   const allDone = completed === rows.length;
+  const nextTopic = rows.find((topic) => !done.has(topic.id));
 
   return (
     <main className="shell" id="main-content" tabIndex={-1}>
@@ -61,16 +62,21 @@ export default async function CoursePage({ params }: Props) {
 
       <header className={styles.feature}>
         <div>
-          {staffPreview ? <div className="notice">Course preview · explore course material without changing student progress or release dates.</div> : null}
           <h1>{course.title}</h1>
           <p className="deck">{course.subtitle}</p>
-          <div className="pillrow">
-            <span className="pill">{course.code}</span>
-            <span className="pill quiet">{module.hours_per_course} hours</span>
-            <span className="pill quiet">{rows.length} topics</span>
-            <span className={`pill ${allDone ? "ok" : "quiet"}`}>
-              {completed} of {rows.length} complete
-            </span>
+          <p className="lesson-meta">
+            <span>{module.hours_per_course} hours</span>
+            <span>{completed} of {rows.length} topics complete</span>
+          </p>
+          <div className="action-row">
+            {nextTopic ? (
+              <Link className="btn primary" href={`/courses/${course.slug}/${nextTopic.n}`}>
+                {completed === 0 ? "Start" : "Continue with"} Topic {nextTopic.n}
+              </Link>
+            ) : (
+              <Link className="btn primary" href={`/courses/${course.slug}/assessment`}>Open assessment</Link>
+            )}
+            <a href="#course-materials">Course materials</a>
           </div>
         </div>
         <Image
@@ -82,18 +88,6 @@ export default async function CoursePage({ params }: Props) {
         />
       </header>
 
-      <CourseBook slug={course.slug} />
-      <section className="notice" aria-labelledby="course-start-title">
-        <h2 id="course-start-title">How to work through this course</h2>
-        <ol>
-          <li>Read each topic and complete its quiz at {grading.pass_mark}% or above.</li>
-          <li>Select “Mark complete” to save progress and unlock the next topic.</li>
-          <li>Use “Discuss this lesson” to ask questions and reflect with the group.</li>
-          <li>After all topics, submit the randomized assessment and your written responses. Your instructor grades the written work.</li>
-        </ol>
-        <p>If your final assessment result is below {grading.pass_mark}%, return for a fresh attempt from this course’s question bank.</p>
-      </section>
-
       {/*
         * These clips arrive in portrait, square, and landscape, so the frame
         * sizes itself from each file's own dimensions rather than forcing one
@@ -102,7 +96,6 @@ export default async function CoursePage({ params }: Props) {
         */}
       {course.intro_video?.url ? (
         <section className="course-intro" aria-labelledby="course-intro-title">
-          <div className="eyebrow">Start here</div>
           <h2 id="course-intro-title">
             {course.intro_video.title ?? `Introducing ${course.title}`}
           </h2>
@@ -124,38 +117,12 @@ export default async function CoursePage({ params }: Props) {
         </section>
       ) : null}
 
-      {audio ? (
-        <section className="audio-library" aria-labelledby="audio-library-title">
-          <div>
-            <div className="eyebrow">Included audiobook</div>
-            <h2 id="audio-library-title">Listen chapter by chapter</h2>
-            <p>
-              Use these recordings alongside the written topics. They open from the supplied
-              course library in Google Drive.
-            </p>
-          </div>
-          <details>
-            <summary>
-              {audio.title} <span>{audio.tracks.length} recordings</span>
-            </summary>
-            <ol>
-              {audio.tracks.map((track) => (
-                <li key={track.url}>
-                  <a href={track.url} target="_blank" rel="noreferrer">
-                    {track.title}
-                  </a>
-                </li>
-              ))}
-            </ol>
-            <a className="folder-link" href={audio.folderUrl} target="_blank" rel="noreferrer">
-              Open the complete audio folder
-            </a>
-          </details>
-        </section>
-      ) : <p className="notice">An audiobook has not yet been supplied for this course. The textbook is available above.</p>}
-
       <h2>Topics</h2>
-      {!staffPreview ? <p className="notice">Work through the lessons in order. Read each lesson, score at least {grading.pass_mark}% on its quiz, then select “Mark complete” to unlock the next lesson. The course assessment unlocks only after every lesson is complete.</p> : null}
+      <details>
+        <summary id="course-start-title">How topics and assessments work</summary>
+        <p>Read each topic, pass its quiz at {grading.pass_mark}% or higher, then select “Mark complete” to unlock the next topic. Each lesson has a discussion for questions and reflections.</p>
+        <p>After the final topic, submit the course assessment and written responses for grading. A result below {grading.pass_mark}% requires a fresh assessment attempt.</p>
+      </details>
       <div className="stack">
         {rows.map((r) => {
           const isDone = done.has(r.id);
@@ -203,6 +170,35 @@ export default async function CoursePage({ params }: Props) {
           <span className="meta">Locked</span>
         </div>}
       </div>
+
+      <section id="course-materials" aria-labelledby="materials-title">
+        <h2 id="materials-title">Course materials</h2>
+        <CourseBook slug={course.slug} />
+        {audio ? (
+          <section className="audio-library" aria-labelledby="audio-library-title">
+            <div>
+              <h3 id="audio-library-title">Audiobook</h3>
+            </div>
+            <details>
+              <summary>
+                {audio.title} <span>{audio.tracks.length} recordings</span>
+              </summary>
+              <ol>
+                {audio.tracks.map((track) => (
+                  <li key={track.url}>
+                    <a href={track.url} target="_blank" rel="noreferrer">
+                      {track.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <a className="folder-link" href={audio.folderUrl} target="_blank" rel="noreferrer">
+                Open the complete audio folder
+              </a>
+            </details>
+          </section>
+        ) : null}
+      </section>
 
       {doc.html ? <div className="prose" dangerouslySetInnerHTML={{ __html: doc.html }} /> : null}
     </main>

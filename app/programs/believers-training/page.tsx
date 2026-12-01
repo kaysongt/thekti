@@ -38,10 +38,10 @@ export default async function BelieversTrainingPage() {
               </div>
             ) : (
               <>
-                <p className="deck">{program.fit} {program.next}</p>
+                <p className="deck">Explore Christian faith and practice through Scripture, teaching videos, and guided study.</p>
                 <div className="action-row program-actions">
                   {student ? (
-                    <Link className="btn gold lg" href="/enroll?program=believers-training">Join Believers Training · free</Link>
+                    <Link className="btn gold lg" href="/enroll?program=believers-training">Join Believers Training</Link>
                   ) : (
                     <>
                       <Link className="btn gold lg" href="/enroll?program=believers-training">Create a free account to start</Link>
@@ -59,18 +59,18 @@ export default async function BelieversTrainingPage() {
       <div className="wrap section">
         <section id="classes" aria-labelledby="modules-title">
           <h2 id="modules-title" className="section-title">The seven modules</h2>
+          <p>Each module has ten lessons. Submit the 15-question assessment to unlock the next module.</p>
           <ol className="bt-modules">
             {(hub?.modules ?? believersModules.map((m) => ({ number: m.number, slug: m.slug, title: m.title, state: "locked" as const, score: null, href: `${believersPath}/${m.slug}` }))).map((m) => (
               <li key={m.slug} className={`is-${hub ? m.state : "preview"}`}>
                 <span className="num">{m.number}</span>
                 <span className="bt-module-main">
                   {hub && m.state !== "locked" ? <Link className="bt-module-title" href={m.href}>{m.title}</Link> : <span className="bt-module-title">{m.title}</span>}
-                  <span className="bt-module-state">
-                    {!hub ? "10 lessons and a 15-question assessment"
-                      : m.state === "completed" ? <>Assessment submitted · {m.score}/15 · <Link href={`${m.href}/assessment`}>Review answers</Link></>
-                      : m.state === "next" ? "Up next: 10 lessons, then a 15-question assessment"
+                  {hub && <span className="bt-module-state">
+                    {m.state === "completed" ? <>Assessment submitted · {m.score}/15 · <Link href={`${m.href}/assessment`}>Review answers</Link></>
+                      : m.state === "next" ? "Ready to study"
                       : `Unlocks after the Module ${m.number - 1} assessment`}
-                  </span>
+                  </span>}
                 </span>
               </li>
             ))}

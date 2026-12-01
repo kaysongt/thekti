@@ -3,7 +3,6 @@ import Image from "next/image";
 
 import AuthNav from "./AuthNav";
 import PrimaryNav from "./PrimaryNav";
-import ThemeToggle from "./ThemeToggle";
 
 /**
  * Deliberately NOT async and never reads cookies() — that would force every
@@ -25,7 +24,6 @@ export default function Masthead() {
         <nav className="mastnav" aria-label="Main navigation">
           <PrimaryNav />
           <AuthNav />
-          <span className="mast-theme"><ThemeToggle /></span>
         </nav>
       </div>
     </header>

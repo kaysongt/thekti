@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import { isPrimaryRouteActive, PRIMARY_NAV_ITEMS } from "@/lib/navigation";
 import ThemeToggle from "./ThemeToggle";
 
+const primaryLinks = new Set(["/programs", "/curriculum", "/pricing"]);
+
 export default function PrimaryNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -34,7 +36,7 @@ export default function PrimaryNav() {
 
   return (
     <>
-      {PRIMARY_NAV_ITEMS.map((item) => {
+      {PRIMARY_NAV_ITEMS.filter((item) => primaryLinks.has(item.href)).map((item) => {
         const active = isPrimaryRouteActive(pathname, item.href);
         return (
           <Link
@@ -57,7 +59,7 @@ export default function PrimaryNav() {
           aria-controls="mobile-primary-menu"
           onClick={() => setOpen((current) => !current)}
         >
-          Menu
+          <span className="nav-wide-label">Resources</span><span className="nav-small-label">Menu</span>
           <svg className="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
@@ -67,7 +69,7 @@ export default function PrimaryNav() {
             const active = isPrimaryRouteActive(pathname, item.href);
             return (
               <Link
-                className={active ? "on" : undefined}
+                className={[(primaryLinks.has(item.href) ? "panel-primary-link" : ""), (active ? "on" : "")].join(" ")}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setOpen(false)}

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import Icon from "@/components/Icon";
 import { getCurriculum } from "@/lib/curriculum";
-import { AVAILABILITY_LABELS, PROGRAMS } from "@/lib/programs";
+import { PROGRAMS } from "@/lib/programs";
 
 export default function HomePage() {
   const { program } = getCurriculum();
@@ -12,26 +12,19 @@ export default function HomePage() {
       <section className="band home-hero-v2" aria-labelledby="home-title">
         <div className="wrap home-hero-grid">
           <div>
-          <h1 id="home-title">Raising a supernatural army</h1>
-          <p className="home-lede">
-            KingsWord Training Institute trains believers to know God’s Word, walk in the Spirit,
-            and communicate the Gospel with confidence.
-          </p>
-          <nav className="program-links" aria-label="KTI programs">
-            {PROGRAMS.map((item) => (
-              <Link className="program-link" href={item.href} key={item.key}>
-                <span className="program-link-title">{item.linkLabel}</span>
-                <span className="program-link-fit">{item.fit}</span>
-                <span className="program-link-meta">
-                  {item.priceLabel} · {item.availability === "open" ? item.hoursLabel : AVAILABILITY_LABELS[item.availability]}
-                </span>
-                <Icon name="chevron-right" className="program-link-go" />
-              </Link>
-            ))}
-          </nav>
-          <p className="home-return">
-            <Link href="/programs">Compare all programs</Link> · Already a student? <Link href="/login?next=/dashboard">Sign in to continue studying</Link>
-          </p>
+            <h1 id="home-title">Raising a supernatural army</h1>
+            <p className="home-lede">
+              Study God’s Word and prepare for ministry with KingsWord Training Institute.
+            </p>
+            <nav className="program-links" aria-label="KTI programs">
+              {PROGRAMS.map((item) => (
+                <Link className="program-link" href={item.href} key={item.key}>
+                  <span className="program-link-title">{item.linkLabel}</span>
+                  <Icon name="chevron-right" className="program-link-go" />
+                </Link>
+              ))}
+            </nav>
+            <p className="home-return"><Link href="/programs">Compare programs and tuition</Link></p>
           </div>
           <Image
             className="home-seal"
@@ -44,7 +37,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="band band-deep section founder-band" aria-labelledby="founder-heading">
+      <section className="section founder-band" aria-labelledby="founder-heading">
         <div className="wrap founder-layout">
           <Image
             className="founder-photo"
@@ -59,7 +52,7 @@ export default function HomePage() {
             <p className="founder-role">{program.founder.role}</p>
             <p>{program.founder.bio}</p>
             <blockquote className="founder-motto">{program.motto}</blockquote>
-            <Link className="btn ghost" href="/programs/advanced-certificate#faculty">Meet the faculty <Icon name="arrow-right" className="arrow" /></Link>
+            <Link className="btn quiet" href="/programs/advanced-certificate#faculty">Meet the faculty <Icon name="arrow-right" className="arrow" /></Link>
           </div>
         </div>
       </section>

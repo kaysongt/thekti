@@ -108,7 +108,7 @@ export default async function EnrollPage({
       <div className="authwrap">
         <div className="authcard">
           <h1>{student ? "Join the Advanced Certificate" : "Create your account"}</h1>
-          <div className="notice good"><strong>Registration is open.</strong> Sign up before {deadlineLabel}.</div>
+          <p className="hint">Registration closes {deadlineLabel}.</p>
           <p className="sub">
             {student
               ? `You are signed in as ${student.email}. Choose a single certificate or the full ${program.title}.`
@@ -116,19 +116,10 @@ export default async function EnrollPage({
           </p>
 
           {scholarshipIntent ? (
-            <div className="notice good">
-              <strong>Your scholarship application starts here.</strong>{" "}
-              Choose the program you want and create your account. You will continue directly to
-              the private scholarship form before making any payment.
-            </div>
-          ) : null}
-
-          <div className={stripeConfigured ? "notice good" : "notice warn"}>
-            <strong>
-              {stripeConfigured ? "Secure online payment follows registration." : "Direct payment instructions follow registration."}
-            </strong>{" "}
-            {scholarshipIntent ? "You can apply for financial assistance before paying." : "Register to start Module 1 when it opens. Payment or an approved scholarship/minister waiver is required to continue into later modules."}
-          </div>
+            <p className="notice">After enrollment, continue to the private scholarship application before paying.</p>
+          ) : (
+            <p className="hint">Module 1 opens on its release date. Later modules require payment, an approved scholarship, or a minister waiver. {stripeConfigured ? "Pay online after registration." : "Payment instructions follow registration."}</p>
+          )}
 
           {availableCount < program.total_certificates ? (
             <p className="enrollment-schedule">

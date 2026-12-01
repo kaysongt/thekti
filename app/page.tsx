@@ -20,6 +20,7 @@ export default function HomePage() {
               {PROGRAMS.map((item) => (
                 <Link className="program-link" href={item.href} key={item.key}>
                   <span className="program-link-title">{item.linkLabel}</span>
+                  <span className="program-link-meta">{item.hoursLabel}</span>
                   <Icon name="chevron-right" className="program-link-go" />
                 </Link>
               ))}
@@ -29,7 +30,7 @@ export default function HomePage() {
           <Image
             className="home-seal"
             src="/assets/kti-brand-2026.png"
-            alt="KingsWord Training Institute seal: Advanced Certificate in Biblical Studies"
+            alt=""
             width={1536}
             height={1024}
             sizes="440px"

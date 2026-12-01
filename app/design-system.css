@@ -1056,3 +1056,41 @@ a.bt-module-title { color: var(--deep); }
   .finder-subjects { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; margin-inline: -4px; padding-inline: 4px; }
   .chip-button { flex: none; }
 }
+
+/* Keep the film and its native controls visible at every viewport size. */
+.bt-intro {
+  width: 100%;
+  max-width: 36rem;
+  margin: 0;
+  scroll-margin-top: 5rem;
+}
+.bt-intro video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  background: #101826;
+  border: 1px solid rgba(241, 213, 149, .28);
+  border-radius: var(--r-lg);
+}
+.bt-intro figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+  margin-top: .6rem;
+  color: var(--on-navy);
+  font: 600 .9375rem/1.5 var(--sans);
+}
+.bt-intro figcaption span { color: var(--on-navy-muted); font-weight: 400; }
+.program-actions .bt-sign-in {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--on-navy);
+  font: 600 .9375rem/1.5 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.home-hero-v2 .program-link { row-gap: .25rem; }
+.home-hero-v2 .program-link-go { grid-row: 1 / span 2; }

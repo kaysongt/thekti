@@ -53,7 +53,7 @@ export const PROGRAMS: readonly ProgramSummary[] = [
     audience: "New and growing believers, and churches training their members.",
     learn: "Seven essential classes on the new covenant, identity in Christ, the Word, the Holy Spirit, prayer, purpose, and stewardship.",
     next: "Work through seven modules online. Each ends with a 15-question assessment that unlocks the next.",
-    fit: "New and growing believers. Free, and open today.",
+    fit: "Build a foundation in Scripture, prayer, and life in your local church.",
   },
   {
     key: "advanced",
@@ -68,7 +68,7 @@ export const PROGRAMS: readonly ProgramSummary[] = [
     audience: "Pastors, ministry leaders, Bible teachers, church workers, small group leaders, missionaries, and new believers.",
     learn: "Five certificates: Systematic Theology, Biblical Foundations, Old Testament Survey, New Testament Survey, and Spiritual Formation.",
     next: "Study one certificate at a time, pass each topic quiz and course assessment at 80%, and complete all five for the Advanced Certificate.",
-    fit: "Pastors, leaders and serious students who want the full theological foundation.",
+    fit: "Study biblical theology in depth and prepare to teach or lead in ministry.",
   },
   {
     key: "basic",
@@ -83,7 +83,7 @@ export const PROGRAMS: readonly ProgramSummary[] = [
     audience: "Teenagers, ministry leaders, small group leaders, marketplace believers, and Christian creatives.",
     learn: "Six short Biblical Studies tracks, each shaped for the people it serves.",
     next: "Choose the one track written for you. US$250 covers that track.",
-    fit: "One short certificate for your season: teens, leaders, the workplace or creatives.",
+    fit: "Choose a track for youth, leadership, the workplace, or creative ministry.",
   },
   {
     key: "specialized",
@@ -98,7 +98,7 @@ export const PROGRAMS: readonly ProgramSummary[] = [
     audience: "Believers who want focused training in one area of Christian life.",
     learn: "Academies in subjects ranging from prayer and faith to marriage, leadership, and church administration.",
     next: "Choose one academy. US$50 covers that academy.",
-    fit: "One focused subject, such as prayer, marriage or leadership, in 20 program hours.",
+    fit: "Explore one subject in depth, such as prayer, marriage, or church leadership.",
   },
 ];
 

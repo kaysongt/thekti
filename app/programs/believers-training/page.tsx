@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import Icon from "@/components/Icon";
@@ -9,9 +8,24 @@ import { belongsToBelievers } from "@/lib/program-membership";
 import { getProgram } from "@/lib/programs";
 import { buildBelievers } from "@/lib/student-hub";
 
+const introAsset = "/assets/programs/believers-training-intro-v1";
+const introDescription = "Watch the introduction to Believers Training and explore seven free online modules on the foundations of Christian faith.";
+
 export const metadata = {
   title: "Believers Training",
-  description: "Seven free online modules. Each ends with a 15-question assessment that unlocks the next. A printable final assessment is available for your church.",
+  description: introDescription,
+  openGraph: {
+    title: "Believers Training | KingsWord Training Institute",
+    description: introDescription,
+    url: believersPath,
+    images: [{ url: `${introAsset}.jpg`, width: 1080, height: 720, alt: "Believers Training introduction" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Believers Training | KingsWord Training Institute",
+    description: introDescription,
+    images: [`${introAsset}.jpg`],
+  },
 };
 
 export default async function BelieversTrainingPage() {
@@ -38,21 +52,36 @@ export default async function BelieversTrainingPage() {
               </div>
             ) : (
               <>
-                <p className="deck">Explore Christian faith and practice through Scripture, teaching videos, and guided study.</p>
+                <p className="deck">Study the foundations of Christian faith, from your identity in Christ to prayer and serving in your church.</p>
                 <div className="action-row program-actions">
                   {student ? (
                     <Link className="btn gold lg" href="/enroll?program=believers-training">Join Believers Training</Link>
                   ) : (
                     <>
-                      <Link className="btn gold lg" href="/enroll?program=believers-training">Create a free account to start</Link>
-                      <Link className="btn ghost lg" href={`/login?next=${encodeURIComponent("/enroll?program=believers-training")}`}>Sign in to join</Link>
+                      <Link className="btn gold lg" href="/enroll?program=believers-training">Start Believers Training</Link>
+                      <Link className="bt-sign-in" href={`/login?next=${encodeURIComponent("/enroll?program=believers-training")}`}>Already have an account? Sign in</Link>
                     </>
                   )}
                 </div>
               </>
             )}
           </div>
-          <Image className="program-hero-photo" src={program.image} alt={program.imageAlt} width={834} height={469} sizes="(max-width: 900px) 0px, 460px" />
+          <figure className="bt-intro" id="introduction">
+            <video
+              controls
+              playsInline
+              preload="none"
+              width={1080}
+              height={720}
+              poster={`${introAsset}.jpg`}
+              aria-labelledby="intro-caption"
+            >
+              <source src={`${introAsset}.mp4`} type="video/mp4" />
+              <track kind="captions" src={`${introAsset}.vtt`} srcLang="en" label="English" />
+              <a href={`${introAsset}.mp4`}>Open the introduction video</a>
+            </video>
+            <figcaption id="intro-caption">Believers Training introduction <span>1 min 46 sec</span></figcaption>
+          </figure>
         </div>
       </header>
 

@@ -32,7 +32,7 @@ export default function ProgramsPage() {
               <Link href={program.href} className="family-link">
                 <Image src={program.image} alt="" width={834} height={469} sizes="(max-width: 760px) calc(100vw - 32px), 560px" />
                 <span className="family-body">
-                  <span className="family-name">{program.title}</span>
+                  <span className="family-name">{program.linkLabel}</span>
                   <span className="family-fit">{program.fit}</span>
                   <span className="family-facts">
                     <strong>{program.priceLabel}</strong>

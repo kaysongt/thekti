@@ -18,6 +18,7 @@ export default function SiteFooter() {
         </div>
         <nav aria-label="Footer navigation">
           <Link href="/programs">Programs</Link>
+          <Link href="/dashboard">Student hub</Link>
           <Link href="/scholarship">Scholarships</Link>
           <Link href="/privacy">Privacy</Link>
         </nav>

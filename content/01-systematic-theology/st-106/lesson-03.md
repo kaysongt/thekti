@@ -161,7 +161,7 @@ This is the same event as 1 Thessalonians 4: the dead in Christ rising to meet t
 
 Scripture also describes a resurrection of **all** people, not only believers. Jesus states it plainly: an hour is coming when all who are in the tombs will hear His voice and come out, those who have done good to the resurrection of life, and those who have done evil to the resurrection of judgment. Daniel anticipates the same reality centuries earlier. Resurrection is universal in scope even though its outcomes diverge completely, depending entirely on a person's relationship to Christ. Topic 4 takes up that divergence.
 
-## 10. Why It Changes Tuesday
+## 10. How Resurrection Hope Shapes Daily Life
 
 After the soaring description of victory over death, Paul does not end with a poetic flourish about the world to come. He ends with an exhortation about the present. Therefore, my beloved brothers, be steadfast, immovable, always abounding in the work of the Lord, knowing that in the Lord your labour is not in vain.
 

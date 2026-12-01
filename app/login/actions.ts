@@ -46,10 +46,10 @@ export async function signIn(_previous: LoginState, formData: FormData): Promise
   // they can actually pay, so a missing Stripe configuration never strands them.
   // A student signing in to finish a specific task (joining a program, opening
   // a download) goes back to that task; the payment prompt waits on My studies.
-  const headingToStudy = next === "/dashboard" || /^\/(courses|curriculum)\//.test(next);
+  const headingToStudy = /^\/(courses|curriculum)\//.test(next);
   if (headingToStudy && !canPreviewCourses(student) && isStripeCheckoutConfigured()) {
     const enrollments = await db.getEnrollmentsForStudent(student.id);
-    if (!hasStudyAccess(student, enrollments, getCurriculum().modules[0].slug) && mustPayBeforeStudying(enrollments)) redirect("/dashboard?payment=required");
+    if (!hasStudyAccess(student, enrollments, getCurriculum().modules[0].slug) && mustPayBeforeStudying(enrollments)) redirect("/dashboard?program=advanced&payment=required");
   }
   redirect(next);
 }

@@ -63,12 +63,15 @@ export default async function EnrollPage({
       <EnrollForm free signedIn={Boolean(student)} initialPlan="advanced" modules={[]} scholarshipIntent={false} returnPath="/enroll?program=believers-training" />
     </div></div></main>;
   }
+  const advancedSelected = selected === "advanced" || selected === "advanced-certificate";
+  const legacyAdvancedLink = !selected && (plan === "certificate" || plan === "advanced" || scholarship === "apply");
+  if (!advancedSelected && !legacyAdvancedLink) redirect("/programs");
   const existing = student ? currentAdvancedEnrollments(await db.getEnrollmentsForStudent(student.id)) : [];
   if (existing.length) {
     return <main className="shell" id="main-content" tabIndex={-1}><div className="authwrap"><div className="authcard">
       <h1>You are already enrolled</h1>
       <p className="sub">Your Advanced Certificate enrollment is on file, so there is nothing to submit again. My studies shows your next lesson{existing.some((e) => e.status === "pending") ? " and your payment options" : ""}.</p>
-      <Link className="btn primary lg block" href="/dashboard#program-advanced">Go to My studies</Link>
+      <Link className="btn primary lg block" href="/dashboard?program=advanced">Go to My studies</Link>
       <p className="formfoot">Want to add Believers Training? <Link href="/enroll?program=believers-training">Join it free</Link>.</p>
     </div></div></main>;
   }
@@ -140,7 +143,7 @@ export default async function EnrollPage({
             initialPlan={initialPlan}
             modules={modules}
             scholarshipIntent={scholarshipIntent}
-            returnPath={`/enroll${plan === "certificate" ? "?plan=certificate" : ""}`}
+            returnPath={`/enroll?program=advanced&plan=${initialPlan}${scholarshipIntent ? "&scholarship=apply" : ""}`}
           />
         </div>
       </div>

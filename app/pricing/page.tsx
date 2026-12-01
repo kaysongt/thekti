@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { PROGRAMS } from "@/lib/programs";
 import { PRICING, getCurriculum } from "@/lib/curriculum";
 
 export const metadata: Metadata = { title: "Tuition" };
@@ -14,9 +15,11 @@ export default function PricingPage() {
       <div className="pagehead">
         <div className="eyebrow">Tuition</div>
         <h1>Enrollment options</h1>
-        <p className="deck">{program.tuition}</p>
+        <nav className="cards" aria-label="Tuition by program">{PROGRAMS.map((item) => <Link key={item.key} className="card" href={item.key === "advanced" ? "#advanced-tuition" : item.href}><span className="t">{item.title}</span><span className="foot">{item.priceLabel}</span></Link>)}</nav>
       </div>
 
+      <h2 id="advanced-tuition">Advanced Certificate tuition</h2>
+      <p>{program.tuition}</p>
       <div className="pricing" style={{ marginTop: 30 }}>
         <div className="price">
           <div className="plan">Pay per certificate</div>

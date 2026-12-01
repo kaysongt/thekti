@@ -50,6 +50,8 @@ export default async function GradingPage({
       </header>
       <AdminNav pendingScholarshipCount={pendingScholarships} pendingGradingCount={queue.length} />
 
+      <p className="action-row"><Link className="btn primary" href="/admin/grading/results">View completed grades</Link></p>
+
       {error && errors[error] ? <div className="notice bad" role="alert">{errors[error]}</div> : null}
       {justGraded && justGraded.status === "graded" && !error ? (
         <div className="notice good grade-confirmation" role="status">

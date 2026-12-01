@@ -587,6 +587,17 @@ export const fileStore: DataStore = {
     return submission && student ? { ...submission, student } : null;
   },
 
+  async listGradedAssessments() {
+    const data = await read();
+    const students = new Map(data.students.map((student) => [student.id, student]));
+    return data.assessmentSubmissions.filter((row) => row.status === "graded")
+      .sort((a, b) => (b.gradedAt ?? "").localeCompare(a.gradedAt ?? "") || a.id.localeCompare(b.id))
+      .flatMap(({ id, studentId, courseSlug, totalScore }) => {
+        const student = students.get(studentId);
+        return student ? [{ id, courseSlug, totalScore, student: { fullName: student.fullName, email: student.email } }] : [];
+      });
+  },
+
   async listPendingAssessments() {
     const data = await read();
     return data.assessmentSubmissions.flatMap((submission) => {

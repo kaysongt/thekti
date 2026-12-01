@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PROGRAMS } from "@/lib/programs";
 import LaunchAccessNotice from "@/components/LaunchAccessNotice";
 
 import { getModuleStatuses } from "@/lib/content";
@@ -11,7 +12,13 @@ import { getCurriculum, moduleReleaseLabel } from "@/lib/curriculum";
 export const metadata: Metadata = { title: "Curriculum" };
 export const dynamic = "force-dynamic";
 
-export default async function CurriculumPage() {
+export default async function CurriculumPage({ searchParams }: { searchParams: Promise<{ program?: string }> }) {
+  if ((await searchParams).program !== "advanced") {
+    return <main className="shell" id="main-content"><header className="pagehead"><h1>Program curricula</h1><p className="deck">Choose the program you want to explore.</p></header>
+      <div className="cards">{PROGRAMS.map((item) => <Link key={item.key} className="card" href={item.key === "advanced" ? "/curriculum?program=advanced" : item.href}>
+        <span className="t">{item.title}</span><p>{item.learn}</p><span className="foot">{item.hoursLabel}</span>
+      </Link>)}</div></main>;
+  }
   const actor = await currentStudent();
   const staffPreview = actor ? await isCoursePreview(actor) : false;
   const { program } = getCurriculum();
@@ -22,7 +29,7 @@ export default async function CurriculumPage() {
       <LearningModeBanner student={actor} preview={staffPreview} />
       <div className="pagehead">
         <div className="eyebrow">The program</div>
-        <h1>Curriculum</h1>
+        <h1>Advanced Certificate curriculum</h1>
         <p className="deck">
           {program.total_certificates} certificates &middot; {program.total_courses} courses
           &middot; {program.total_hours} hours

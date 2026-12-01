@@ -73,7 +73,7 @@ export default async function ModulePage({ params }: Props) {
     <main className="shell" id="main-content" tabIndex={-1}>
       <LearningModeBanner student={actor} preview={staffPreview} />
       <div className="breadcrumb">
-        <Link href="/curriculum">Curriculum</Link>
+        <Link href="/curriculum?program=advanced">Curriculum</Link>
         <span className="sep">/</span>
         {module.short_title}
       </div>

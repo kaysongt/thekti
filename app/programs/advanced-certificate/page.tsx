@@ -119,19 +119,19 @@ export default async function AdvancedCertificatePage() {
             </dl>
             <div className="action-row program-actions">
               {enrolled ? (
-                <Link className="btn gold lg" href="/dashboard#program-advanced">Continue studying <Icon name="arrow-right" className="arrow" /></Link>
+                <Link className="btn gold lg" href="/dashboard?program=advanced">Continue studying <Icon name="arrow-right" className="arrow" /></Link>
               ) : registrationOpen ? (
                 student ? (
-                  <Link className="btn gold lg" href="/enroll">Join this program <Icon name="arrow-right" className="arrow" /></Link>
+                  <Link className="btn gold lg" href="/enroll?program=advanced">Join this program <Icon name="arrow-right" className="arrow" /></Link>
                 ) : (
                   <>
-                    <Link className="btn gold lg" href="/enroll">Create an account to enroll</Link>
-                    <Link className="btn ghost lg" href={`/login?next=${encodeURIComponent("/enroll")}`}>Sign in to enroll</Link>
+                    <Link className="btn gold lg" href="/enroll?program=advanced">Create an account to enroll</Link>
+                    <Link className="btn ghost lg" href={`/login?next=${encodeURIComponent("/enroll?program=advanced")}`}>Sign in to enroll</Link>
                   </>
                 )
               ) : (
                 <>
-                  <Link className="btn gold lg" href="/curriculum">Explore the curriculum</Link>
+                  <Link className="btn gold lg" href="/curriculum?program=advanced">Explore the curriculum</Link>
                   {student ? null : <Link className="btn ghost lg" href="/login?next=/dashboard">Current students: sign in</Link>}
                 </>
               )}
@@ -245,7 +245,7 @@ export default async function AdvancedCertificatePage() {
               </Link>
             ))}
           </div>
-          <Link href="/curriculum" className="text-action path-link">
+          <Link href="/curriculum?program=advanced" className="text-action path-link">
             See the full curriculum <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
@@ -496,7 +496,7 @@ export default async function AdvancedCertificatePage() {
               <div className="eyebrow">Your next chapter</div>
               <h2>Begin your training in the Word.</h2>
             </div>
-            <Link href="/enroll" className="btn lg gold">
+            <Link href="/enroll?program=advanced" className="btn lg gold">
               Enroll now
             </Link>
           </div>

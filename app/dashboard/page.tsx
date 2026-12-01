@@ -214,15 +214,19 @@ export default async function DashboardPage({
 }: {
   searchParams: Promise<{ access?: string; payment?: string; password?: string; program?: string }>;
 }) {
+  const params = await searchParams;
   const student = await currentStudent();
-  if (!student) redirect("/login");
+  if (!student) {
+    const next = params.program ? `/dashboard?program=${encodeURIComponent(params.program)}` : "/dashboard";
+    redirect(`/login?next=${encodeURIComponent(next)}`);
+  }
   const staffPreview = await isCoursePreview(student);
   const nameParts = student.fullName.trim().split(/\s+/);
   const greetingName = /^(?:pastor )?godfrey ekhomu$/i.test(nameParts.join(" "))
     ? "Pastor Godfrey"
     : nameParts[0];
 
-  const { access, payment, password, program: requestedProgram } = await searchParams;
+  const { access, payment, password, program: requestedProgram } = params;
   const { program, grading } = getCurriculum();
   const allEnrollments = await db.getEnrollmentsForStudent(student.id);
   const advancedEnrollments = currentAdvancedEnrollments(allEnrollments);
@@ -258,10 +262,9 @@ export default async function DashboardPage({
     contactEmail: program.contact.email,
     believersResults,
   });
-  // One program at a time: the switcher picks which one, defaulting to the first.
   const keyOf = (item: (typeof programs)[number]) => (item.kind === "paid" ? item.key : item.kind);
-  const selected = programs.find((item) => keyOf(item) === requestedProgram) ?? programs[0];
-  const shown = selected ? [selected] : [];
+  const selected = programs.find((item) => keyOf(item) === requestedProgram);
+  const shown = selected ? [selected] : programs;
 
   const ministerWaiver = hasMinisterWaiver(advancedEnrollments);
   const pending = ministerWaiver ? [] : advancedEnrollments.filter((e) => e.status === "pending");
@@ -284,6 +287,7 @@ export default async function DashboardPage({
           <h1>Welcome, {greetingName}</h1>
           {multiple ? (
             <nav className="hub-programs" aria-label="Switch program" data-tour="programs">
+              <Link href="/dashboard" className="hub-program-chip" aria-current={!selected ? "page" : undefined}>All my programs</Link>
               {programs.map((item) => {
                 const current = item === selected;
                 return (
@@ -301,6 +305,7 @@ export default async function DashboardPage({
       </header>
 
       <div className="wrap hub-body">
+        <p><Link href="/programs">Browse all KTI programs</Link></p>
         <LearningModeBanner student={student} preview={staffPreview} />
         {accessMessage ? <div className={`notice ${accessMessage.tone}`} role="alert">{accessMessage.text}</div> : null}
         {passwordMessage ? <div className={`notice ${passwordMessage.tone}`} role="status">{passwordMessage.text}</div> : null}

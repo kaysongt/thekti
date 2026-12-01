@@ -258,6 +258,7 @@ export interface DataStore {
   getLatestAssessmentSubmissions(studentId: string): Promise<AssessmentSubmission[]>;
   /** One submission with its student, for the staff grading screen. */
   getAssessmentSubmissionForGrading(id: string): Promise<(AssessmentSubmission & { student: Student }) | null>;
+  listGradedAssessments(): Promise<Array<Pick<AssessmentSubmission, "id" | "courseSlug" | "totalScore"> & { student: Pick<Student, "fullName" | "email"> }>>;
   listPendingAssessments(): Promise<(AssessmentSubmission & { student: Student })[]>;
   gradeAssessment(input: {
     id: string;

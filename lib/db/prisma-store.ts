@@ -714,6 +714,14 @@ export const prismaStore: DataStore = {
     return { ...mapAssessment(rest), student: mapStudent(student) };
   },
 
+  async listGradedAssessments() {
+    return prisma.assessmentSubmission.findMany({
+      where: { status: PrismaAssessmentStatus.GRADED },
+      select: { id: true, courseSlug: true, totalScore: true, student: { select: { fullName: true, email: true } } },
+      orderBy: [{ gradedAt: "desc" }, { id: "asc" }],
+    });
+  },
+
   async listPendingAssessments() {
     const submissions = await prisma.assessmentSubmission.findMany({
       where: { status: PrismaAssessmentStatus.PENDING_REVIEW },

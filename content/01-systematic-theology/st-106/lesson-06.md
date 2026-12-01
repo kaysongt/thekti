@@ -106,7 +106,7 @@ This distinction runs consistently through Scripture's treatment of redemption. 
 
 The same logic that governs the resurrection of the body governs the renewal of the earth. God is not in the business of discarding what He has made. He is in the business of redeeming it, restoring it, and ultimately perfecting it beyond even its original unfallen state, since the new creation, unlike Eden, will never again be vulnerable to another fall.
 
-## 6. What This Means for Monday
+## 6. Why Our Work Matters in God’s Renewed Creation
 
 If the ultimate destiny of creation is renewal rather than destruction, then work done now, faithful stewardship of the physical world, honest labour, the creation of beauty, the cultivation of relationships and communities, is not merely killing time until an escape into an immaterial eternity.
 

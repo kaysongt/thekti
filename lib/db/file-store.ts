@@ -484,6 +484,11 @@ export const fileStore: DataStore = {
     return { status: "saved", submissionId: submission?.id };
   },
 
+  async listBelieversModuleCompletions() {
+    const data = await read();
+    return data.quizAttempts.filter(row => row.courseSlug === "believers-training" && row.total === 15)
+      .map(({ studentId, lessonId }) => ({ studentId, lessonId }));
+  },
   async getBelieversResults(studentId) {
     const data = await read();
     return data.quizAttempts.filter((attempt) =>
@@ -609,7 +614,7 @@ export const fileStore: DataStore = {
   async gradeAssessment(input) {
     const data = await read();
     const submission = data.assessmentSubmissions.find((item) => item.id === input.id);
-    if (!submission) return null;
+    if (!submission || submission.status !== "pending-review") return null;
     const now = new Date().toISOString();
     submission.writtenPoints = input.writtenPoints;
     submission.totalScore = submission.sectionAPoints + input.writtenPoints;

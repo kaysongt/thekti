@@ -7,6 +7,7 @@ import { getCurriculum } from "@/lib/curriculum";
 
 import "./globals.css";
 import "./design-system.css";
+import "./admin-reporting.css";
 
 // Source Serif carries headings and long lessons; Source Sans carries controls,
 // labels, and data. Self-hosted by next/font, so no request goes to Google.

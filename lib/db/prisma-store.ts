@@ -631,6 +631,12 @@ export const prismaStore: DataStore = {
     });
   },
 
+  async listBelieversModuleCompletions() {
+    return prisma.quizAttempt.findMany({
+      where: { courseSlug: "believers-training", total: 15 },
+      distinct: ["studentId", "lessonId"], select: { studentId: true, lessonId: true },
+    });
+  },
   async getBelieversResults(studentId) {
     return prisma.quizAttempt.findMany({
       where: { studentId, courseSlug: "believers-training", total: 15 },
@@ -737,19 +743,16 @@ export const prismaStore: DataStore = {
   async gradeAssessment(input) {
     const existing = await prisma.assessmentSubmission.findUnique({ where: { id: input.id } });
     if (!existing) return null;
-    return mapAssessment(
-      await prisma.assessmentSubmission.update({
-        where: { id: input.id },
-        data: {
-          writtenPoints: input.writtenPoints,
-          totalScore: existing.sectionAPoints + input.writtenPoints,
-          feedback: input.feedback,
-          gradedById: input.graderId,
-          gradedAt: new Date(),
-          status: PrismaAssessmentStatus.GRADED,
-        },
-      })
-    );
+    const updated = await prisma.assessmentSubmission.updateMany({
+      where: { id: input.id, status: PrismaAssessmentStatus.PENDING_REVIEW },
+      data: {
+        writtenPoints: input.writtenPoints, totalScore: existing.sectionAPoints + input.writtenPoints,
+        feedback: input.feedback, gradedById: input.graderId, gradedAt: new Date(),
+        status: PrismaAssessmentStatus.GRADED,
+      },
+    });
+    if (!updated.count) return null;
+    return mapAssessment(await prisma.assessmentSubmission.findUniqueOrThrow({ where: { id: input.id } }));
   },
 
   async createCommunityPost(input) {

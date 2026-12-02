@@ -1,3 +1,4 @@
+import "./check-assessment-marking";
 import assert from "node:assert/strict";
 import { reportingQuiz } from "../lib/learning-activity";
 import { indexLearningActivity, summarizeLearning } from "../lib/progress-report";

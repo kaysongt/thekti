@@ -7,6 +7,9 @@ import { z } from "zod";
 import { ADMIN_INITIAL_PASSWORD, adminAccountSchema, adminModuleSlugsSchema } from "@/lib/admin-accounts";
 
 import { currentStudent, hashPassword, isStaff } from "@/lib/auth";
+import { getCourseMarkingItems } from "@/lib/content";
+import { findCourse } from "@/lib/curriculum";
+import { markedBreakdown } from "@/lib/assessment-marking";
 import { db } from "@/lib/db";
 import { openRegistrationForOneDay } from "@/lib/registration";
 import { adminSettingsRedirect } from "@/lib/admin-settings";
@@ -88,29 +91,31 @@ const gradeSchema = z.object({
 
 export async function gradeAssessment(formData: FormData): Promise<void> {
   const grader = await staffMember("/admin/grading");
-  const parsed = gradeSchema.safeParse({
-    submissionId: formData.get("submissionId"),
-    writtenPoints: formData.get("writtenPoints"),
-    feedback: formData.get("feedback"),
-  });
   const id = String(formData.get("submissionId") ?? "");
-  if (!parsed.success) {
-    redirect(`/admin/grading?id=${encodeURIComponent(id)}&error=invalid`);
-  }
-  const input = parsed.data;
+  if (!z.string().uuid().safeParse(id).success) redirect("/admin/grading?error=invalid");
   // Only papers still waiting for review are graded here, so a second click or
   // a stale tab cannot overwrite a grade another instructor already recorded.
-  const submission = await db.getAssessmentSubmissionForGrading(input.submissionId);
+  const submission = await db.getAssessmentSubmissionForGrading(id);
   if (!submission) redirect("/admin/grading?error=missing");
-  if (submission.status !== "pending-review") {
-    redirect(`/admin/grading?graded=${input.submissionId}&error=already-graded`);
-  }
-  await db.gradeAssessment({
-    id: input.submissionId,
-    graderId: grader.id,
-    writtenPoints: input.writtenPoints,
-    feedback: input.feedback,
+  if (submission.status !== "pending-review") redirect(`/admin/grading?graded=${id}&error=already-graded`);
+  const found = findCourse(submission.courseSlug);
+  const items = found ? getCourseMarkingItems(found.module, found.course) : [];
+  const breakdown = items.length ? markedBreakdown(items, formData) : null;
+  const manual = formData.get("writtenPoints");
+  const parsed = gradeSchema.safeParse({
+    submissionId: id,
+    writtenPoints: items.length ? breakdown?.total : typeof manual === "string" && manual.trim() ? manual : undefined,
+    feedback: formData.get("feedback"),
   });
+  if (!parsed.success) redirect(`/admin/grading?id=${id}&error=invalid`);
+  const input = parsed.data;
+  const saved = await db.gradeAssessment({
+    id, graderId: grader.id, writtenPoints: input.writtenPoints,
+    feedback: breakdown ? `${input.feedback}\n\nWritten score breakdown\n${breakdown.description}` : input.feedback,
+  });
+  if (!saved) redirect(`/admin/grading?graded=${id}&error=already-graded`);
+  revalidatePath("/admin/progress");
+  revalidatePath("/admin/grading/results");
   revalidatePath("/admin");
   revalidatePath("/admin/grading");
   revalidatePath("/dashboard");

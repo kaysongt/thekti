@@ -6,6 +6,7 @@ import AdminNav from "@/components/AdminNav";
 import GradeForm from "@/components/GradeForm";
 import Icon from "@/components/Icon";
 import { currentStudent, isStaff } from "@/lib/auth";
+import { getAssessmentWrittenHtml, getCourseMarkingItems } from "@/lib/content";
 import { findCourse, getCurriculum } from "@/lib/curriculum";
 import { db } from "@/lib/db";
 import { staffLoginPath, STAFF_ACCESS_REQUIRED_PATH } from "@/lib/login-redirect";
@@ -13,7 +14,7 @@ import { staffLoginPath, STAFF_ACCESS_REQUIRED_PATH } from "@/lib/login-redirect
 export const metadata: Metadata = { title: "Assessment grading", robots: { index: false, follow: false } };
 
 const errors: Record<string, string> = {
-  invalid: "Enter written points from 0 to 60 and feedback of at least 3 characters. Nothing was saved.",
+  invalid: "Enter a score within each displayed range and add feedback of at least three characters.",
   missing: "That submission no longer exists. Choose another paper from the queue.",
   "already-graded": "This paper was already graded, so the earlier grade was kept. Nothing was changed.",
 };
@@ -106,7 +107,11 @@ export default async function GradingPage({
                 {selected.writtenResponse?.trim() ? selected.writtenResponse : "No written response was submitted."}
               </div>
             </section>
-            <GradeForm key={selected.id} submissionId={selected.id} sectionAPoints={selected.sectionAPoints} passMark={grading.pass_mark} studentName={selected.student.fullName.split(/\s+/)[0]} />
+            {course && <details className="learning-course" open>
+              <summary>Course questions and marking guide</summary>
+              <div className="prose" dangerouslySetInnerHTML={{ __html: getAssessmentWrittenHtml(course.module, course.course) }} />
+            </details>}
+            <GradeForm items={course ? getCourseMarkingItems(course.module, course.course) : []} key={selected.id} submissionId={selected.id} sectionAPoints={selected.sectionAPoints} passMark={grading.pass_mark} studentName={selected.student.fullName.split(/\s+/)[0]} />
           </article>
         ) : !justGraded ? (
           <p className="grading-empty">Choose a paper from the queue.</p>

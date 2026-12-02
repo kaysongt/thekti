@@ -1,12 +1,12 @@
 export const ADMIN_NAV_ITEMS = [
-  { href: "/admin", label: "Operations" },
-  { href: "/admin/grading", label: "Assessment grading" },
-  { href: "/admin/registrations", label: "Registration groups" },
-  { href: "/admin/progress", label: "Student progress" },
-  { href: "/admin/thesis", label: "Thesis reviews" },
-  { href: "/curriculum", label: "Preview program" },
-  { href: "/admin/scholarships", label: "Scholarship applications" },
-  { href: "/admin/settings", label: "Admin settings" },
+  { href: "/admin", label: "Operations", group: "Workspace" },
+  { href: "/admin/grading", label: "Assessment grading", group: "Academic review" },
+  { href: "/admin/registrations", label: "Registration groups", group: "Students" },
+  { href: "/admin/progress", label: "Student progress", group: "Students" },
+  { href: "/admin/thesis", label: "Thesis reviews", group: "Academic review" },
+  { href: "/curriculum", label: "Preview program", group: "Academic review" },
+  { href: "/admin/scholarships", label: "Scholarship applications", group: "Students" },
+  { href: "/admin/settings", label: "Admin settings", group: "Workspace" },
 ] as const;
 
 export function isAdminRouteActive(pathname: string, href: string): boolean {

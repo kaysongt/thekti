@@ -6,7 +6,8 @@ import AdminNav from "@/components/AdminNav";
 import { currentStudent, isStaff } from "@/lib/auth";
 import { getCurriculum } from "@/lib/curriculum";
 import { BELIEVERS } from "@/lib/program-membership";
-import { getProgram, programOffer } from "@/lib/programs";
+import { enrollmentProgram } from "@/lib/admin-programs";
+import { getProgram, programOffer, PROGRAMS } from "@/lib/programs";
 import { db } from "@/lib/db";
 import { paymentEvidenceLabel } from "@/lib/registration-groups";
 import { staffLoginPath, STAFF_ACCESS_REQUIRED_PATH } from "@/lib/login-redirect";
@@ -126,14 +127,14 @@ function PageLinks({ label, page, href }: {
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ reset?: string; role?: string; q?: string; status?: string; page?: string; account?: string; accountPage?: string }>;
+  searchParams: Promise<{ reset?: string; role?: string; q?: string; status?: string; program?: string; page?: string; account?: string; accountPage?: string }>;
 }) {
   const staff = await currentStudent();
   if (!staff) redirect(staffLoginPath("/admin"));
   if (!isStaff(staff)) redirect(STAFF_ACCESS_REQUIRED_PATH);
 
   const isAdministrator = staff.role === "admin";
-  const { reset, role, q, status, page, account, accountPage } = await searchParams;
+  const { reset, role, q, status, program, page, account, accountPage } = await searchParams;
   const query = (q ?? "").trim();
   const activeStatus = REGISTRATION_FILTERS.some((f) => f.key === status) ? status! : "all";
   const resetMessage = reset ? resetMessages[reset] : null;
@@ -170,6 +171,7 @@ export default async function AdminPage({
     stripeReview: [...paymentAttempts.values()].filter((attempt) => attempt.needsReview).length,
   };
 
+  const selectedProgram = PROGRAMS.find(p => p.key === program);
   const visibleRegistrations = registrations.filter((enrollment) => {
     const attempt = paymentAttempts.get(enrollment.id);
     const statusOk =
@@ -179,7 +181,7 @@ export default async function AdminPage({
       (activeStatus === "suspended" && Boolean(enrollment.accessSuspendedAt)) ||
       (activeStatus === "review" && Boolean(attempt?.needsReview));
     return (
-      statusOk &&
+      (!selectedProgram || enrollmentProgram(enrollment.product) === selectedProgram.key) && statusOk &&
       matchesQuery([enrollment.student.fullName, enrollment.student.email, enrollment.student.country], query)
     );
   });
@@ -193,6 +195,7 @@ export default async function AdminPage({
   function listingUrl(section: "registrations" | "students", pageNumber: number, status = activeStatus) {
     const params = new URLSearchParams();
     if (query) params.set("q", query);
+    if (selectedProgram) params.set("program", selectedProgram.key);
     if (status !== "all") params.set("status", status);
     if (accountQuery) params.set("account", accountQuery);
     const registrationNumber = section === "registrations" ? pageNumber : registrationPage.current;
@@ -202,7 +205,7 @@ export default async function AdminPage({
     return `/admin${params.size ? `?${params}` : ""}#${section}`;
   }
 
-  const filtered = activeStatus !== "all" || query !== "";
+  const filtered = activeStatus !== "all" || query !== "" || Boolean(selectedProgram);
 
   // Money, which the card list alone never added up. It matters more now that a
   // promotion code can clear a whole tuition: "active" no longer implies "paid",
@@ -241,6 +244,12 @@ export default async function AdminPage({
 
       <AdminNav pendingScholarshipCount={pendingScholarships} pendingGradingCount={assessments.length} />
 
+      <section className="admin-section"><h2>Programs</h2>
+        <div className="program-desk">{PROGRAMS.map(p => <article key={p.key}><h3>{p.linkLabel}</h3>
+          <Link href={`/admin/progress?program=${p.key}`}>Student progress</Link>
+          <Link href={`/admin?program=${p.key}#registrations`}>Registrations</Link>
+          <Link href={p.href}>View program</Link>
+        </article>)}</div></section>
       <nav className="admin-overview-grid" id="assessments" aria-label="Grading and scholarships" style={{ scrollMarginTop: 90 }}>
         <Link className="admin-overview-card" href="/admin/grading">
           <strong>Grading queue</strong>
@@ -266,7 +275,7 @@ export default async function AdminPage({
             Export all accounts (CSV)
           </a>
         </div>
-        <details className="learning-course" open={page !== undefined || q !== undefined || status !== undefined}>
+        <details className="learning-course" open={Boolean(selectedProgram) || page !== undefined || q !== undefined || status !== undefined}>
           <summary>Find a registration or manage payments ({registrations.length})</summary>
           <details className="learning-course">
             <summary>Tuition totals and promotion codes</summary>
@@ -326,6 +335,7 @@ export default async function AdminPage({
           </div>
 
           <form className="admin-search" method="get" action="/admin#registrations" role="search" aria-label="Registrations">
+            <label>Program<select name="program" defaultValue={selectedProgram?.key ?? ""}><option value="">All programs</option>{PROGRAMS.map(p => <option key={p.key} value={p.key}>{p.linkLabel}</option>)}</select></label>
             {accountQuery && <input type="hidden" name="account" value={accountQuery} />}
             {peoplePage.current > 1 && <input type="hidden" name="accountPage" value={peoplePage.current} />}
             {activeStatus !== "all" ? <input type="hidden" name="status" value={activeStatus} /> : null}
@@ -510,6 +520,7 @@ export default async function AdminPage({
       <details className="learning-course" id="students" style={{ scrollMarginTop: 90 }} open={Boolean(resetMessage || roleMessage) || account !== undefined || accountPage !== undefined}>
         <summary>Account directory ({students.length})</summary>
         <form method="get" action="/admin#students" className="admin-search" role="search" aria-label="Accounts">
+          {selectedProgram && <input type="hidden" name="program" value={selectedProgram.key} />}
           {query && <input type="hidden" name="q" value={query} />}
           {activeStatus !== "all" && <input type="hidden" name="status" value={activeStatus} />}
           {registrationPage.current > 1 && <input type="hidden" name="page" value={registrationPage.current} />}

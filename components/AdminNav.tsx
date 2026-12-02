@@ -15,8 +15,10 @@ export default function AdminNav({
   const pathname = usePathname();
 
   return (
-    <nav className="admin-tabs" aria-label="Staff operations sections">
-      {ADMIN_NAV_ITEMS.map((item) => {
+    <nav className="staff-sections" aria-label="Staff operations sections">
+      {(["Workspace", "Students", "Academic review"] as const).map(group => <div className="staff-nav-group" key={group}>
+        <strong>{group}</strong>
+        <div>{ADMIN_NAV_ITEMS.filter(item => item.group === group).map((item) => {
         const active = isAdminRouteActive(pathname, item.href);
         const count = item.href === "/admin/scholarships" ? pendingScholarshipCount : item.href === "/admin/grading" ? pendingGradingCount : 0;
         const showCount = count > 0;
@@ -33,7 +35,7 @@ export default function AdminNav({
             ) : null}
           </Link>
         );
-      })}
+      })}</div></div>)}
     </nav>
   );
 }

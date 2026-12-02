@@ -1,3 +1,4 @@
+import { markingItems } from "./assessment-marking";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -170,6 +171,10 @@ export function getAssessmentBank(module: Module, course: Course): QuizQuestion[
 }
 
 /** Instructor-marked sections that follow the randomized multiple-choice section. */
+export function getCourseMarkingItems(module: Module, course: Course) {
+  return markingItems(readDoc(module.slug, course.slug, "assessment.md").body);
+}
+
 export function getAssessmentWrittenHtml(module: Module, course: Course): string {
   const { body } = readDoc(module.slug, course.slug, "assessment.md");
   const start = body.search(/^## Section B\b/m);

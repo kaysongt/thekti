@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import AdminNav from "@/components/AdminNav";
+import { findCourse } from "@/lib/curriculum";
+import { getAssessmentWrittenHtml } from "@/lib/content";
 import { currentStudent, isStaff } from "@/lib/auth";
 import { getCurriculum } from "@/lib/curriculum";
 import { db } from "@/lib/db";
@@ -33,6 +36,7 @@ export default async function CompletedGrades({ searchParams }: { searchParams: 
     const selected = await db.getAssessmentSubmissionForGrading(paper);
     if (selected?.status !== "graded") redirect(href(requestedPage));
     const score = selected.totalScore;
+    const courseInfo = findCourse(selected.courseSlug);
     return (
       <main id="main-content" tabIndex={-1} className="shell admin-shell">
         <header className="pagehead">
@@ -48,6 +52,8 @@ export default async function CompletedGrades({ searchParams }: { searchParams: 
             </div>
             <dl className="grading-section-a"><dt>Final score</dt><dd><strong>{score ?? "—"}</strong> / 100</dd></dl>
           </header>
+          {courseInfo && <details className="learning-course"><summary>Review course questions and marking guide</summary>
+            <div className="prose" dangerouslySetInnerHTML={{ __html: getAssessmentWrittenHtml(courseInfo.module, courseInfo.course) }} /></details>}
           <section aria-labelledby="feedback-title">
             <h3 id="feedback-title">Grading feedback</h3>
             <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{selected.feedback || "No feedback recorded."}</p>
@@ -67,6 +73,7 @@ export default async function CompletedGrades({ searchParams }: { searchParams: 
   const filtered = rows.filter((row) => {
     if (course && row.courseSlug !== course) return false;
     if (outcome === "passed" && (row.totalScore === null || row.totalScore < passMark)) return false;
+    if (outcome === "near" && (row.totalScore === null || row.totalScore < passMark - 10 || row.totalScore >= passMark)) return false;
     if (outcome === "retake" && (row.totalScore === null || row.totalScore >= passMark)) return false;
     return (row.student.fullName + " " + row.student.email).toLowerCase().includes(term);
   });
@@ -88,6 +95,8 @@ export default async function CompletedGrades({ searchParams }: { searchParams: 
         <p className="deck">{hasFilters ? `${filtered.length} of ${rows.length} completed assessments` : `${rows.length} completed assessments`}</p>
       </header>
 
+      <AdminNav pendingScholarshipCount={0} />
+      <p><Link href="/admin/progress">View student completion and course pass rates</Link> · <Link href={path + "?outcome=near"}>Review papers scored {passMark - 10}–{passMark - 1}</Link></p>
       <details className="learning-course" open={hasFilters}>
         <summary>Search and filter grades</summary>
         <form className="learning-filters" action={path} role="search" aria-label="Completed grades">
@@ -100,7 +109,7 @@ export default async function CompletedGrades({ searchParams }: { searchParams: 
           </label>
           <label>Result
             <select name="outcome" defaultValue={outcome}>
-              <option value="">All results</option><option value="passed">Passed</option><option value="retake">Retake required</option>
+              <option value="">All results</option><option value="passed">Passed</option><option value="retake">Retake required</option><option value="near">{passMark - 10}–{passMark - 1} points</option>
             </select>
           </label>
           <label>Order

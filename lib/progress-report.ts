@@ -15,7 +15,7 @@ export function indexLearningActivity(activity: LearningActivity) {
   return result;
 }
 
-export function summarizeLearning(activity: LearningActivity | undefined, courses: ReportCourse[], now = Date.now()) {
+export function summarizeLearning(activity: LearningActivity | undefined, courses: ReportCourse[], now = Date.now(), passMark = 80) {
   const ids = new Set(courses.flatMap((course) => course.lessonIds));
   const slugs = new Set(courses.map((course) => course.slug));
   const modules = new Set(courses.map((course) => course.moduleSlug));
@@ -30,6 +30,9 @@ export function summarizeLearning(activity: LearningActivity | undefined, course
   const assessments = (activity?.assessments ?? []).filter((row) => slugs.has(row.courseSlug)).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const latestAssessments = new Map<string, LearningActivity["assessments"][number]>();
   for (const row of assessments) if (!latestAssessments.has(row.courseSlug)) latestAssessments.set(row.courseSlug, row);
+  const passed = new Set(assessments.filter(row => row.status === "graded" && row.totalScore !== null && row.totalScore >= passMark).map(row => row.courseSlug));
+  const retakes = [...latestAssessments.values()].filter(row => !passed.has(row.courseSlug) && row.status === "graded" && row.totalScore !== null && row.totalScore < passMark);
+  const pending = [...latestAssessments.values()].filter(row => !passed.has(row.courseSlug) && row.status === "pending-review");
   const posts = (activity?.posts ?? []).filter((row) => modules.has(row.moduleSlug));
   const times = [...completed.values(), ...quizzes.map((row) => row.activityAt), ...assessments.map((row) => row.createdAt), ...posts.map((row) => row.createdAt)];
   const lastActivity = times.sort().at(-1) ?? null;
@@ -41,7 +44,7 @@ export function summarizeLearning(activity: LearningActivity | undefined, course
     credits: posts.reduce((sum, row) => sum + row.engagementCredits, 0),
     attempts: scored.length,
     averageScore: scored.length ? Math.round(scored.reduce((sum, row) => sum + row.scorePct, 0) / scored.length) : null,
-    passedCourses: [...latestAssessments.values()].filter((row) => row.status === "graded" && (row.totalScore ?? 0) >= 80).length,
+    passedCourses: passed.size, passed, retakes, pending,
     needsRetry: [...latestQuizzes.values()].filter((row) => row.state !== "in-progress" && !row.passed).length,
     lastActivity,
     activeThisWeek: lastActivity !== null && Date.parse(lastActivity) >= now - 7 * 86400000,

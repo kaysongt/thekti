@@ -113,8 +113,9 @@ export default async function AssessmentPage({ params }: Props) {
         <header className="topichead">
           <h1>{assessment.meta.title ?? `${course.code} Course Assessment`}</h1>
           <p className="deck">
-            Complete every section. Multiple-choice results appear immediately;
-            written work is reviewed by your instructor.
+            You’ll see your multiple-choice results immediately. Once you pass every topic quiz in this course
+            and earn at least {grading.pass_mark}% on Section A, your instructor grades your submitted written work
+            on an 80–100% scale (48–60 points). Section A contributes the other 40 points.
           </p>
           <div className="pillrow">
             <span className="pill">100 points</span>

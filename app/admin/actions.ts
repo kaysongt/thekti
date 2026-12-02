@@ -9,6 +9,8 @@ import { ADMIN_INITIAL_PASSWORD, adminAccountSchema, adminModuleSlugsSchema } fr
 import { currentStudent, hashPassword, isStaff } from "@/lib/auth";
 import { getCourseMarkingItems } from "@/lib/content";
 import { findCourse } from "@/lib/curriculum";
+import { qualifiesForWrittenScale } from "@/lib/written-grade-eligibility";
+import { awardedWrittenPoints, WRITTEN_SCALE_NOTE } from "@/lib/written-grade";
 import { markedBreakdown } from "@/lib/assessment-marking";
 import { db } from "@/lib/db";
 import { openRegistrationForOneDay } from "@/lib/registration";
@@ -109,10 +111,13 @@ export async function gradeAssessment(formData: FormData): Promise<void> {
   });
   if (!parsed.success) redirect(`/admin/grading?id=${id}&error=invalid`);
   const input = parsed.data;
-  const saved = await db.gradeAssessment({
-    id, graderId: grader.id, writtenPoints: input.writtenPoints,
-    feedback: breakdown ? `${input.feedback}\n\nWritten score breakdown\n${breakdown.description}` : input.feedback,
-  });
+  const eligible = await qualifiesForWrittenScale(submission, db);
+  const writtenPoints = awardedWrittenPoints(input.writtenPoints, eligible);
+  const review = breakdown ? `${input.feedback}\n\nWritten score breakdown\n${breakdown.description}` : input.feedback;
+  const feedback = eligible
+    ? `${WRITTEN_SCALE_NOTE} Rubric: ${input.writtenPoints}/60. Awarded: ${writtenPoints}/60.\n\n${review}`
+    : review;
+  const saved = await db.gradeAssessment({ id, graderId: grader.id, writtenPoints, feedback });
   if (!saved) redirect(`/admin/grading?graded=${id}&error=already-graded`);
   revalidatePath("/admin/progress");
   revalidatePath("/admin/grading/results");

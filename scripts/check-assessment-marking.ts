@@ -1,3 +1,5 @@
+import { qualifiesForWrittenScale } from "../lib/written-grade-eligibility";
+import { awardedWrittenPoints } from "../lib/written-grade";
 import assert from "node:assert/strict";
 import { getCurriculum } from "../lib/curriculum";
 import { getCourseMarkingItems } from "../lib/content";
@@ -32,4 +34,26 @@ const summary = summarizeLearning(activity, ["c","d"].map(slug => ({ slug, title
 assert.equal(summary.passedCourses, 1);
 assert.equal(summary.retakes.length, 0);
 assert.equal(summary.pending.length, 1);
-console.log("Assessment marking and completion checks passed.");
+async function checkWrittenScale() {
+  for (let raw = 0; raw <= 60; raw++) {
+    assert.equal(awardedWrittenPoints(raw, false), raw);
+    assert.ok(awardedWrittenPoints(raw, true) >= Math.max(48, raw));
+    assert.ok(awardedWrittenPoints(raw, true) <= 60);
+  }
+  assert.deepEqual([0, 30, 45, 60].map(n => awardedWrittenPoints(n, true)), [48, 54, 57, 60]);
+  const slug = first.courses[0].slug;
+  const paper = { studentId: "a", courseSlug: slug, writtenResponse: "My answers", sectionACorrect: 8, sectionATotal: 10 };
+  const passed = new Set(Array.from({ length: first.lessons_per_course }, (_, i) => slug + "-" + (i + 1)));
+  const store = { hasPassingTopicAttempt: async (student: string, id: string) => student === "a" && passed.has(id) };
+  assert.equal(await qualifiesForWrittenScale(paper, store), true);
+  for (const change of [{ sectionACorrect: 7 }, { sectionATotal: 0 }, { writtenResponse: "  " }, { courseSlug: "unknown" }, { studentId: "b" }]) {
+    assert.equal(await qualifiesForWrittenScale({ ...paper, ...change }, store), false);
+  }
+  passed.delete(slug + "-1");
+  passed.add("another-course-1");
+  assert.equal(await qualifiesForWrittenScale(paper, store), false);
+}
+checkWrittenScale().then(() => console.log("Assessment marking and completion checks passed.")).catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

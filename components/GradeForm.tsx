@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
 
+import { awardedWrittenPoints } from "@/lib/written-grade";
 import type { MarkingItem } from "@/lib/assessment-marking";
 import { gradeAssessment } from "@/app/admin/actions";
 
@@ -19,12 +20,14 @@ function Submit() {
 export default function GradeForm({
   submissionId,
   sectionAPoints,
+  eligibleForScale,
   passMark,
   studentName,
   items,
 }: {
   submissionId: string;
   sectionAPoints: number;
+  eligibleForScale: boolean;
   passMark: number;
   studentName: string;
   items: MarkingItem[];
@@ -36,7 +39,8 @@ export default function GradeForm({
     ? complete ? items.reduce((sum, item) => sum + Number(marks[item.key]), 0) : null
     : written === "" ? null : Number(written);
   const valid = value !== null && Number.isInteger(value) && value >= 0 && value <= 60;
-  const total = valid ? sectionAPoints + value : null;
+  const awarded = valid ? awardedWrittenPoints(value, eligibleForScale) : null;
+  const total = awarded === null ? null : sectionAPoints + awarded;
 
   return (
     <form action={gradeAssessment} className="grade-form">
@@ -54,6 +58,11 @@ export default function GradeForm({
             value={marks[item.key] ?? ""} onChange={e => setMarks({ ...marks, [item.key]: e.target.value })} /> / {item.max}</span>
         </label>)}
       </fieldset>}
+      {eligibleForScale && <p className="notice good" aria-live="polite">
+        All required multiple-choice work passed. {awarded === null
+          ? "Enter the rubric marks to see the written score on the 80–100% scale."
+          : `Rubric ${value}/60 · Awarded written score ${awarded}/60.`}
+      </p>}
       <div className="grade-score-row">
         {items.length === 0 && <div className="field">
           <label htmlFor="writtenPoints">Written points <span className="hint">out of 60</span></label>

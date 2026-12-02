@@ -86,7 +86,7 @@ export default async function AdvancedCertificatePage() {
       <header className="band page-band program-hero">
         <div className="wrap program-hero-grid">
           <div>
-            <Link className="crumb" href="/programs">All programs</Link>
+            <Link className="crumb" href="/programs">All programs</Link> <span aria-hidden="true">·</span> <Link className="crumb" href="/catalog#advanced-certificate">Catalog outline</Link>
             <h1>Advanced Certificate in Biblical Studies</h1>
             <div className="program-hero-meta">
               <span className={`badge ${registrationOpen ? "open" : "intake"}`}>{registrationOpen ? "Registration open" : "Registration closed"}</span>

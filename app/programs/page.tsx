@@ -5,7 +5,7 @@ import { AVAILABILITY_LABELS, PROGRAMS, type ProgramSummary } from "@/lib/progra
 
 export const metadata = {
   title: "Programs",
-  description: "Choose a KTI program: free Believers Training, the Advanced Certificate in Biblical Studies, six Basic Certificate tracks at US$250 each, or one of 24 Specialized Academies at US$50 each.",
+  description: "Choose a KTI program: free Believers Training, the Advanced Certificate in Biblical Studies, six Basic Certificate tracks at US$250 each, or explore 32 Specialized Academies.",
 };
 
 // Old links pointed at #basic-certificates and #specialized-academies on this page.
@@ -22,6 +22,7 @@ export default function ProgramsPage() {
       <header className="band page-band">
         <div className="wrap">
           <h1>Choose a program</h1>
+          <Link href="/catalog" className="btn ghost">Browse the combined catalog</Link>
         </div>
       </header>
 

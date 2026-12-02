@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import AdminNav from "@/components/AdminNav";
+import { qualifiesForWrittenScale } from "@/lib/written-grade-eligibility";
 import GradeForm from "@/components/GradeForm";
 import Icon from "@/components/Icon";
 import { currentStudent, isStaff } from "@/lib/auth";
@@ -41,6 +42,7 @@ export default async function GradingPage({
   const selected = queue.find((item) => item.id === id) ?? (graded ? null : queue[0] ?? null);
   const next = queue.find((item) => item.id !== selected?.id) ?? null;
   const course = selected ? findCourse(selected.courseSlug) : undefined;
+  const eligibleForScale = selected ? await qualifiesForWrittenScale(selected, db) : false;
   const gradedCourse = justGraded ? findCourse(justGraded.courseSlug) : undefined;
 
   return (
@@ -111,7 +113,7 @@ export default async function GradingPage({
               <summary>Course questions and marking guide</summary>
               <div className="prose" dangerouslySetInnerHTML={{ __html: getAssessmentWrittenHtml(course.module, course.course) }} />
             </details>}
-            <GradeForm items={course ? getCourseMarkingItems(course.module, course.course) : []} key={selected.id} submissionId={selected.id} sectionAPoints={selected.sectionAPoints} passMark={grading.pass_mark} studentName={selected.student.fullName.split(/\s+/)[0]} />
+            <GradeForm eligibleForScale={eligibleForScale} items={course ? getCourseMarkingItems(course.module, course.course) : []} key={selected.id} submissionId={selected.id} sectionAPoints={selected.sectionAPoints} passMark={grading.pass_mark} studentName={selected.student.fullName.split(/\s+/)[0]} />
           </article>
         ) : !justGraded ? (
           <p className="grading-empty">Choose a paper from the queue.</p>

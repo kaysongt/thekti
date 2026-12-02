@@ -39,7 +39,7 @@ export default async function BelieversTrainingPage() {
       <header className="band page-band program-hero">
         <div className="wrap program-hero-grid">
           <div>
-            <Link className="crumb" href="/programs">All programs</Link>
+            <Link className="crumb" href="/programs">All programs</Link> <span aria-hidden="true">·</span> <Link className="crumb" href="/catalog#believers-training">Catalog outline</Link>
             <h1>Believers Training</h1>
             <p className="program-hero-meta"><span className="badge open">Open now</span><span>Free · 7 modules · {program.hoursLabel}</span></p>
             {hub ? (

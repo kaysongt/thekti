@@ -13,7 +13,7 @@ export default function SpecializedAcademiesPage() {
     <main id="main-content" tabIndex={-1}>
       <header className="band page-band">
         <div className="wrap">
-          <Link className="crumb" href="/programs">All programs</Link>
+          <Link className="crumb" href="/programs">All programs</Link> <span aria-hidden="true">·</span> <Link className="crumb" href="/catalog#specialized-academies">Catalog outline</Link>
           <h1>Specialized Academies</h1>
           <p className="deck">Study one subject in depth. Choose from {ACADEMY_DIRECTORY.length} academies in biblical studies, ministry, and Christian life.</p>
           <p className="detail-facts">{usd(50)} per academy · 20–36 program hours · {PAID_AVAILABILITY}</p>

@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-type Item = { slug: string; name: string; subject: string; href: string };
+type Item = { name: string; subject: string; hours: number; href: string | null };
 
-/** Scan 24 academies by name or subject; typing filters both. */
+/** Scan academies by name or subject; typing filters both. */
 export default function AcademyFinder({ academies, subjects }: { academies: Item[]; subjects: readonly string[] }) {
   const [query, setQuery] = useState("");
   const [subject, setSubject] = useState<string>("All");
@@ -33,14 +33,21 @@ export default function AcademyFinder({ academies, subjects }: { academies: Item
       <p className="hint" aria-live="polite">{visible.length === academies.length ? `${academies.length} academies` : `${visible.length} of ${academies.length} academies`}</p>
       {visible.length ? (
         <ul className="academy-grid">
-          {visible.map((a) => (
-            <li key={a.slug}>
-              <Link className="academy-card" href={a.href}>
+          {visible.map((a) => {
+            const summary = (
+              <>
                 <span className="academy-name">{a.name}</span>
-                <span className="academy-subject">{a.subject}</span>
-              </Link>
-            </li>
-          ))}
+                <span className="academy-subject">{a.subject} · {a.hours} program hours</span>
+              </>
+            );
+            return (
+              <li key={a.name}>
+                {a.href ? <Link className="academy-card" href={a.href}>{summary}</Link> : (
+                  <div className="academy-card">{summary}<small>Online enrollment unavailable</small></div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <p className="notice">No academies match your filters. <button type="button" className="text-link" onClick={() => { setQuery(""); setSubject("All"); }}>Show all academies</button></p>

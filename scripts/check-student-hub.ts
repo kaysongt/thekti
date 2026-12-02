@@ -8,9 +8,9 @@ import path from "node:path";
 
 import { getCurriculum } from "../lib/curriculum";
 import type { AssessmentSubmission, Enrollment } from "../lib/db/types";
-import { BASIC_OFFERS, ACADEMY_OFFERS, basicCatalog, ACADEMIES, ACADEMY_HOURS, BASIC_CERTIFICATES, PROGRAMS } from "../lib/programs";
+import { BASIC_OFFERS, ACADEMY_OFFERS, basicCatalog, ACADEMIES, academyHours, BASIC_CERTIFICATES, PROGRAMS } from "../lib/programs";
 import { buildBelievers, buildPaid, buildStudentHub, type AdvancedHub, type BelieversHub } from "../lib/student-hub";
-import { ACADEMIES_CATALOG, ACADEMY_SUBJECTS, BASIC_TRACKS, academyBySlug, basicTrackBySlug, paidProgramState } from "../lib/catalog";
+import { ACADEMIES_CATALOG, ACADEMY_DIRECTORY, ACADEMY_SUBJECTS, BASIC_TRACKS, academyBySlug, basicTrackBySlug, paidProgramState } from "../lib/catalog";
 import believersModules from "../content/believers-training/modules.json";
 
 const { modules } = getCurriculum();
@@ -104,6 +104,8 @@ assert.deepEqual(hub({}), []);
   assert.ok(BASIC_TRACKS.every((t) => t.price === 250 && t.href.startsWith("/programs/basic-certificates/") && t.name.startsWith("Certificate in Biblical Studies for ")));
   assert.equal(BASIC_TRACKS.reduce((n, t) => n + t.sessionCount, 0), 145);
   assert.equal(ACADEMIES_CATALOG.length, 24);
+  assert.equal(new Set(ACADEMY_DIRECTORY.map((a) => a.name)).size, 32);
+  assert.equal(ACADEMY_DIRECTORY.filter((a) => !a.href).length, 8);
   assert.ok(ACADEMIES_CATALOG.every((a) => a.price === 50 && ACADEMY_SUBJECTS.includes(a.subject)));
   assert.equal(academyBySlug("grace")?.name, "Grace Academy");
   assert.equal(basicTrackBySlug("teenagers")?.pdfFeeNote, "Current tuition is US$250. The catalog PDF lists an earlier fee.");
@@ -256,7 +258,10 @@ assert.deepEqual(hub({}), []);
     assert.equal(BASIC_OFFERS.find((offer) => offer.product === "basic-" + track.slug)?.amount, 250);
   }
   assert.ok(ACADEMY_OFFERS.every((offer) => offer.amount === 50));
-  assert.equal(ACADEMY_HOURS, 20);
+  assert.equal(academyHours("Prayer Academy"), 20);
+  assert.equal(academyHours("Grace Academy"), 24);
+  assert.equal(academyHours("Prosperity & Stewardship Academy"), 28);
+  assert.equal(academyHours("Signs & Wonders Academy"), 36);
   for (const program of PROGRAMS) assert.ok(program.hoursLabel.endsWith("program hours"));
   const pages = ["app/page.tsx", "app/programs/page.tsx", "app/programs/advanced-certificate/page.tsx", "lib/programs.ts"].map((file) => fs.readFileSync(path.join(process.cwd(), file), "utf8"));
   for (const source of pages) assert.ok(!/contact hours/i.test(source), "use 'program hours' throughout");

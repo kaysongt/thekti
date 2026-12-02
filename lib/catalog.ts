@@ -5,7 +5,7 @@
  * from here, so a student sees the same name and price at every step.
  */
 import {
-  ACADEMY_HOURS,
+  academyHours,
   ACADEMY_OFFERS,
   BASIC_CERTIFICATES,
   BASIC_OFFERS,
@@ -134,15 +134,32 @@ export const ACADEMIES_CATALOG: readonly Academy[] = ACADEMY_OFFERS.map((offer) 
     kind: "academy",
     slug,
     product: offer.product,
-    name: offer.title,
+    name: offer.title === "Mission & Evangelism Academy" ? "Missions & Evangelism Academy" : offer.title,
     subject: SUBJECT_OF[offer.title] ?? "Faith and spiritual life",
-    hours: ACADEMY_HOURS,
+    hours: academyHours(offer.title),
     price: offer.amount,
     href: `/programs/specialized-academies/${slug}`,
     outline: detail?.courses ?? [],
     catalogUrl: drive(detail?.catalog),
   };
 });
+
+/** These academies appear in the combined catalog and have no online enrollment offer yet. */
+const additionalAcademies: readonly { name: string; subject: AcademySubject }[] = [
+  { name: "Biblical Exegesis Academy", subject: "Bible, history and doctrine" },
+  { name: "Church Planting Academy", subject: "Ministry and leadership" },
+  { name: "Excellence in Ministry Academy", subject: "Ministry and leadership" },
+  { name: "Identity & Redemption Academy", subject: "Faith and spiritual life" },
+  { name: "Sound Mind Academy", subject: "Faith and spiritual life" },
+  { name: "The Five-Fold Ministry Offices Academy", subject: "Ministry and leadership" },
+  { name: "The God-Kind of Love Academy", subject: "Faith and spiritual life" },
+  { name: "Wisdom for Living Academy", subject: "Faith and spiritual life" },
+];
+
+export const ACADEMY_DIRECTORY = [
+  ...ACADEMIES_CATALOG.map(({ name, subject, hours, href }) => ({ name, subject, hours, href })),
+  ...additionalAcademies.map(({ name, subject }) => ({ name, subject, hours: academyHours(name), href: null })),
+].sort((a, b) => a.name.localeCompare(b.name));
 
 export type PaidProgram = BasicTrack | Academy;
 

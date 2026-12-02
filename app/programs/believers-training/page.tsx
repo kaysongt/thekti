@@ -93,17 +93,24 @@ export default async function BelieversTrainingPage() {
             {(hub?.modules ?? believersModules.map((m) => ({ number: m.number, slug: m.slug, title: m.title, state: "locked" as const, score: null, href: `${believersPath}/${m.slug}` }))).map((m) => (
               <li key={m.slug} className={`is-${hub ? m.state : "preview"}`}>
                 <span className="num">{m.number}</span>
-                <span className="bt-module-main">
+                <div className="bt-module-main">
                   {hub && m.state !== "locked" ? <Link className="bt-module-title" href={m.href}>{m.title}</Link> : <span className="bt-module-title">{m.title}</span>}
+                  {!hub && (
+                    <details>
+                      <summary>Lesson titles</summary>
+                      <ol>{believersModules.find((module) => module.slug === m.slug)?.lessons.map((lesson) => <li key={lesson.slug}>{lesson.title}</li>)}</ol>
+                    </details>
+                  )}
                   {hub && <span className="bt-module-state">
                     {m.state === "completed" ? <>Assessment submitted · {m.score}/15 · <Link href={`${m.href}/assessment`}>Review answers</Link></>
                       : m.state === "next" ? "Ready to study"
                       : `Unlocks after the Module ${m.number - 1} assessment`}
                   </span>}
-                </span>
+                </div>
               </li>
             ))}
           </ol>
+          <p>The handbook closes with <em>The Blessed Hope</em>, a study of Christ’s return.</p>
         </section>
         {hub ? (
           <p className="hint">Studying with your church? <Link href={`${believersPath}/assessment`}>Download the printable 50-question final assessment</Link>.</p>

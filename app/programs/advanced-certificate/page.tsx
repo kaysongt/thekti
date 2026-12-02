@@ -92,7 +92,7 @@ export default async function AdvancedCertificatePage() {
               <span className={`badge ${registrationOpen ? "open" : "intake"}`}>{registrationOpen ? "Registration open" : "Registration closed"}</span>
               <span>{program.total_hours} program hours · {program.total_certificates} certificates · {program.total_courses} courses</span>
             </div>
-            <p className="deck">Study Scripture, Christian doctrine, and spiritual formation across five certificates. Take one certificate at a time or enroll in the full program.</p>
+            <p className="deck">Learn to interpret a passage in context, trace the story of redemption across both Testaments, and explain Christian doctrine to others. Study one certificate at a time or complete all five for the Advanced Certificate.</p>
             <div className="action-row program-actions">
               {enrolled ? (
                 <Link className="btn gold lg" href="/dashboard?program=advanced">Continue studying <Icon name="arrow-right" className="arrow" /></Link>

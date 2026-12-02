@@ -15,7 +15,7 @@ export default function BasicCertificatesPage() {
         <div className="wrap">
           <Link className="crumb" href="/programs">All programs</Link>
           <h1>Basic Certificates</h1>
-          <p className="deck">Choose a Biblical Studies track for your stage of life or ministry.</p>
+          <p className="deck">Teenagers ages 13–18 study what Christians believe and how to read the Bible in 40 program hours. Each adult track pairs 50 program hours of biblical study with practice in a particular calling, from preparing sermons to leading a team at work.</p>
           <p className="detail-facts">{usd(250)} per track · {PAID_AVAILABILITY}</p>
         </div>
       </header>

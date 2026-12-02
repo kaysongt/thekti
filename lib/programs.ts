@@ -93,7 +93,7 @@ export const PROGRAMS: readonly ProgramSummary[] = [
     image: "/assets/programs/academies-2026.webp",
     imageAlt: "An open Bible and notebook on a desk",
     availability: "presale",
-    hoursLabel: "20 program hours",
+    hoursLabel: "20–36 program hours",
     priceLabel: "US$50 per academy",
     audience: "Believers who want focused training in one area of Christian life.",
     learn: "Academies in subjects ranging from prayer and faith to marriage, leadership, and church administration.",
@@ -230,7 +230,22 @@ export const ACADEMIES: readonly string[] = [
   "Youth Ministry Academy",
 ];
 
-export const ACADEMY_HOURS = 20;
+/** The combined academy catalog lists 20 hours unless a longer course is specified. */
+const extendedAcademyHours: Record<string, number> = {
+  "Church Planting Academy": 24,
+  "Faith Academy": 24,
+  "Grace Academy": 24,
+  "Identity & Redemption Academy": 24,
+  "Marriage Academy": 24,
+  "Prosperity & Stewardship Academy": 28,
+  "Signs & Wonders Academy": 36,
+  "The Five-Fold Ministry Offices Academy": 28,
+  "Wisdom for Living Academy": 24,
+};
+
+export function academyHours(title: string) {
+  return extendedAcademyHours[title] ?? 20;
+}
 
 export const BELIEVERS_CLASSES = [
   { title: "The New Covenant", videoId: "0IWX-fwHmu0" },

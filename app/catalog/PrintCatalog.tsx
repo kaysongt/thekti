@@ -25,5 +25,5 @@ export default function PrintCatalog() {
     };
   }, []);
 
-  return <button type="button" className="btn ghost" onClick={() => window.print()}>Print or save as PDF</button>;
+  return <button type="button" className="btn ghost" onClick={() => window.print()}>Print web catalog</button>;
 }

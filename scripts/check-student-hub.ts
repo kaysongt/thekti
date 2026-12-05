@@ -240,8 +240,8 @@ assert.deepEqual(hub({}), []);
 
 // Program data: verified hours, six Basic tracks (Teenagers 40, the rest 50), "program hours" wording.
 {
-  assert.deepEqual(PROGRAMS.map((p) => p.linkLabel), ["Believers Training", "Advanced Certificates", "Basic Certificates", "Specialized Academy"]);
-  assert.deepEqual(PROGRAMS.map((p) => p.href), ["/programs/believers-training", "/programs/advanced-certificate", "/programs/basic-certificates", "/programs/specialized-academies"]);
+  assert.deepEqual(PROGRAMS.map((p) => p.linkLabel), ["Believers Training", "Advanced Certificates", "Basic Certificates", "Specialized Academy", "Ministers Training"]);
+  assert.deepEqual(PROGRAMS.map((p) => p.href), ["/programs/believers-training", "/programs/advanced-certificate", "/programs/basic-certificates", "/programs/specialized-academies", "/programs/ministers-training"]);
   assert.ok(PROGRAMS.every((p) => p.fit.length > 20), "each homepage link says who the program fits");
   assert.equal(PROGRAMS[1].hoursLabel, `${getCurriculum().program.total_hours} program hours`);
   assert.equal(BASIC_CERTIFICATES.length, 6);
@@ -262,7 +262,13 @@ assert.deepEqual(hub({}), []);
   assert.equal(academyHours("Grace Academy"), 24);
   assert.equal(academyHours("Prosperity & Stewardship Academy"), 28);
   assert.equal(academyHours("Signs & Wonders Academy"), 36);
-  for (const program of PROGRAMS) assert.ok(program.hoursLabel.endsWith("program hours"));
+  const ministers = PROGRAMS.find(program => program.key === "ministers")!;
+  assert.equal(ministers.hoursLabel, "7 modules · 70 lessons");
+  assert.equal(ministers.availability, "outline");
+  const outline = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content/ministers-training/catalog-lessons.json"), "utf8")) as Record<string, string[]>;
+  assert.equal(Object.keys(outline).length, 7);
+  assert.ok(Object.values(outline).every(lessons => lessons.length === 10 && new Set(lessons).size === 10));
+  for (const program of PROGRAMS.filter(p => p.key !== "ministers")) assert.ok(program.hoursLabel.endsWith("program hours"));
   const pages = ["app/page.tsx", "app/programs/page.tsx", "app/programs/advanced-certificate/page.tsx", "lib/programs.ts"].map((file) => fs.readFileSync(path.join(process.cwd(), file), "utf8"));
   for (const source of pages) assert.ok(!/contact hours/i.test(source), "use 'program hours' throughout");
   assert.ok(pages[0].includes("Raising a supernatural army"), "homepage keeps its headline");

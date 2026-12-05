@@ -9,10 +9,12 @@ import sourceCatalogs from "../content/program-catalogs.json";
  * accreditation claims, or statistics that are not in the KTI catalogs.
  */
 
-export type ProgramAvailability = "open" | "intake" | "presale" | "coming-soon";
+export const COMBINED_CATALOG_PDF = "/catalog/kti-combined-catalog.pdf";
+
+export type ProgramAvailability = "open" | "intake" | "presale" | "coming-soon" | "outline";
 
 export type ProgramSummary = {
-  key: "believers" | "advanced" | "basic" | "specialized";
+  key: "believers" | "advanced" | "basic" | "specialized" | "ministers";
   /** Plural label used by the homepage program links. */
   linkLabel: string;
   title: string;
@@ -37,6 +39,7 @@ export const AVAILABILITY_LABELS: Record<ProgramAvailability, string> = {
   intake: "Enrolls by intake",
   presale: "Enroll now · classes coming soon",
   "coming-soon": "Coming soon",
+  outline: "Course outline available",
 };
 
 export const PROGRAMS: readonly ProgramSummary[] = [
@@ -99,6 +102,21 @@ export const PROGRAMS: readonly ProgramSummary[] = [
     learn: "Academies in subjects ranging from prayer and faith to marriage, leadership, and church administration.",
     next: "Choose one academy. US$50 covers that academy.",
     fit: "Explore one subject in depth, such as prayer, marriage, or church leadership.",
+  },
+  {
+    key: "ministers",
+    linkLabel: "Ministers Training",
+    title: "Ministers Training",
+    href: "/programs/ministers-training",
+    image: "/assets/programs/advanced.webp",
+    imageAlt: "A teacher holding an open Bible speaks to a small group",
+    availability: "outline",
+    hoursLabel: "7 modules · 70 lessons",
+    priceLabel: "Contact KTI for tuition",
+    audience: "People preparing for ministry and ministers developing their practice.",
+    learn: "Study the call to ministry, character, biblical interpretation, preaching, ministry in the Spirit, pastoral care and leadership.",
+    next: "Explore the seven modules in the catalog.",
+    fit: "Prepare to preach, teach and care for a congregation.",
   },
 ];
 

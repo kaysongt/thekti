@@ -5,7 +5,7 @@ import { AVAILABILITY_LABELS, PROGRAMS, type ProgramSummary } from "@/lib/progra
 
 export const metadata = {
   title: "Programs",
-  description: "Choose a KTI program: free Believers Training, the Advanced Certificate in Biblical Studies, six Basic Certificate tracks at US$250 each, or explore 32 Specialized Academies.",
+  description: "Compare Believers Training, Ministers Training, six Basic Certificate tracks, 32 Specialized Academies and the Advanced Certificate in Biblical Studies.",
 };
 
 // Old links pointed at #basic-certificates and #specialized-academies on this page.
@@ -14,6 +14,7 @@ const ANCHOR: Record<ProgramSummary["key"], string> = {
   advanced: "program-advanced",
   basic: "basic-certificates",
   specialized: "specialized-academies",
+  ministers: "ministers-training",
 };
 
 export default function ProgramsPage() {
@@ -46,8 +47,8 @@ export default function ProgramsPage() {
           ))}
         </ul>
         <details className="catalog-languages">
-          <summary>Languages and upcoming materials</summary>
-          <p>Planned languages include English, Spanish, French and Portuguese. A Ministers Training Handbook is in development.</p>
+          <summary>Planned languages</summary>
+          <p>Planned languages include English, Spanish, French and Portuguese.</p>
         </details>
       </div>
     </main>

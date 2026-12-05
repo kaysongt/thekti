@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import CatalogLessonOutline from "@/components/CatalogLessonOutline";
+import ministersLessons from "@/content/ministers-training/catalog-lessons.json";
+import { COMBINED_CATALOG_PDF } from "@/lib/programs";
 import lessons from "@/content/believers-training/catalog-lessons.json";
 import { ACADEMY_DIRECTORY, BASIC_TRACKS } from "@/lib/catalog";
 import { getCurriculum } from "@/lib/curriculum";
@@ -9,13 +12,14 @@ import styles from "./catalog.module.css";
 
 export const metadata: Metadata = {
   title: "KTI Combined Catalog",
-  description: "Explore Believers Training, Specialized Academies, Basic Certificates and the Advanced Certificate in Biblical Studies. Browse the course outlines or print the complete KTI catalog.",
+  description: "Explore Believers Training, Specialized Academies, Basic Certificates, Ministers Training and the Advanced Certificate in Biblical Studies. Browse the course outlines or print the complete KTI catalog.",
 };
 
 const sections = [
   ["believers-training", "Believers Training"],
   ["specialized-academies", "Specialized Academies"],
   ["basic-certificates", "Basic Certificates"],
+  ["ministers-training", "Ministers Training"],
   ["advanced-certificate", "Advanced Certificate"],
 ] as const;
 
@@ -28,7 +32,10 @@ export default function CatalogPage() {
           <Link className="crumb" href="/programs">Programs</Link>
           <h1>KTI Combined Catalog</h1>
           <p className="deck">Find a program, see what you’ll study, and compare the hours involved.</p>
-          <PrintCatalog />
+          <div className="action-row program-actions">
+            <a className="btn gold" href={COMBINED_CATALOG_PDF} download>Download the official catalog (PDF)</a>
+            <PrintCatalog />
+          </div>
         </div>
       </header>
       <div className={"wrap " + styles.body} id="program-catalog">
@@ -37,11 +44,8 @@ export default function CatalogPage() {
         </nav>
         <section id="believers-training">
           <h2>Believers Training</h2>
-          <p>The Basic Training handbook covers seven modules in essential Christian doctrine. Each includes ten lessons. The closing study, <em>The Blessed Hope</em>, explores the believer’s hope in Christ’s return.</p>
-          {Object.entries(lessons).map(([title, topics]) => <details key={title}>
-            <summary>{title}</summary>
-            <ol>{topics.map(topic => <li key={topic}>{topic}</li>)}</ol>
-          </details>)}
+          <p>Believers Training covers essential Christian doctrine in seven modules and 70 lessons. The closing study, <em>The Blessed Hope</em>, explores the believer’s hope in Christ’s return.</p>
+          <CatalogLessonOutline modules={lessons} />
           <Link className={styles.more} href="/programs/believers-training">Explore Believers Training →</Link>
         </section>
         <section id="specialized-academies">
@@ -63,6 +67,12 @@ export default function CatalogPage() {
             <Link href={track.href}>View this certificate →</Link>
           </details>)}
           <Link className={styles.more} href="/programs/basic-certificates">Explore Basic Certificates →</Link>
+        </section>
+        <section id="ministers-training">
+          <h2>Ministers Training</h2>
+          <p>Seven modules and 70 lessons on ministerial calling, character and service. Follow the outline from discerning a call to ministry through preaching, pastoral care and leadership.</p>
+          <CatalogLessonOutline modules={ministersLessons} />
+          <Link className={styles.more} href="/programs/ministers-training">Explore Ministers Training →</Link>
         </section>
         <section id="advanced-certificate">
           <h2>Advanced Certificate in Biblical Studies</h2>

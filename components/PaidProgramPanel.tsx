@@ -7,12 +7,12 @@ import { db } from "@/lib/db";
 import { paidProgramCheckoutReady } from "@/lib/payments/stripe-client";
 
 /** Exactly what is being bought: name, one-time price, scope, and when classes run. */
-export function OrderSummary({ program, compact = false }: { program: PaidProgram; compact?: boolean }) {
+export function OrderSummary({ program, compact = false, amount = program.price }: { program: PaidProgram; compact?: boolean; amount?: number }) {
   const scope = program.kind === "basic" ? "This one track only" : "This one academy only";
   return (
     <dl className={`order-summary${compact ? " compact" : ""}`} aria-label="What you are enrolling in">
       <div><dt>Program</dt><dd>{program.name}</dd></div>
-      <div><dt>Tuition</dt><dd><strong>{usd(program.price)}</strong> one-time · {scope}</dd></div>
+      <div><dt>Tuition</dt><dd><strong>{usd(amount)}</strong> one-time · {scope}</dd></div>
       <div><dt>Classes</dt><dd>{PAID_AVAILABILITY}{compact ? "" : `. ${PAID_AVAILABILITY_DETAIL}`}</dd></div>
     </dl>
   );
@@ -32,12 +32,15 @@ export default async function PaidProgramPanel({ program }: { program: PaidProgr
   const records = student ? await db.getEnrollmentsForStudent(student.id) : [];
   const state = paidProgramState(program, records);
   const ready = paidProgramCheckoutReady(program.product);
-  const price = usd(program.price);
+  const enrollmentStatus = state === "payment-due" ? "pending" : "active";
+  const enrollment = records.find(r => r.product === program.product && r.status === enrollmentStatus);
+  const amount = enrollment?.amount ?? program.price;
+  const price = usd(amount);
 
   return (
     <section className="paid-panel" aria-label="Enrollment">
       {/* Nothing to buy for a pass holder, so no price is shown. */}
-      {state === "covered-by-pass" ? null : <OrderSummary program={program} />}
+      {state === "covered-by-pass" ? null : <OrderSummary program={program} amount={amount} />}
       {state === "covered-by-pass" ? (
         <div className="paid-panel-status">
           <p><Icon name="check-circle" /> Your Basic Certificates pass already covers this track. You don’t need to buy it again.</p>

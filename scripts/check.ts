@@ -64,6 +64,7 @@ import { issueAssessmentAttempt, verifyAssessmentAttempt } from "../lib/assessme
 import { prioritizeFreshQuestions } from "../lib/assessment-selection";
 import { findDiscussionLesson } from "../lib/discussion-target";
 import { isPrimaryRouteActive, PRIMARY_NAV_ITEMS } from "../lib/navigation";
+import { programPriceLookupKey } from "../lib/payments/program-price-keys";
 import { getStripeCatalogItem } from "../lib/payments/catalog";
 import {
   buildCheckoutSessionParams,
@@ -1083,6 +1084,17 @@ async function main() {
   });
 
   console.log("\npayments");
+  const academy = { plan: "certificate", product: "academy-grace", currency: "USD" } as const;
+  for (const amount of [50, 150]) {
+    check("academy checkout honors a recorded US$" + amount + " quote", () =>
+      assert.equal(getStripeCatalogItem({ ...academy, amount }).amountMinor, amount * 100));
+  }
+  check("academy prices retain separate Stripe lookups", () => {
+    assert.equal(programPriceLookupKey(academy.product, 50), "kti_academy_grace_usd");
+    assert.equal(programPriceLookupKey(academy.product, 150), "kti_academy_grace_usd_150");
+    assert.throws(() => getStripeCatalogItem({ ...academy, amount: 75 }));
+    assert.throws(() => getStripeCatalogItem({ ...academy, product: "basic-teenagers", amount: 50 }));
+  });
   const advancedPayment = getStripeCatalogItem({
     plan: "advanced",
     product: "advanced",

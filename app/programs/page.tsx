@@ -5,7 +5,7 @@ import { AVAILABILITY_LABELS, PROGRAMS, type ProgramSummary } from "@/lib/progra
 
 export const metadata = {
   title: "Programs",
-  description: "Compare Believers Training, Ministers Training, six Basic Certificate tracks, 32 Specialized Academies and the Advanced Certificate in Biblical Studies.",
+  description: "Compare Believers Training, Ministers Training, 32 Academy Programs, six Basic Certificate tracks and the Advanced Certificate in Biblical Studies.",
 };
 
 // Old links pointed at #basic-certificates and #specialized-academies on this page.

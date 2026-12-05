@@ -3,24 +3,24 @@ import Link from "next/link";
 
 import CatalogLessonOutline from "@/components/CatalogLessonOutline";
 import ministersLessons from "@/content/ministers-training/catalog-lessons.json";
-import { COMBINED_CATALOG_PDF } from "@/lib/programs";
+import { COMBINED_CATALOG_PDF, getProgram } from "@/lib/programs";
 import lessons from "@/content/believers-training/catalog-lessons.json";
-import { ACADEMY_DIRECTORY, BASIC_TRACKS } from "@/lib/catalog";
-import { getCurriculum } from "@/lib/curriculum";
+import { ACADEMY_DIRECTORY, BASIC_PRICE, BASIC_TRACKS, usd } from "@/lib/catalog";
+import { getCurriculum, PRICING } from "@/lib/curriculum";
 import PrintCatalog from "./PrintCatalog";
 import styles from "./catalog.module.css";
 
 export const metadata: Metadata = {
   title: "KTI Combined Catalog",
-  description: "Explore Believers Training, Specialized Academies, Basic Certificates, Ministers Training and the Advanced Certificate in Biblical Studies. Browse the course outlines or print the complete KTI catalog.",
+  description: "Explore Believers Training, Ministers Training, Academy Programs, Basic Certificate Programs and the Advanced Certificate in Biblical Studies. Browse the course outlines or print the complete KTI catalog.",
 };
 
 const sections = [
   ["believers-training", "Believers Training"],
-  ["specialized-academies", "Specialized Academies"],
-  ["basic-certificates", "Basic Certificates"],
   ["ministers-training", "Ministers Training"],
-  ["advanced-certificate", "Advanced Certificate"],
+  ["specialized-academies", "Academy Programs"],
+  ["basic-certificates", "Basic Certificate Programs"],
+  ["advanced-certificate", "Advanced Certificate Program"],
 ] as const;
 
 export default function CatalogPage() {
@@ -31,7 +31,7 @@ export default function CatalogPage() {
         <div className="wrap">
           <Link className="crumb" href="/programs">Programs</Link>
           <h1>KTI Combined Catalog</h1>
-          <p className="deck">Find a program, see what you’ll study, and compare the hours involved.</p>
+          <p className="deck">KingsWord Training Institute, the meeting point of Sound Theology and Revelation Depth.</p>
           <div className="action-row program-actions">
             <a className="btn gold" href={COMBINED_CATALOG_PDF} download>Download the official catalog (PDF)</a>
             <PrintCatalog />
@@ -44,21 +44,31 @@ export default function CatalogPage() {
         </nav>
         <section id="believers-training">
           <h2>Believers Training</h2>
+          <p><strong>{getProgram("believers").priceLabel}</strong></p>
           <p>Believers Training covers essential Christian doctrine in seven modules and 70 lessons. The closing study, <em>The Blessed Hope</em>, explores the believer’s hope in Christ’s return.</p>
           <CatalogLessonOutline modules={lessons} />
           <Link className={styles.more} href="/programs/believers-training">Explore Believers Training →</Link>
         </section>
+        <section id="ministers-training">
+          <h2>Ministers Training</h2>
+          <p><strong>{getProgram("ministers").priceLabel}</strong></p>
+          <p>Seven modules and 70 lessons on ministerial calling, character and service. Follow the outline from discerning a call to ministry through preaching, pastoral care and leadership.</p>
+          <CatalogLessonOutline modules={ministersLessons} />
+          <Link className={styles.more} href="/programs/ministers-training">Explore Ministers Training →</Link>
+        </section>
         <section id="specialized-academies">
-          <h2>Specialized Academies</h2>
+          <h2>Academy Programs</h2>
+          <p><strong>{getProgram("specialized").priceLabel}</strong></p>
           <p>{ACADEMY_DIRECTORY.length} short programs focus on a particular area of Christian life or ministry. Program hours range from 20 to 36.</p>
           <ul className={styles.academies}>{ACADEMY_DIRECTORY.map(academy => <li key={academy.name}>
             <span>{academy.href ? <Link href={academy.href}>{academy.name}</Link> : academy.name}</span>
             <span>{academy.hours} hrs</span>
           </li>)}</ul>
-          <Link className={styles.more} href="/programs/specialized-academies">Explore Specialized Academies →</Link>
+          <Link className={styles.more} href="/programs/specialized-academies">Explore Academy Programs →</Link>
         </section>
         <section id="basic-certificates">
-          <h2>Basic Certificates in Biblical Studies</h2>
+          <h2>Basic Certificate Programs</h2>
+          <p><strong>{usd(BASIC_PRICE)} per certificate</strong></p>
           <p>Choose the track for your calling or season of life. The five adult tracks each take 50 program hours. The track for teenagers takes 40.</p>
           {BASIC_TRACKS.map(track => <details key={track.slug}>
             <summary>{track.audience} <small>· {track.hours} hours</small></summary>
@@ -68,14 +78,9 @@ export default function CatalogPage() {
           </details>)}
           <Link className={styles.more} href="/programs/basic-certificates">Explore Basic Certificates →</Link>
         </section>
-        <section id="ministers-training">
-          <h2>Ministers Training</h2>
-          <p>Seven modules and 70 lessons on ministerial calling, character and service. Follow the outline from discerning a call to ministry through preaching, pastoral care and leadership.</p>
-          <CatalogLessonOutline modules={ministersLessons} />
-          <Link className={styles.more} href="/programs/ministers-training">Explore Ministers Training →</Link>
-        </section>
         <section id="advanced-certificate">
           <h2>Advanced Certificate in Biblical Studies</h2>
+          <p><strong>US{PRICING.advanced.label} for the entire program</strong></p>
           <p>{program.total_certificates} certificates · {program.total_hours} program hours · {program.total_courses} courses · {program.total_textbooks} textbooks</p>
           <p>{program.graduation_requirements}</p>
           {modules.map(unit => <details key={unit.slug}>

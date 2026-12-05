@@ -1,3 +1,4 @@
+import { ORIGINAL_ACADEMY_PRICE } from "./program-price-keys";
 import { programOffer } from "@/lib/programs";
 import { getModule, PRICING } from "@/lib/curriculum";
 import type { Enrollment, Plan } from "@/lib/db/types";
@@ -29,10 +30,11 @@ export function getStripeCatalogItem(
 ): StripeCatalogItem {
   const offer = programOffer(enrollment.product);
   if (offer) {
-    if (enrollment.plan !== "certificate" || enrollment.amount !== offer.amount || enrollment.currency.toLowerCase() !== "usd") {
+    const originalAcademyQuote = offer.product.startsWith("academy-") && enrollment.amount === ORIGINAL_ACADEMY_PRICE;
+    if (enrollment.plan !== "certificate" || (enrollment.amount !== offer.amount && !originalAcademyQuote) || enrollment.currency.toLowerCase() !== "usd") {
       throw new PaymentCatalogError("stored_price_mismatch", "The enrollment does not match this program.");
     }
-    return { key: "certificate", title: offer.title, amountMajor: offer.amount, amountMinor: offer.amount * 100, currency: "usd", priceEnvironmentVariable: null };
+    return { key: "certificate", title: offer.title, amountMajor: enrollment.amount, amountMinor: enrollment.amount * 100, currency: "usd", priceEnvironmentVariable: null };
   }
   const price = enrollment.plan === "advanced" ? PRICING.advanced : PRICING.certificate;
   let title: string;

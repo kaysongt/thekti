@@ -9,6 +9,8 @@ import sourceCatalogs from "../content/program-catalogs.json";
  * accreditation claims, or statistics that are not in the KTI catalogs.
  */
 
+export const ACADEMY_PRICE = 150;
+
 export const COMBINED_CATALOG_PDF = "/catalog/kti-combined-catalog.pdf";
 
 export type ProgramAvailability = "open" | "intake" | "presale" | "coming-soon" | "outline";
@@ -59,19 +61,34 @@ export const PROGRAMS: readonly ProgramSummary[] = [
     fit: "Build a foundation in Scripture, prayer, and life in your local church.",
   },
   {
-    key: "advanced",
-    linkLabel: "Advanced Certificates",
-    title: "Advanced Certificate in Biblical Studies",
-    href: "/programs/advanced-certificate",
-    image: "/assets/programs/advanced-2026.webp",
-    imageAlt: "An instructor teaching from an open Bible to a class",
-    availability: "intake",
-    hoursLabel: "172 program hours",
-    priceLabel: "US$250 per certificate · US$1,000 full program",
-    audience: "Pastors, ministry leaders, Bible teachers, church workers, small group leaders, missionaries, and new believers.",
-    learn: "Five certificates: Systematic Theology, Biblical Foundations, Old Testament Survey, New Testament Survey, and Spiritual Formation.",
-    next: "Study one certificate at a time, pass each topic quiz and course assessment at 80%, and complete all five for the Advanced Certificate.",
-    fit: "Study biblical theology in depth and prepare to teach or lead in ministry.",
+    key: "ministers",
+    linkLabel: "Ministers Training",
+    title: "Ministers Training",
+    href: "/programs/ministers-training",
+    image: "/assets/programs/advanced.webp",
+    imageAlt: "A teacher holding an open Bible speaks to a small group",
+    availability: "outline",
+    hoursLabel: "7 modules · 70 lessons",
+    priceLabel: "Free",
+    audience: "People preparing for ministry and ministers developing their practice.",
+    learn: "Study the call to ministry, character, biblical interpretation, preaching, ministry in the Spirit, pastoral care and leadership.",
+    next: "Explore the seven modules in the catalog.",
+    fit: "Prepare to preach, teach and care for a congregation.",
+  },
+  {
+    key: "specialized",
+    linkLabel: "Academy Programs",
+    title: "Academy Programs",
+    href: "/programs/specialized-academies",
+    image: "/assets/programs/academies-2026.webp",
+    imageAlt: "An open Bible and notebook on a desk",
+    availability: "presale",
+    hoursLabel: "20–36 program hours",
+    priceLabel: `US$${ACADEMY_PRICE} per program`,
+    audience: "Believers who want focused training in one area of Christian life.",
+    learn: "Academies in subjects ranging from prayer and faith to marriage, leadership, and church administration.",
+    next: "Choose an academy to see its outline and enrollment details.",
+    fit: "Explore one subject in depth, such as prayer, marriage, or church leadership.",
   },
   {
     key: "basic",
@@ -89,34 +106,19 @@ export const PROGRAMS: readonly ProgramSummary[] = [
     fit: "Choose a track for youth, leadership, the workplace, or creative ministry.",
   },
   {
-    key: "specialized",
-    linkLabel: "Specialized Academy",
-    title: "Specialized Academy",
-    href: "/programs/specialized-academies",
-    image: "/assets/programs/academies-2026.webp",
-    imageAlt: "An open Bible and notebook on a desk",
-    availability: "presale",
-    hoursLabel: "20–36 program hours",
-    priceLabel: "US$50 per academy",
-    audience: "Believers who want focused training in one area of Christian life.",
-    learn: "Academies in subjects ranging from prayer and faith to marriage, leadership, and church administration.",
-    next: "Choose one academy. US$50 covers that academy.",
-    fit: "Explore one subject in depth, such as prayer, marriage, or church leadership.",
-  },
-  {
-    key: "ministers",
-    linkLabel: "Ministers Training",
-    title: "Ministers Training",
-    href: "/programs/ministers-training",
-    image: "/assets/programs/advanced.webp",
-    imageAlt: "A teacher holding an open Bible speaks to a small group",
-    availability: "outline",
-    hoursLabel: "7 modules · 70 lessons",
-    priceLabel: "Contact KTI for tuition",
-    audience: "People preparing for ministry and ministers developing their practice.",
-    learn: "Study the call to ministry, character, biblical interpretation, preaching, ministry in the Spirit, pastoral care and leadership.",
-    next: "Explore the seven modules in the catalog.",
-    fit: "Prepare to preach, teach and care for a congregation.",
+    key: "advanced",
+    linkLabel: "Advanced Certificates",
+    title: "Advanced Certificate in Biblical Studies",
+    href: "/programs/advanced-certificate",
+    image: "/assets/programs/advanced-2026.webp",
+    imageAlt: "An instructor teaching from an open Bible to a class",
+    availability: "intake",
+    hoursLabel: "172 program hours",
+    priceLabel: "US$250 per certificate · US$1,000 full program",
+    audience: "Pastors, ministry leaders, Bible teachers, church workers, small group leaders, missionaries, and new believers.",
+    learn: "Five certificates: Systematic Theology, Biblical Foundations, Old Testament Survey, New Testament Survey, and Spiritual Formation.",
+    next: "Study one certificate at a time, pass each topic quiz and course assessment at 80%, and complete all five for the Advanced Certificate.",
+    fit: "Study biblical theology in depth and prepare to teach or lead in ministry.",
   },
 ];
 
@@ -281,7 +283,7 @@ export const BASIC_OFFERS = BASIC_CERTIFICATES.map((track) => ({
 export const BASIC_PASS = { product: "basic-certificates", title: "Basic Certificates · all six tracks", amount: 250 } as const;
 export const ACADEMY_OFFERS = ACADEMIES.map((title) => ({
   product: "academy-" + title.replace(/ Academy$/, "").toLowerCase().replace(/ & /g, "-and-").replace(/[^a-z0-9]+/g, "-"),
-  title, amount: 50,
+  title, amount: ACADEMY_PRICE,
 }));
 
 export function programOffer(product: unknown) {

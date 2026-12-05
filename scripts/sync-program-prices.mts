@@ -1,6 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import Stripe from "stripe";
 import { ACADEMY_OFFERS, BASIC_OFFERS } from "../lib/programs";
+import { programPriceLookupKey, stripeProgramId } from "../lib/payments/program-price-keys";
 import { STRIPE_API_VERSION } from "../lib/payments/stripe-version";
 
 async function sync() {
@@ -20,8 +21,8 @@ async function sync() {
   }
   const prices: Record<string, string> = {};
   for (const offer of [...BASIC_OFFERS, ...ACADEMY_OFFERS]) {
-    const lookup = "kti_" + offer.product.replaceAll("-", "_") + "_usd";
-    const productId = "kti_" + offer.product.replaceAll("-", "_");
+    const lookup = programPriceLookupKey(offer.product, offer.amount);
+    const productId = stripeProgramId(offer.product);
     const amount = offer.amount * 100;
     let price = (await stripe.prices.list({ lookup_keys: [lookup], limit: 1 })).data[0];
     if (!price) {

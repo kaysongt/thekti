@@ -16,7 +16,7 @@ import {
 } from "./programs";
 
 export const BASIC_PRICE = 250;
-export const ACADEMY_PRICE = 50;
+export { ACADEMY_PRICE } from "./programs";
 
 /** What a buyer is told about timing. Classes for these programs have not opened yet. */
 export const PAID_AVAILABILITY = "Classes coming soon";

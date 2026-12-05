@@ -1,3 +1,4 @@
+import { programPriceLookupKey, stripeProgramId } from "./program-price-keys";
 import programPrices from "./program-prices.json";
 import "server-only";
 
@@ -56,11 +57,17 @@ export async function createCheckoutForEnrollment(input: {
     }
     const ids: Record<string, string> = programPrices.prices;
     priceId = ids[offer.product];
+    if (catalog.amountMajor !== offer.amount) {
+      const lookup = programPriceLookupKey(offer.product, catalog.amountMajor);
+      const original = await stripe.prices.list({ lookup_keys: [lookup], active: true, limit: 1 });
+      priceId = original.data[0]?.id ?? "";
+    }
     if (!priceId || config.mode !== "live") throw new Error("This program price is unavailable.");
   }
   const stripePrice = await stripe.prices.retrieve(priceId);
   if (
     !stripePrice.active ||
+    (offer && stripePrice.product !== stripeProgramId(offer.product)) ||
     stripePrice.type !== "one_time" ||
     stripePrice.currency.toLowerCase() !== catalog.currency ||
     stripePrice.unit_amount !== catalog.amountMinor

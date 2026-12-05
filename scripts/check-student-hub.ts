@@ -106,7 +106,7 @@ assert.deepEqual(hub({}), []);
   assert.equal(ACADEMIES_CATALOG.length, 24);
   assert.equal(new Set(ACADEMY_DIRECTORY.map((a) => a.name)).size, 32);
   assert.equal(ACADEMY_DIRECTORY.filter((a) => !a.href).length, 8);
-  assert.ok(ACADEMIES_CATALOG.every((a) => a.price === 50 && ACADEMY_SUBJECTS.includes(a.subject)));
+  assert.ok(ACADEMIES_CATALOG.every((a) => a.price === 150 && ACADEMY_SUBJECTS.includes(a.subject)));
   assert.equal(academyBySlug("grace")?.name, "Grace Academy");
   assert.equal(basicTrackBySlug("teenagers")?.pdfFeeNote, "Current tuition is US$250. The catalog PDF lists an earlier fee.");
 
@@ -240,10 +240,10 @@ assert.deepEqual(hub({}), []);
 
 // Program data: verified hours, six Basic tracks (Teenagers 40, the rest 50), "program hours" wording.
 {
-  assert.deepEqual(PROGRAMS.map((p) => p.linkLabel), ["Believers Training", "Advanced Certificates", "Basic Certificates", "Specialized Academy", "Ministers Training"]);
-  assert.deepEqual(PROGRAMS.map((p) => p.href), ["/programs/believers-training", "/programs/advanced-certificate", "/programs/basic-certificates", "/programs/specialized-academies", "/programs/ministers-training"]);
+  assert.deepEqual(PROGRAMS.map((p) => p.linkLabel), ["Believers Training", "Ministers Training", "Academy Programs", "Basic Certificates", "Advanced Certificates"]);
+  assert.deepEqual(PROGRAMS.map((p) => p.href), ["/programs/believers-training", "/programs/ministers-training", "/programs/specialized-academies", "/programs/basic-certificates", "/programs/advanced-certificate"]);
   assert.ok(PROGRAMS.every((p) => p.fit.length > 20), "each homepage link says who the program fits");
-  assert.equal(PROGRAMS[1].hoursLabel, `${getCurriculum().program.total_hours} program hours`);
+  assert.equal(PROGRAMS.find(p => p.key === "advanced")?.hoursLabel, `${getCurriculum().program.total_hours} program hours`);
   assert.equal(BASIC_CERTIFICATES.length, 6);
   for (const track of BASIC_CERTIFICATES) {
     assert.equal(track.hours, track.slug === "teenagers" ? 40 : 50, track.slug);
@@ -257,7 +257,7 @@ assert.deepEqual(hub({}), []);
     assert.equal(new Set(courses.map((c) => c.code)).size, track.hours / 2);
     assert.equal(BASIC_OFFERS.find((offer) => offer.product === "basic-" + track.slug)?.amount, 250);
   }
-  assert.ok(ACADEMY_OFFERS.every((offer) => offer.amount === 50));
+  assert.ok(ACADEMY_OFFERS.every((offer) => offer.amount === 150));
   assert.equal(academyHours("Prayer Academy"), 20);
   assert.equal(academyHours("Grace Academy"), 24);
   assert.equal(academyHours("Prosperity & Stewardship Academy"), 28);
@@ -265,6 +265,7 @@ assert.deepEqual(hub({}), []);
   const ministers = PROGRAMS.find(program => program.key === "ministers")!;
   assert.equal(ministers.hoursLabel, "7 modules · 70 lessons");
   assert.equal(ministers.availability, "outline");
+  assert.equal(ministers.priceLabel, "Free");
   const outline = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content/ministers-training/catalog-lessons.json"), "utf8")) as Record<string, string[]>;
   assert.equal(Object.keys(outline).length, 7);
   assert.ok(Object.values(outline).every(lessons => lessons.length === 10 && new Set(lessons).size === 10));

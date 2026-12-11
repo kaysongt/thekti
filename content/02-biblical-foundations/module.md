@@ -4,56 +4,34 @@ numeral: II
 title: Certificate in Biblical Foundations
 series: Unlocked Series
 hours: 36
+status: complete
 ---
 
-
-# Module II — Certificate in Biblical Foundations
-
-**Unlocked Series** · 36 Hours · 6 Courses
-
-## Module Overview
-
-Build a strong foundation for understanding the Bible as one unified revelation of God's redemptive plan. This module equips students with the essential tools to understand Scripture accurately, interpret it faithfully, and recognize Jesus Christ as its central theme from Genesis to Revelation.
-
-## What Students Gain
-
-Learn to read, interpret, and study the Bible accurately for yourself, tracing God's redemptive story from Genesis to Revelation and recognizing Christ throughout every book.
+# Certificate in Biblical Foundations
 
 ## Module Learning Outcomes
 
-*Draft from the module overview. Refine against the textbooks.*
+By the end of this certificate you can trace how Scripture reaches its readers, study a passage in its literary and historical setting, and test a proposed application against the text. You will follow the story of redemption from creation to new creation, explain how biblical writers present Christ across the canon, and help a learner correct a mistaken interpretation with care.
 
-1. [FROM BOOK] Outcome 1 — by the end of this certificate, students will be able to …
-2. [FROM BOOK] Outcome 2 — by the end of this certificate, students will be able to …
-3. [FROM BOOK] Outcome 3 — by the end of this certificate, students will be able to …
-4. [FROM BOOK] Outcome 4 — by the end of this certificate, students will be able to …
+## Courses and assigned books
 
-## Courses in This Certificate
+Each course has six one-hour topics and uses the corresponding book from Dr. Kay Ijisesan’s *Unlocked* series. Open your assigned textbook from the study library on this page.
 
-| Code | Course | Focus | Hrs | Lessons |
-|---|---|---|---|---|
-| BF 201 | [Introduction to the Bible](bf-201/course.md) | A Journey Through the Bible | 6 | 6 |
-| BF 202 | [Bible Study & Exegesis](bf-202/course.md) | How to Effectively Study the Bible | 6 | 6 |
-| BF 203 | [Hermeneutics](bf-203/course.md) | The Principles of Bible Interpretation | 6 | 6 |
-| BF 204 | [Redemptive Theology](bf-204/course.md) | The Story of Redemption | 6 | 6 |
-| BF 205 | [Christ-Centered Interpretation](bf-205/course.md) | Discovering Jesus in Every Book | 6 | 6 |
-| BF 206 | [Biblical Interpretation Errors](bf-206/course.md) | Common Errors in Bible Interpretation | 6 | 6 |
+| Course | Textbook | Work you will practice |
+|---|---|---|
+| [BF 201 · Introduction to the Bible](/courses/bf-201) | A Journey Through the Bible | Trace a text from its original audience through its place in the whole biblical story. |
+| [BF 202 · Bible Study & Exegesis](/courses/bf-202) | How to Study the Bible | Produce a study you can repeat, from observation to an accountable response. |
+| [BF 203 · Hermeneutics](/courses/bf-203) | The Principles of Bible Interpretation | Defend a reading with evidence from language, literary form and historical setting. |
+| [BF 204 · Redemptive Theology](/courses/bf-204) | The Story of Redemption | Trace a promise across covenants to Christ and the hope of new creation. |
+| [BF 205 · Christ-Centered Interpretation](/courses/bf-205) | Discovering Jesus in Every Book | Connect an earlier passage to Christ and show the textual basis for that connection. |
+| [BF 206 · Biblical Interpretation Errors](/courses/bf-206) | Common Errors in Bible Interpretation | Diagnose a misuse of Scripture and explain a better reading in a pastoral conversation. |
 
-## Required Textbooks
+## How to study
 
-- **BF 201** — [FROM BOOK] Textbook title, author, edition
-- **BF 202** — [FROM BOOK] Textbook title, author, edition
-- **BF 203** — [FROM BOOK] Textbook title, author, edition
-- **BF 204** — [FROM BOOK] Textbook title, author, edition
-- **BF 205** — [FROM BOOK] Textbook title, author, edition
-- **BF 206** — [FROM BOOK] Textbook title, author, edition
+Open the assigned chapters and biblical passages before the practical exercise. Keep a notebook for observations, questions and conclusions. Use a lesson’s quiz to check your understanding, then mark the topic complete to continue. If you miss a question, revisit the passage behind it before trying again.
 
-## Certificate Requirements
+## How assessment works
 
-- Complete all 6 courses (36 contact hours)
-- Pass every lesson quiz and course assessment at 80% or above
-- Submit all required course assignments
+Each course has six topic quizzes and a course assessment. Section A draws 20 multiple-choice questions worth 40 points. Section B has five short written responses worth 30 points in total. Section C is a 30-point essay with its own marking criteria.
 
-## Instructor Notes
-
-[FROM BOOK] Delivery notes, pacing guidance, and cohort considerations for this module.
+The pass mark is 80%. After you pass all six topic quizzes and score at least 80% on Section A, KTI grades your submitted written work on the 80–100% scale, equivalent to 48–60 of the 60 written points. Section A contributes its earned points to the final course grade. Complete the six courses to finish this 36-hour module.

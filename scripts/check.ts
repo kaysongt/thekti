@@ -39,6 +39,7 @@ import {
   getAssessmentBank,
   getCourseAudio,
   getCourseDoc,
+  getCourseMarkingItems,
   getCourseStatuses,
   getIndexes,
   getLesson,
@@ -162,7 +163,8 @@ async function main() {
   check("lesson discussions reject cross-module, unfinished, and nonexistent lessons", () => {
     assert.equal(findDiscussionLesson(curriculum.modules[0].slug, "st-101-1")?.row.n, 1);
     assert.equal(findDiscussionLesson(curriculum.modules[1].slug, "st-101-1"), null);
-    assert.equal(findDiscussionLesson(curriculum.modules[1].slug, "bf-201-1"), null);
+    assert.equal(findDiscussionLesson(curriculum.modules[1].slug, "bf-201-1")?.row.n, 1);
+    assert.equal(findDiscussionLesson(curriculum.modules[2].slug, "ot-301-1"), null);
     assert.equal(findDiscussionLesson(curriculum.modules[0].slug, "st-101-99"), null);
   });
   check("program calendar dates follow Nigeria rather than server UTC", () => {
@@ -830,8 +832,7 @@ async function main() {
   console.log("\nindexes");
   const { terms, scriptures } = getIndexes();
   check("glossary collects terms", () => assert.ok(terms.length > 100, `${terms.length}`));
-  // Module I is the only written module: 36 lessons, roughly one keyed
-  // :::scripture block each.
+  // Published lessons can add indexed references through :::scripture blocks.
   check("scripture index collects refs", () =>
     assert.ok(scriptures.length >= 30, `only ${scriptures.length} refs`)
   );
@@ -840,9 +841,30 @@ async function main() {
   const statuses = getCourseStatuses();
   const st101 = statuses.find((s) => s.course.slug === "st-101")!;
   check("st-101 reports complete", () => assert.equal(st101.complete, true));
-  check("a module II course reports incomplete", () =>
-    assert.equal(statuses.find((s) => s.course.slug === "bf-201")!.complete, false)
-  );
+  const foundations = curriculum.modules[1];
+  check("all six Biblical Foundations courses become available at their scheduled release", () => {
+    const before = getCourseStatuses(new Date("2026-12-01T10:59:59Z"));
+    const atRelease = getCourseStatuses(new Date("2026-12-01T11:00:00Z"));
+    const courses = atRelease.filter((entry) => entry.module.slug === foundations.slug);
+    assert.equal(courses.length, 6);
+    for (const entry of courses) {
+      assert.equal(entry.written, 6, entry.course.slug);
+      assert.equal(entry.available, true, entry.course.slug);
+      assert.equal(before.find((value) => value.course.slug === entry.course.slug)?.available, false);
+    }
+  });
+  check("Biblical Foundations papers contain six topic quizzes, a fresh retake and a scoreable written rubric", () => {
+    for (const item of foundations.courses) {
+      for (const row of getLessonRows(foundations, item)) {
+        assert.equal(getLessonQuizQuestions(foundations, item, row.n).length, 5, row.id);
+      }
+      const bank = getAssessmentBank(foundations, item);
+      assert.ok(bank.length >= 40, item.slug);
+      assert.ok(bank.every((q) => q.options.filter((o) => o.correct).length === 1));
+      const rubric = getCourseMarkingItems(foundations, item);
+      assert.equal(rubric.reduce((sum, row) => sum + row.max, 0), 60, item.slug);
+    }
+  });
   check("completed Module I content stays locked before its release date", () => {
     const prelaunch = getCourseStatuses(new Date("2026-08-31T12:00:00Z"));
     assert.equal(prelaunch.find((s) => s.course.slug === "st-101")!.available, false);
@@ -1756,7 +1778,8 @@ async function main() {
     assert.ok(moduleDoc.html.includes("Module Learning Outcomes"));
   });
   check("unfinished module guides do not expose authoring placeholders or draft links", () => {
-    for (const upcoming of getCurriculum().modules.slice(1)) {
+    assert.equal(getModuleDoc(curriculum.modules[1]).ready, true);
+    for (const upcoming of getCurriculum().modules.slice(2)) {
       const guide = getModuleDoc(upcoming);
       assert.equal(guide.ready, false);
       assert.equal(guide.html, "");

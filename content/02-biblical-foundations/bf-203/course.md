@@ -6,80 +6,40 @@ subtitle: The Principles of Bible Interpretation
 module: Biblical Foundations
 hours: 6
 lessons: 6
-status: template
+status: complete
 ---
-
 
 # BF 203 — Hermeneutics
 
-### The Principles of Bible Interpretation
+A teenager opens Philippians 4:13 before an exam and wonders whether it guarantees a pass. A ministry leader studying Daniel wants to know which details of a vision she can explain confidently. In both situations the reader needs to know what Scripture actually says, why it was said, and what faithfulness looks like now. This course gives the reader a way to do that work in public, where another person can follow the reasoning.
 
-**Module II: Biblical Foundations** · 6 Hours · 6 Lessons
+## Required reading
 
----
+Dr. Kay Ijisesan, *Unlocked: The Principles of Bible Interpretation*, KingsWord, chapters 1–16. Use the chapter numbers to find your reading in the assigned textbook. Bring a Bible to each lesson. Each topic pairs the textbook reading with a worked passage, a practice exercise, and five questions.
 
-## Course Description
+| Lesson | Textbook | Workshop |
+|---|---|---|
+| 1. What a passage meant before I read it | Chapters 1–4 | Separate observation, meaning, and response in Nehemiah 8. |
+| 2. Reading a verse inside its argument | Chapters 5–7 | Test an interpretation of Philippians 4 by reading both sides of the verse. |
+| 3. Words and worlds behind the passage | Chapters 8–9 | Weigh word-study claims in John 21 and historical claims about John 4. |
+| 4. Recognizing genre, imagery, and biblical patterns | Chapters 10–12 | Compare wisdom, poetry, and the connection Jesus makes between Numbers 21 and John 3. |
+| 5. Reading stories and visions for their intended effect | Chapters 13–14 | Follow how Jesus addresses a complaint in Luke 15 and how Daniel 7 interprets a vision. |
+| 6. Tracing fulfillment and practicing the word | Chapters 15–16 | Follow Isaiah into Acts 8 and turn a reading of James 1 into a concrete response. |
 
-Learn the essential principles and methods for interpreting Scripture accurately, responsibly, and faithfully across its many genres. This course equips believers to understand the Bible within its historical, literary, cultural, and theological context, distinguishing between descriptive and prescriptive passages and applying sound hermeneutical rules consistently. Students practice interpreting narrative, poetry, prophecy, and epistle, developing skills that guard against error and leave them able to study Scripture independently with confidence, integrity, and reverence for God's Word.
+## Course outcomes
 
-## Course Learning Outcomes
+:::objectives By the end of BF 203
+1. Explain how Scripture’s divine and human authorship guides the work of interpretation.
+2. Defend an interpretation using its literary setting, original audience, and relevant passages elsewhere in Scripture.
+3. Evaluate a claim about a biblical word or custom and communicate its degree of certainty.
+4. Demonstrate how genre shapes the reading of poetry, wisdom, parables, and visions.
+5. Trace a biblically supported connection to Christ and explain its practical implications.
+:::
 
-*By the end of this course, the student will be able to:*
+## Using the six hours
 
-1. [FROM BOOK] Outcome 1
-2. [FROM BOOK] Outcome 2
-3. [FROM BOOK] Outcome 3
-4. [FROM BOOK] Outcome 4
-5. [FROM BOOK] Outcome 5
+For each hour, spend about 20 minutes on the assigned textbook chapters and selected passages, 15 minutes on the worked example, 20 minutes on the practicum, and five minutes on the topic quiz. Take longer with a reading when needed. Keep the six practice notes. Together they form a record of how you observed details, tested conclusions, and applied what you learned.
 
-## Required Textbook
+## Course assessment
 
-- **Title:** [FROM BOOK]
-- **Author:** Dr. Kay Ijisesan
-- **Chapters mapped to this course:** [FROM BOOK]
-
-## Prerequisites
-
-None. Courses may be taken in sequence or independently within the module.
-
-## Course Structure
-
-| Lesson | Title | Duration | Textbook Chapter |
-|---|---|---|---|
-| 1 | [FROM BOOK] Topic 1 title | 1 hr | [FROM BOOK] |
-| 2 | [FROM BOOK] Topic 2 title | 1 hr | [FROM BOOK] |
-| 3 | [FROM BOOK] Topic 3 title | 1 hr | [FROM BOOK] |
-| 4 | [FROM BOOK] Topic 4 title | 1 hr | [FROM BOOK] |
-| 5 | [FROM BOOK] Topic 5 title | 1 hr | [FROM BOOK] |
-| 6 | [FROM BOOK] Topic 6 title | 1 hr | [FROM BOOK] |
-| — | **Course Assessment** | — | — |
-
-## Key Themes
-
-[FROM BOOK] 4–6 recurring themes drawn from the textbook, used to tie the lessons together.
-
-## Core Scripture Passages
-
-[FROM BOOK] The anchor passages this course returns to.
-
-## Assessment
-
-| Component | Weight |
-|---|---|
-| Lesson Quizzes | 30% |
-| Course Assignments | 30% |
-| Final Course Assessment | 40% |
-
-Pass mark: **80%**. See `assessment.md` for the full assessment.
-
-## Course Assignment
-
-[FROM BOOK] One written or practical assignment demonstrating mastery of the course outcomes.
-
-## Further Reading
-
-- [FROM BOOK]
-
-## Instructor Notes
-
-[FROM BOOK] Teaching cautions, common student questions, and recommended illustrations.
+The course assessment brings together the six workshops. A randomized set of 20 multiple-choice questions contributes 40 points. Five short responses contribute 30 points, and a passage-based essay contributes 30. The pass mark is 80%. The written-work scale for students who qualify through the course quizzes is applied by the LMS. The criteria on the paper show what earns credit for the work you submit.

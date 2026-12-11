@@ -2,124 +2,78 @@
 type: lesson
 course: BF 203
 lesson: 5
-title: [FROM BOOK] Topic 5 title
+title: Reading stories and visions for their intended effect
+subtitle: Parables, prophetic promises, and apocalyptic imagery
+reading: Chapters 13–14
 duration: 1 hr
-status: template
+status: complete
 ---
 
+Read chapters 13–14 and open Luke 15:1–10, Matthew 13:18–23, and Daniel 7:1–18. In each case the text offers clues about how to read what follows. Listen for a complaint, an explanation from Jesus, and an interpretation within a vision.
 
-# BF 203 · Topic 5
+:::objectives By the end of this lesson
+1. Identify the occasion and central force of a parable.
+2. Recognize when the biblical speaker gives particular details an explicit meaning.
+3. Use an interpretation within a prophetic vision to distinguish its clear pastoral message from uncertain particulars.
+:::
 
-## [FROM BOOK] Lesson Title
+## Hear the objection Jesus answers
 
-*Hermeneutics — The Principles of Bible Interpretation* · 1 hour
+Luke 15 begins with two groups reacting differently to Jesus’ welcome. People regarded as sinners draw near to hear him; other observers complain about the company he keeps. Jesus tells of a sheep and a coin. Read verses 4–10 in sequence. In each story something valuable is lost, someone seeks it, and recovery leads to shared joy. Jesus’ concluding comments connect that joy with repentance. A reader who pays attention only to the method of searching may miss what the critics were being asked to reconsider about the welcome God gives.
 
----
+Practice explaining this to someone preparing to teach the story of the coin. The number of coins and the act of sweeping make the loss and search intelligible. Luke supplies no list assigning each object a doctrine. The repeated invitation to rejoice and the concluding statement in verse 10 give you a firmer basis for a lesson about how a community responds when someone turns back to God.
 
-## Lesson Objectives
+Compare Matthew 13:18–23. Jesus explains features of the parable of the sower and relates the soils to responses to the word. Here a teacher who insisted on a single undifferentiated point would actually leave out Jesus’ explanation. The discipline is to notice who assigns a detail its meaning and where that assignment occurs. An explanation Jesus gives for seed in one parable does not automatically transfer to every other story with seed in it.
 
-*By the end of this lesson, the student will be able to:*
+## Read a vision alongside its given interpretation
 
-1. [FROM BOOK] Objective 1
-2. [FROM BOOK] Objective 2
-3. [FROM BOOK] Objective 3
+Read Daniel 7:1–14 slowly. Describe what Daniel sees without identifying present-day governments. Beasts emerge, dominion is contested, a court sits, and one like a son of man receives enduring dominion. Now read verses 15–18. Daniel asks for an interpretation. The answer identifies the beasts with kings and assures the holy ones that they will receive the kingdom. This gives a reader an interpretive foothold inside the book. Political power that appears monstrous from below remains accountable before God.
 
-## Source Material
+The reader can say something substantial to believers under pressure without dating every event. Tell them what the vision affirms about the limit of oppressive rule and the durability of God’s kingdom. If you propose a particular identification beyond what the interpreter explains, distinguish the proposal from the vision’s assurance. Read Revelation 1:1–3 alongside Daniel. Notice that Revelation expects its hearers to attend to and keep its message. Study of the future should affect faithfulness in the present.
 
-- **Textbook chapter / section:** [FROM BOOK]
-- **Page range:** [FROM BOOK]
+## Practicum
 
-## Key Scriptures
+Plan a five-minute group discussion for a church welcoming a returning member. Give the opening situation from Luke 15, one question about the two stories, and one practical way to share in the joy Jesus describes. Then compose a separate message of encouragement from Daniel 7:15–18. Mark the boundary between the vision’s explanation and any inference you make.
 
-- [FROM BOOK] Primary passage
-- [FROM BOOK] Supporting passage
-- [FROM BOOK] Supporting passage
+## Check your understanding
 
-## Key Terms
+:::quiz Topic 5 · five questions
+Q Why do the opening verses of Luke 15 matter for the story of the lost coin?
+- They identify the woman in the story as one of the critics.
+- They give the financial value of the lost coin.
+- They state where the audience later found the coin.
++ They identify the criticism of Jesus’ welcome to which the stories respond.
+= The narrative occasion identifies the concern the parables address.
 
-| Term | Definition |
-|---|---|
-| [FROM BOOK] | [FROM BOOK] |
-| [FROM BOOK] | [FROM BOOK] |
-| [FROM BOOK] | [FROM BOOK] |
+Q What evidence gives the central point of the sheep and coin stories particular weight?
+- Each search takes precisely the same amount of time.
+- The two owners use identical methods of recovery.
++ Both move from loss through recovery to joy, followed by Jesus’ comments about repentance.
+- All the details have obvious equivalents in temple worship.
+= The repeated movement and explicit conclusions direct interpretation.
 
-## Lesson Outline
+Q Why may a teacher distinguish the soils in Matthew 13:18–23?
+- The audience was already expert in farming.
++ Jesus explains their correspondence to different responses to the word.
+- Every parable carries exactly four spiritual stages.
+- Agricultural details always reveal separate doctrines.
+= The explanation comes from Jesus within the account.
 
-### I. [FROM BOOK] First main point
+Q When a reader encounters the strange beasts in Daniel 7, which next step has the strongest textual support?
++ Read the explanation given to Daniel in verses 15–18.
+- Identify a current event that fits each detail before continuing.
+- Use the first modern commentary that names a ruler.
+- Read the beasts as ordinary animals until the chapter ends.
+= The vision includes its own interpretation of the beasts and an assurance about the kingdom.
 
-[FROM BOOK] Teaching content — draw directly from the textbook, then expand.
+Q A class disagrees on a timeline drawn from Daniel 7. Which shared conclusion can they teach from verses 17–18?
+- The number of years before the kingdom can be calculated from the animals.
+- The holy ones must identify each ruler before they can take courage.
+- The political influence of the beasts can never come to an end.
++ Earthly rulers arise, while the kingdom received by the holy ones endures.
+= The explanation directly contrasts earthly kingdoms with the lasting kingdom.
+:::
 
-### II. [FROM BOOK] Second main point
+## Summary
 
-[FROM BOOK] Teaching content.
-
-### III. [FROM BOOK] Third main point
-
-[FROM BOOK] Teaching content.
-
-## Illustrations & Examples
-
-[FROM BOOK] Stories, analogies, or ministry examples that make the point land.
-
-## Application
-
-[FROM BOOK] How this truth changes the way the student thinks, prays, lives, or ministers.
-
-## Memory Verse
-
-> [FROM BOOK] Verse text — Reference
-
-## Reflection / Practicum
-
-[FROM BOOK] A short exercise the student completes before the next lesson.
-
-## Topic Quiz
-
-**1.** [FROM BOOK] Question 1
-
-   A. [FROM BOOK]
-   B. [FROM BOOK]
-   C. [FROM BOOK]
-   D. [FROM BOOK]
-
-   *Answer:* [FROM BOOK]
-
-**2.** [FROM BOOK] Question 2
-
-   A. [FROM BOOK]
-   B. [FROM BOOK]
-   C. [FROM BOOK]
-   D. [FROM BOOK]
-
-   *Answer:* [FROM BOOK]
-
-**3.** [FROM BOOK] Question 3
-
-   A. [FROM BOOK]
-   B. [FROM BOOK]
-   C. [FROM BOOK]
-   D. [FROM BOOK]
-
-   *Answer:* [FROM BOOK]
-
-**4.** [FROM BOOK] Question 4
-
-   A. [FROM BOOK]
-   B. [FROM BOOK]
-   C. [FROM BOOK]
-   D. [FROM BOOK]
-
-   *Answer:* [FROM BOOK]
-
-**5.** [FROM BOOK] Question 5
-
-   A. [FROM BOOK]
-   B. [FROM BOOK]
-   C. [FROM BOOK]
-   D. [FROM BOOK]
-
-   *Answer:* [FROM BOOK]
-
-## Lesson Summary
-
-[FROM BOOK] Three to five sentences restating the lesson's core truth.
+Parables have a setting and a rhetorical aim. Visions sometimes include interpretation that guides the reader through their imagery. In both cases, a teacher can be confident about the central claim and candid about unresolved details.

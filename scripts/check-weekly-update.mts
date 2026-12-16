@@ -17,6 +17,8 @@ for (const match of timings) {
 }
 assert.ok(lastEnd > 325, 'Captions include the closing message');
 const component = fs.readFileSync('components/ModuleOneUpdate.tsx', 'utf8');
+assert.ok(component.includes("Module 1 is open."), "Confirm that students can resume Module 1");
+assert.doesNotMatch(component, /2026-12-15|December 15, 2026|two-week overlap/i, "The old completion date must stay off the course and dashboard");
 assert.ok(component.includes('kind="captions"'));
 assert.ok(component.includes('<PreviousUpdate />'));
 assert.ok(component.includes('preload="none"'));

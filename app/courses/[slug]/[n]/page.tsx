@@ -94,7 +94,7 @@ export default async function TopicPage({ params }: Props) {
         </div>
         <div className="lesson-materials" aria-label="Lesson materials">
           {book ? <a className="btn sm quiet" href={book.viewUrl} target="_blank" rel="noopener noreferrer"><Icon name="book" /> Textbook</a> : null}
-          {courseLectures[course.slug] ? <Link className="btn sm quiet" href={`/courses/${course.slug}#course-lecture`}><Icon name="play" /> Watch lecture</Link> : null}
+          {courseLectures[course.slug] ? <Link className="btn sm quiet" href={`/courses/${course.slug}?lecture=${index}#course-lecture`}><Icon name="play" /> Watch this topic</Link> : null}
           {audio ? <Link className="btn sm quiet" href={`/courses/${course.slug}${listen}#audio-library-title`}><Icon name="play" /> {audio.edition ? "Listen to this reading" : "Audiobook"}</Link> : null}
           <a className="btn sm quiet" href="#discussion"><Icon name="message" /> Discussion</a>
         </div>

@@ -80,7 +80,7 @@ export default async function CoursePage({ params }: Props) {
             ) : (
               <Link className="btn primary" href={`/courses/${course.slug}/assessment`}>Open assessment</Link>
             )}
-            {lecture && <a className="btn quiet" href="#course-lecture">Watch lecture</a>}
+            {lecture && <a className="btn quiet" href="#course-lecture">Watch or listen to lecture</a>}
             {audio?.edition ? <a className="btn quiet" href="#audio-library-title">Listen to audiobook</a> : null}
             <a href="#course-materials">Course materials</a>
           </div>

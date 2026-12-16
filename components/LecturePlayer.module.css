@@ -40,3 +40,14 @@
 .lecture summary { padding: .7rem 0; font-weight: bold; }
 .lecture details button { text-decoration: underline; font-weight: bold; }
 .lecture button:focus-visible, .lecture summary:focus-visible { outline: 3px solid #a26e1d; outline-offset: 2px; }
+
+.tools, .tools label { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.tools { justify-content: space-between; }
+.tools select { min-height: 44px; padding: .45rem .7rem; color: #123961; background: white; border: 1px solid #91a3b7; border-radius: .4rem; font: inherit; }
+.tools button, .practice button, .practice a { font-weight: 600; text-decoration: underline; text-underline-offset: .16em; }
+.practice { background: #fff; border-left: .25rem solid #b0843e; padding: 1rem 1.15rem; margin: 1rem 0; line-height: 1.55; }
+.practice p { margin: .35rem 0; }
+.practice button { margin-right: 1.25rem; }
+.practice a { color: #143955; display: inline-block; padding: .6rem 0; }
+.lecture a:focus-visible, .tools select:focus-visible { outline: 3px solid #a26e1d; outline-offset: 2px; }
+.lecture video::cue { background: rgba(2,16,30,.93); color: #fff; }

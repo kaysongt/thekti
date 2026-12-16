@@ -1,8 +1,8 @@
 export const courseLectures: Record<string, { duration: number; video: string; audio: string }> = {
-  "bf-201": { duration: 224, video: "bf-201-lecture-mp4-0c71168449.bin", audio: "bf-201-lecture-mp3-03942166be.bin" },
-  "bf-202": { duration: 216.5, video: "bf-202-lecture-mp4-7d3a76aa3f.bin", audio: "bf-202-lecture-mp3-a742afde6a.bin" },
-  "bf-203": { duration: 224.25, video: "bf-203-lecture-mp4-ae4b5d98d2.bin", audio: "bf-203-lecture-mp3-9e1f78635b.bin" },
-  "bf-204": { duration: 222.5, video: "bf-204-lecture-mp4-66b464a60f.bin", audio: "bf-204-lecture-mp3-6c3ad02b40.bin" },
-  "bf-205": { duration: 223.75, video: "bf-205-lecture-mp4-c0ea52178f.bin", audio: "bf-205-lecture-mp3-dd2e3a4a4b.bin" },
-  "bf-206": { duration: 222, video: "bf-206-lecture-mp4-bffde998c1.bin", audio: "bf-206-lecture-mp3-01b5ceda72.bin" },
+  "bf-201": { duration: 338, video: "bf-201-guided-mp4-6fbb815ff2.bin", audio: "bf-201-guided-mp3-88d8e44534.bin" },
+  "bf-202": { duration: 325.75, video: "bf-202-guided-mp4-af462c9c7e.bin", audio: "bf-202-guided-mp3-3ebee13d3a.bin" },
+  "bf-203": { duration: 340.25, video: "bf-203-guided-mp4-fbab8fe4bc.bin", audio: "bf-203-guided-mp3-c2418e8465.bin" },
+  "bf-204": { duration: 334.75, video: "bf-204-guided-mp4-763caaf6d4.bin", audio: "bf-204-guided-mp3-351d73929c.bin" },
+  "bf-205": { duration: 345.75, video: "bf-205-guided-mp4-3c0fe9e2c8.bin", audio: "bf-205-guided-mp3-47e5602ea3.bin" },
+  "bf-206": { duration: 332.5, video: "bf-206-guided-mp4-19dd4b870a.bin", audio: "bf-206-guided-mp3-7e15034908.bin" },
 };

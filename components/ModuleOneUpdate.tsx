@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export function ModuleOneDeadline() {
   return <p className="notice good">
-    <strong>Module 1 completion deadline: <time dateTime="2026-12-15">December 15, 2026</time>.</strong>{" "}
-    Module 2 opens on <time dateTime="2026-12-01">December 1, 2026</time>. You can continue your Module 1 work during the two-week overlap.
+    <strong>Module 1 is open.</strong>{" "}
+    You can pick up where you left off, finish your lessons and submit any remaining assessments. Your progress and grades are saved.
   </p>;
 }
 

@@ -54,7 +54,7 @@ export default async function CurriculumPage({ searchParams }: { searchParams: P
         </div>
       ) : null}
 
-      <LaunchAccessNotice signedIn={Boolean(actor)} />
+      <LaunchAccessNotice signedIn={Boolean(actor)} modules={statuses} />
       <div className="cards">
         {statuses.map(({ module, available, coursesComplete }) => (
           <Link className="card" href={`/curriculum/${module.slug}`} key={module.slug}>
@@ -63,7 +63,7 @@ export default async function CurriculumPage({ searchParams }: { searchParams: P
                 Module {module.numeral} &middot; {module.hours} hrs
               </span>
               <span className={`avail ${available || (staffPreview && coursesComplete > 0) ? "now" : "soon"}`}>
-                {staffPreview ? coursesComplete > 0 ? "Course preview" : "Content in preparation" : available ? "Available now" : moduleReleaseLabel(module)}
+                {staffPreview ? coursesComplete > 0 ? "Course preview" : "Content in preparation" : available ? "Available now" : moduleReleaseLabel(module, available)}
               </span>
             </div>
             <span className="t">{module.short_title}</span>

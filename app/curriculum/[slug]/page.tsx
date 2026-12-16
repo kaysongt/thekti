@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import LaunchAccessNotice from "@/components/LaunchAccessNotice";
+import { courseLectures } from "@/lib/course-lectures";
 import { notFound } from "next/navigation";
 
 import { getCourseAudio, getCourseStatuses, getModuleDoc } from "@/lib/content";
@@ -39,6 +39,11 @@ export default async function ModulePage({ params }: Props) {
   const canReadMaterials = staffPreview || (isModuleReleased(module) && hasStudyAccess(actor, enrollments, module.slug));
   const statuses = getCourseStatuses().filter((s) => s.module.slug === module.slug);
   const moduleAvailable = statuses.length > 0 && statuses.every((status) => status.available);
+  const released = isModuleReleased(module);
+  const signIn = `/login?next=/curriculum/${module.slug}`;
+  const lectures = statuses.filter(({ course, available, complete }) =>
+    (available || (staffPreview && complete)) && courseLectures[course.slug]
+  ).length;
   const lessons = module.courses.length * module.lessons_per_course;
   const narrated = module.courses.filter(course => getCourseAudio(course.slug)?.edition).length;
   const [progress, assessments] = actor && canReadMaterials ? await Promise.all([
@@ -68,7 +73,7 @@ export default async function ModulePage({ params }: Props) {
       description: "A closing reflection and next-step charge after you have completed the module.",
       video: module.closing_video ?? module.video,
     },
-  ];
+  ].filter(briefing => briefing.video?.url);
 
   return (
     <main className="shell" id="main-content" tabIndex={-1}>
@@ -88,6 +93,7 @@ export default async function ModulePage({ params }: Props) {
         <div className="facts">
           <span className="tag">{module.hours} Hours</span>
           <span className="tag">{module.courses.length} Courses</span>
+          {lectures > 0 ? <a className="tag" href="#module-materials-title">{lectures} video lectures</a> : null}
           {narrated > 0 ? <a className="tag" href="#module-materials-title">{narrated} audiobooks</a> : null}
           <span className="tag">
             {module.lessons_per_course} Topics per course &middot; {lessons} total
@@ -102,14 +108,28 @@ export default async function ModulePage({ params }: Props) {
           Courses in preparation will become previewable once their content is complete.
         </div>
       ) : null}
-      <LaunchAccessNotice signedIn={Boolean(actor)} />
+
       {myState ? (
         <section className={`module-state is-${myState}`} aria-label="Your access to this module">
           <span className={`badge ${myState === "available" ? "open" : myState === "completed" ? "done" : myState === "awaiting-payment" ? "payment" : myState === "on-hold" ? "hold" : "scheduled"}`}>{MODULE_STATE_LABELS[myState]}</span>
           <p>{moduleStateExplanation(myState, module)}</p>
           {myState === "awaiting-payment" ? <Link className="btn primary sm" href="/dashboard#complete-payment">See payment options</Link> : null}
         </section>
-      ) : !staffPreview && !canReadMaterials ? <p className="notice">{moduleReleaseLabel(module)}. {module.number === 1 ? "Sign in with your registered account to start at the opening time." : "Access requires a cleared enrollment covering this module. Complete payment or contact KTI about your approved scholarship or minister waiver."}</p> : null}
+      ) : !staffPreview && !canReadMaterials ? (
+        <section className={moduleAvailable ? "notice good" : "notice"} aria-label="Module access">
+          <strong>{moduleAvailable ? `Module ${module.number} is open.` : moduleReleaseLabel(module, false)}</strong>
+          {moduleAvailable && !actor ? (
+            <>
+              <p>{module.number === 1
+                ? "Sign in with your registered account to start studying."
+                : "Sign in with the account enrolled in this module to open your lessons, recordings and assessments."}</p>
+              <Link className="btn primary sm" href={signIn}>Sign in to open Module {module.number}</Link>
+            </>
+          ) : moduleAvailable && actor ? (
+            <p>Your current account does not have access to this module. <Link href="/dashboard">Check your enrollment</Link> or contact <a href="mailto:kti@kingsword.org">kti@kingsword.org</a> if you already have approval.</p>
+          ) : null}
+        </section>
+      ) : null}
       {actor && canReadMaterials ? <StudentModuleProgress module={module} progress={progress} assessments={assessments} preview={staffPreview} /> : null}
       {module.number === 1 && canReadMaterials ? <><ModuleOneDeadline /><ModuleOneUpdate /></> : null}
       <h2>Courses</h2>
@@ -125,7 +145,7 @@ export default async function ModulePage({ params }: Props) {
               </span>
               <span className="meta">
                 <span className={`avail ${available ? "now" : "soon"}`}>
-                  {staffPreview ? complete ? "Course preview" : "Content in preparation" : available ? "Ready" : moduleReleaseLabel(module)}
+                  {staffPreview ? complete ? "Course preview" : "Content in preparation" : available ? "Ready" : moduleReleaseLabel(module, complete)}
                 </span>
               </span>
             </>
@@ -145,8 +165,10 @@ export default async function ModulePage({ params }: Props) {
 
       <section aria-labelledby="module-materials-title" style={{ marginTop: 36 }}>
         <div className="eyebrow">Your study library</div>
-        <h2 id="module-materials-title">Books &amp; audiobooks</h2>
-        {narrated ? (
+        <h2 id="module-materials-title">{lectures ? "Lectures, books and audiobooks" : "Books and audiobooks"}</h2>
+        {lectures ? (
+          <p>Each course includes a video lecture with slides and captions, a transcript and a chapter-by-chapter audiobook.</p>
+        ) : narrated ? (
           <p>Each Unlocked textbook includes computer narration. Open a course below to listen by chapter, change speed or download an MP3.</p>
         ) : (
           <p>Each book is matched to its course. Downloads open in Google Drive. If your browser previews a PDF, use its download button to save a copy.</p>
@@ -155,14 +177,19 @@ export default async function ModulePage({ params }: Props) {
           const audio = getCourseAudio(course.slug);
           return <details className="notice" key={course.slug}>
             <summary><strong>{course.code} · {course.title}</strong></summary>
+            {lectures > 0 && courseLectures[course.slug] ? (
+              <p><Link className="btn quiet" href={`/courses/${course.slug}#course-lecture`}>Watch lecture with slides</Link></p>
+            ) : null}
             <CourseBook slug={course.slug} />
             {audio?.edition ? <p><Link className="btn quiet" href={audio.folderUrl}>Listen to audiobook ({audio.tracks.length} tracks)</Link></p>
               : audio ? <p><a className="btn quiet" href={audio.folderUrl} target="_blank" rel="noopener noreferrer">Listen to audiobook ({audio.tracks.length} recordings)</a></p>
               : <p>Audiobook not yet supplied for this course.</p>}
           </details>;
         }) : <div className="notice">
-          Books and recordings are available to enrolled students when this module opens. {moduleReleaseLabel(module)}.
-          {!actor ? <p><Link href={`/login?next=/curriculum/${module.slug}`}>Sign in to access your materials</Link></p> : null}
+          {released ? (actor
+            ? "These materials require an active enrollment covering this module."
+            : "Use your enrolled account to access these materials.") : moduleReleaseLabel(module, false) + "."}
+          {!actor && released ? <p><Link href={signIn}>Sign in to access your materials</Link></p> : null}
         </div>}
         <p>Having trouble opening a file? Contact <a href="mailto:kti@kingsword.org">kti@kingsword.org</a> with the course code.</p>
       </section>
@@ -181,7 +208,7 @@ export default async function ModulePage({ params }: Props) {
         </Link>
       </section>
 
-      <section className="module-briefings">
+      {videoBriefings.length > 0 ? <section className="module-briefings">
         <div className="module-briefings-head">
           <div>
             <div className="eyebrow">Video briefings</div>
@@ -207,13 +234,11 @@ export default async function ModulePage({ params }: Props) {
                     allowFullScreen
                   />
                 </div>
-              ) : (
-                <small>Video briefing posts here when it is released by the Institute.</small>
-              )}
+              ) : null}
             </article>
           ))}
         </div>
-      </section>
+      </section> : null}
 
       <h2>Module guide</h2>
       <p className="deck" style={{ maxWidth: "62ch" }}>
@@ -221,10 +246,10 @@ export default async function ModulePage({ params }: Props) {
       </p>
 
       {doc.ready ? <div className="prose" dangerouslySetInnerHTML={{ __html: doc.html }} /> : (
-        <div className="notice">The detailed study guide is being prepared by the Institute. {moduleReleaseLabel(module)}. Course materials will appear here when they are ready.</div>
+        <div className="notice">The Institute is preparing the detailed study guide. {released ? null : moduleReleaseLabel(module, false) + "."}</div>
       )}
 
-      {!staffPreview ? <div style={{ marginTop: 36 }}>
+      {!staffPreview && !canReadMaterials && !myState ? <div style={{ marginTop: 36 }}>
         <Link
           href={moduleAvailable ? "/enroll?plan=certificate" : "/enroll?plan=advanced"}
           className="btn primary lg"

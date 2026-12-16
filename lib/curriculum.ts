@@ -133,7 +133,9 @@ export function isModuleReleased(module: Module, now = new Date()): boolean {
   return now.getTime() >= new Date(`${module.release_date}T11:00:00.000Z`).getTime();
 }
 
-export function moduleReleaseLabel(module: Module): string {
+/** Dates describe future releases only. Readiness and account access are separate. */
+export function moduleReleaseLabel(module: Module, ready: boolean, now = new Date()): string {
+  if (isModuleReleased(module, now)) return ready ? "Open now" : "Content in preparation";
   return `Opens ${formatModuleReleaseDate(module)} at ${MODULE_OPENING_TIME_LABEL}`;
 }
 

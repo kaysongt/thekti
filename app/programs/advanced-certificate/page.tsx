@@ -184,7 +184,7 @@ export default async function AdvancedCertificatePage() {
                 <div className="path-card-top">
                   <span>0{module.number}</span>
                   <span className={available ? "path-status is-ready" : "path-status"}>
-                    {available ? "Available" : moduleReleaseLabel(module)}
+                    {available ? "Available" : moduleReleaseLabel(module, available)}
                   </span>
                 </div>
                 <h3>{module.short_title}</h3>

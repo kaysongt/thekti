@@ -55,6 +55,7 @@ import {
   formatModuleReleaseDate,
   getCurriculum,
   isModuleReleased,
+  moduleReleaseLabel,
 } from "../lib/curriculum";
 import { ADMIN_NAV_ITEMS, isAdminRouteActive } from "../lib/admin-navigation";
 import { getCourseBook } from "../lib/course-materials";
@@ -842,6 +843,12 @@ async function main() {
   const st101 = statuses.find((s) => s.course.slug === "st-101")!;
   check("st-101 reports complete", () => assert.equal(st101.complete, true));
   const foundations = curriculum.modules[1];
+  check("Module 2 switches from its scheduled time to current readiness at noon WAT", () => {
+    assert.match(moduleReleaseLabel(foundations, true, new Date("2026-12-01T10:59:59Z")), /^Opens December 1, 2026/);
+    assert.equal(moduleReleaseLabel(foundations, true, new Date("2026-12-01T11:00:00Z")), "Open now");
+    assert.equal(moduleReleaseLabel(foundations, false, new Date("2026-12-16T11:00:00Z")), "Content in preparation");
+    assert.equal(moduleReleaseLabel(foundations, true, new Date("2026-12-16T11:00:00Z")), "Open now");
+  });
   check("all six Biblical Foundations courses become available at their scheduled release", () => {
     const before = getCourseStatuses(new Date("2026-12-01T10:59:59Z"));
     const atRelease = getCourseStatuses(new Date("2026-12-01T11:00:00Z"));

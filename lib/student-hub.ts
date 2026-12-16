@@ -9,7 +9,7 @@
 
 import { getModuleEnrollmentState, hasMinisterWaiver, hasStudyAccess } from "./access";
 import type { Module } from "./curriculum";
-import { formatModuleReleaseDate, getCurriculum } from "./curriculum";
+import { formatModuleReleaseDate, getCurriculum, isModuleReleased } from "./curriculum";
 import type { AssessmentSubmission, Enrollment, ProgressRecord, ScholarshipApplication, Student } from "./db/types";
 import { BELIEVERS, belongsToBelievers, currentAdvancedEnrollments } from "./program-membership";
 import believersModules from "../content/believers-training/modules.json";
@@ -179,9 +179,6 @@ export function buildBelievers(results: HubInput["believersResults"] = []): Beli
   return { kind: "believers", title: "Believers Training", next, completed, modules };
 }
 
-const RELEASE_HOUR_UTC = 11;
-const released = (module: Module, now: Date) => now.getTime() >= Date.parse(`${module.release_date}T${String(RELEASE_HOUR_UTC).padStart(2, "0")}:00:00.000Z`);
-
 function tuition(amount: number, currency: string) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
 }
@@ -234,7 +231,7 @@ function buildAdvanced(input: HubInput, plan: Enrollment[]): AdvancedHub {
     const ready = module.courses.every((course) => courseReady.has(course.slug));
     const state: ModuleState =
       enrollmentState === "suspended" ? "on-hold"
-      : !released(module, now) ? "scheduled"
+      : !isModuleReleased(module, now) ? "scheduled"
       : !access ? enrollmentState === "pending" ? "awaiting-payment" : "not-included"
       : !ready ? "in-preparation"
       : courses.every((c) => c.topicsDone === c.topics && c.assessment === "passed") ? "completed"

@@ -118,7 +118,7 @@ export default async function EnrollPage({
           {scholarshipIntent ? (
             <p className="notice">After enrollment, continue to the private scholarship application before paying.</p>
           ) : (
-            <p className="hint">Module 1 opens on its release date. Later modules require payment, an approved scholarship, or a minister waiver. {stripeConfigured ? "Pay online after registration." : "Payment instructions follow registration."}</p>
+            <p className="hint">You can start Modules 1 and 2 without paying upfront. You can study them at the same time. Modules 3–5 require payment, an approved scholarship or a minister waiver. {stripeConfigured ? "Pay online after registration." : "Payment instructions follow registration."}</p>
           )}
 
           {availableCount < program.total_certificates ? (

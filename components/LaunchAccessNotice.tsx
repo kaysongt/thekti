@@ -10,7 +10,7 @@ export default function LaunchAccessNotice({ signedIn, modules }: {
   return (
     <section className="notice" aria-label="Module access">
       <strong>Module access</strong>
-      <p>Registered students can start Module 1 without paying tuition upfront. Module 2 and later modules require payment, a verified minister waiver or an approved scholarship covering the module.</p>
+      <p>Everyone with Module 1 access can start Module 2 without finishing Module 1 or paying upfront. Modules 3–5 require payment, a verified minister waiver or an approved scholarship.</p>
       {[first, second].map(({ module, available }) => {
         const destination = `/curriculum/${module.slug}`;
         const href = available && !signedIn ? `/login?next=${destination}` : destination;

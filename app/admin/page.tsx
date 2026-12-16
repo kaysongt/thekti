@@ -249,6 +249,7 @@ export default async function AdminPage({
           <Link href={`/admin/progress?program=${p.key}`}>Student progress</Link>
           <Link href={`/admin?program=${p.key}#registrations`}>Registrations</Link>
           <Link href={p.href}>View program</Link>
+          {isAdministrator && p.key === "advanced" ? <Link href="/curriculum/02-biblical-foundations">Open Module 2 · Biblical Foundations</Link> : null}
         </article>)}</div></section>
       <nav className="admin-overview-grid" id="assessments" aria-label="Grading and scholarships" style={{ scrollMarginTop: 90 }}>
         <Link className="admin-overview-card" href="/admin/grading">

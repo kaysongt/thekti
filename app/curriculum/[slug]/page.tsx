@@ -112,7 +112,9 @@ export default async function ModulePage({ params }: Props) {
       {myState ? (
         <section className={`module-state is-${myState}`} aria-label="Your access to this module">
           <span className={`badge ${myState === "available" ? "open" : myState === "completed" ? "done" : myState === "awaiting-payment" ? "payment" : myState === "on-hold" ? "hold" : "scheduled"}`}>{MODULE_STATE_LABELS[myState]}</span>
-          <p>{moduleStateExplanation(myState, module)}</p>
+          <p>{module.number === 2 && myState === "available"
+            ? "You can start Biblical Foundations now, even if you still have Module 1 lessons or assessments to finish."
+            : moduleStateExplanation(myState, module)}</p>
           {myState === "awaiting-payment" ? <Link className="btn primary sm" href="/dashboard#complete-payment">See payment options</Link> : null}
         </section>
       ) : !staffPreview && !canReadMaterials ? (
@@ -122,7 +124,9 @@ export default async function ModulePage({ params }: Props) {
             <>
               <p>{module.number === 1
                 ? "Sign in with your registered account to start studying."
-                : "Sign in with the account enrolled in this module to open your lessons, recordings and assessments."}</p>
+                : module.number === 2
+                  ? "Sign in with your Module 1 or Module 2 account. You can begin even if you haven’t finished Module 1."
+                  : "Sign in with the account enrolled in this module to open your lessons, recordings and assessments."}</p>
               <Link className="btn primary sm" href={signIn}>Sign in to open Module {module.number}</Link>
             </>
           ) : moduleAvailable && actor ? (
@@ -133,7 +137,7 @@ export default async function ModulePage({ params }: Props) {
       {actor && canReadMaterials ? <StudentModuleProgress module={module} progress={progress} assessments={assessments} preview={staffPreview} /> : null}
       {module.number === 1 && canReadMaterials ? <><ModuleOneDeadline /><ModuleOneUpdate /></> : null}
       <h2>Courses</h2>
-      {actor && canReadMaterials ? <p><Link className="btn" href={`/curriculum/${module.slug}/thesis`}>Module thesis: instructions, submission and feedback</Link></p> : null}
+      {actor && canReadMaterials ? <p><Link className="btn" href={`/curriculum/${module.slug}/thesis`}>Module thesis status and instructions</Link></p> : null}
       <div className="stack">
         {statuses.map(({ course, available, complete }) => {
           const contents = (

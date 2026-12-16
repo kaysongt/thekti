@@ -10,6 +10,7 @@ import { isCoursePreview } from "@/lib/learning-mode";
 import LearningModeBanner from "@/components/LearningModeBanner";
 import { getCourseAudio, getCourseStatuses, getLesson, getLessonRows } from "@/lib/content";
 import Icon from "@/components/Icon";
+import { courseLectures } from "@/lib/course-lectures";
 import { getCourseBook } from "@/lib/course-materials";
 import { findCourse, getCurriculum, lessonId } from "@/lib/curriculum";
 import { db } from "@/lib/db";
@@ -93,6 +94,7 @@ export default async function TopicPage({ params }: Props) {
         </div>
         <div className="lesson-materials" aria-label="Lesson materials">
           {book ? <a className="btn sm quiet" href={book.viewUrl} target="_blank" rel="noopener noreferrer"><Icon name="book" /> Textbook</a> : null}
+          {courseLectures[course.slug] ? <Link className="btn sm quiet" href={`/courses/${course.slug}#course-lecture`}><Icon name="play" /> Watch lecture</Link> : null}
           {audio ? <Link className="btn sm quiet" href={`/courses/${course.slug}${listen}#audio-library-title`}><Icon name="play" /> {audio.edition ? "Listen to this reading" : "Audiobook"}</Link> : null}
           <a className="btn sm quiet" href="#discussion"><Icon name="message" /> Discussion</a>
         </div>

@@ -34,21 +34,36 @@ export function getModuleEnrollmentState(
   return "none";
 }
 
-/** Only paid/activated enrollments grant access to study material. */
+/** Active enrollment coverage is independent of open study access. */
 export function hasActiveAccess(enrollments: Enrollment[], moduleSlug: string): boolean {
   return getModuleEnrollmentState(enrollments, moduleSlug) === "active";
 }
 
-/** Launch admission is not a payment, waiver, or enrollment-status change. */
+export type StudyAccount = Pick<Student, "id"> & Partial<Pick<Student, "role">>;
+
+/** Hide duplicate checkout prompts when another active record already covers the product. */
+export function pendingAdvancedTuition(enrollments: Enrollment[]): Enrollment[] {
+  const plan = currentAdvancedEnrollments(enrollments);
+  return plan.filter((e) => e.status === "pending" && !hasActiveAccess(plan, e.product));
+}
+
+/** Study eligibility never changes tuition, progress or grades. */
 export function hasStudyAccess(
-  student: Pick<Student, "id"> | null,
+  student: StudyAccount | null,
   enrollments: Enrollment[],
   moduleSlug: string,
   now = new Date(),
 ): boolean {
   if (!student?.id) return false;
   if (hasActiveAccess(enrollments, moduleSlug)) return true;
-  const first = getCurriculum().modules[0];
+  const [first, second] = getCurriculum().modules;
+  if (second && moduleSlug === second.slug && isModuleReleased(second, now)) {
+    if (student.role === "admin") return true;
+    // Preserve explicit holds on this module or the full program.
+    if (enrollments.some((e) => e.status === "active" && e.accessSuspendedAt && enrollmentCoversModule(e, moduleSlug))) return false;
+    // Everyone admitted to Module 1 may begin Module 2, regardless of completion.
+    return Boolean(first && hasStudyAccess(student, enrollments, first.slug, now));
+  }
   return Boolean(first && moduleSlug === first.slug && isModuleReleased(first, now) &&
     currentAdvancedEnrollments(enrollments).some((e) => !e.accessSuspendedAt));
 }

@@ -9,9 +9,9 @@ import {
   STAFF_ACCESS_REQUIRED_PATH,
 } from "@/lib/login-redirect";
 import { isStripeCheckoutConfigured } from "@/lib/payments/stripe-client";
-import { getCurriculum } from "@/lib/curriculum";
+import { getCurriculum, isModuleReleased } from "@/lib/curriculum";
 import { formatRegistrationDeadline, getRegistrationDeadline, isRegistrationOpen } from "@/lib/registration";
-import { hasActiveAccess } from "@/lib/access";
+import { hasStudyAccess } from "@/lib/access";
 import ModuleAccessFields from "@/components/ModuleAccessFields";
 import AdminSubmitButton from "@/components/AdminSubmitButton";
 import { createStudentAccount, setStudentModuleAccess, resetStudentPassword, setStudentRole, reopenRegistration } from "../actions";
@@ -221,8 +221,8 @@ export default async function AdminSettings({
                   <form action={setStudentModuleAccess} className="admin-create-account">
                     <input type="hidden" name="studentId" value={p.id} />
                     <ModuleAccessFields modules={modules} selected={registrations.filter((e) => e.studentId === p.id && e.provider === "admin-grant" && e.status === "active" && !e.accessSuspendedAt).map((e) => e.product)} />
-                    <p className="admin-form-note">Saving changes only these administrator grants. Paid enrollments, scholarships, and the first module’s launch access still apply. Module release dates still apply.</p>
-                    <p className="admin-form-note">Other active enrollment access: {modules.filter((m) => hasActiveAccess(registrations.filter((e) => e.studentId === p.id && e.provider !== "admin-grant"), m.slug)).map((m) => m.short_title).join(", ") || "None"}.</p>
+                    <p className="admin-form-note">These checkboxes control manual grants only. Everyone with Module 1 access can also study Module 2, even before completing Module 1. Administrators can open Module 2 without a grant.</p>
+                    <p className="admin-form-note">Open for study now: {modules.filter((m) => isModuleReleased(m) && hasStudyAccess(p, registrations.filter((e) => e.studentId === p.id), m.slug)).map((m) => m.short_title).join(", ") || "None"}.</p>
                     <AdminSubmitButton label="Save module grants" />
                   </form>
                 </details>

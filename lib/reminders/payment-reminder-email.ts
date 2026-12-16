@@ -45,7 +45,7 @@ function timingCopy(
       subject: `Tuition reminder: ${timing.offeringTitle}`,
       heading: "Continue your studies",
       introduction:
-        "Module 1 is available to all registered students from its release time. To continue into later modules, complete payment or have an approved scholarship or verified minister waiver covering the module. If you have already been cleared, contact KTI before paying again.",
+        "Modules 1 and 2 are open to registered Advanced Certificate students. You can start Module 2 before finishing Module 1. To continue into later modules, complete payment or have an approved scholarship or verified minister waiver covering the module. If you have already been cleared, contact KTI before paying again.",
     };
   }
 
@@ -55,7 +55,7 @@ function timingCopy(
     eyebrow: "Enrollment reminder",
     subject: `Tuition due ${interval}: ${timing.offeringTitle}`,
     heading: `Prepare for your next module`,
-    introduction: `Module 1 is available to all registered students from its release time. Complete tuition before ${timing.startDateLabel} to continue into later modules. An approved scholarship or verified minister waiver covering the module also clears access. If you have already been cleared, contact KTI before paying again.`,
+    introduction: `Modules 1 and 2 are open to registered Advanced Certificate students. You can start Module 2 before finishing Module 1. Complete tuition before ${timing.startDateLabel} to continue into later modules. An approved scholarship or verified minister waiver covering the module also clears access. If you have already been cleared, contact KTI before paying again.`,
   };
 }
 
@@ -97,7 +97,7 @@ export function buildPaymentReminderEmail(input: PaymentReminderEmailInput): Pay
     html: `<!doctype html>
 <html lang="en">
   <body style="margin:0;background:#f4efe3;color:#102642;font-family:Arial,sans-serif;">
-    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Module 1 is open to registered students. Clear tuition before continuing into later modules.</div>
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Modules 1 and 2 are open. Tuition applies to later modules.</div>
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4efe3;padding:28px 12px;">
       <tr><td align="center">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;overflow:hidden;border:1px solid #dec780;border-radius:22px;background:#fffdf7;">

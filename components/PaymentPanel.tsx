@@ -63,15 +63,14 @@ export default async function PaymentPanel({
     >
       <div className="payment-heading">
         <div>
-          <h2 id="pending-payment-title">Complete your enrollment</h2>
+          <h2 id="pending-payment-title">Tuition and payment options</h2>
         </div>
         <span className="secure-payment-mark">
           {stripeConfigured ? "Secure checkout by Stripe" : "Bank transfer available"}
         </span>
       </div>
       <p>
-        Your account is ready. Apply an approved full-tuition code, pay securely by card,
-        or use the bank-transfer option. Module 1 opens to everyone registered. Later modules require payment or an approved scholarship/waiver covering that module.
+        You can study Modules 1 and 2 without paying upfront. To arrange tuition, use an approved code, pay by card or make a bank transfer.
       </p>
 
       {paymentMessage ? (
@@ -121,7 +120,7 @@ export default async function PaymentPanel({
                         : `Pay before ${paymentTiming.startDateLabel}`}
                     </strong>
                     <small>
-                      Module 1 is open to registered students from its release time. Later modules unlock after payment, an approved scholarship, or a verified tuition waiver is confirmed.
+                      Modules 3–5 require payment, an approved scholarship or a verified tuition waiver.
                     </small>
                   </div>
                 ) : null}

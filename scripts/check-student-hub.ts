@@ -184,8 +184,7 @@ assert.deepEqual(hub({}), []);
   assert.equal(next.kind, "awaiting-grading");
 }
 
-// Unpaid (legacy) registration: Module 1 is open to registered students, so study first;
-// once Module 1 work is finished, the payment step leads.
+// A pending tuition record does not interrupt study in Modules 1 and 2.
 {
   const pending = enrollment({ status: "pending", provider: null, providerRef: null, activatedAt: null });
   const first = advancedOf(hub({ enrollments: [pending] }));
@@ -195,11 +194,19 @@ assert.deepEqual(hub({}), []);
   const progress = m1.courses.flatMap((course) => lessons(course.slug, m1.lessons_per_course));
   const assessments = m1.courses.map((course) => submission(course.slug, { status: "graded", totalScore: 90, gradedAt: stamp }));
   const done = advancedOf(hub({ enrollments: [pending], progress, assessments }));
-  assert.equal(done.next.kind, "payment");
-  assert.equal(done.next.href, "#complete-payment");
-  // After Module 2 opens, an unpaid student sees it as awaiting payment, with an explanation.
-  const later = advancedOf(hub({ enrollments: [pending], now: new Date(`${m2.release_date}T12:00:00.000Z`) }));
-  assert.equal(later.modules[1].state, "awaiting-payment");
+  assert.equal(done.next.kind, "release");
+  const now = new Date(`${m2.release_date}T12:00:00.000Z`);
+  const courseReady = new Set([...m1.courses, ...m2.courses].map((c) => c.slug));
+  const open = { enrollments: [pending], now, courseReady };
+  const later = advancedOf(hub(open));
+  assert.equal(later.modules[1].state, "available");
+  assert.equal(advancedOf(hub({ ...open, progress, assessments })).next.href, "/courses/bf-201/1");
+  assert.equal(advancedOf(hub({ ...open, courseReady: ready })).modules[1].state, "in-preparation");
+  const single = advancedOf(hub({ ...open, enrollments: [enrollment({ product: m1.slug, plan: "certificate" })] }));
+  assert.deepEqual(single.modules.map((m) => m.state), ["available", "available"]);
+  assert.equal(advancedOf(hub({ ...open, enrollments: [pending, enrollment({})] })).payment, null);
+  const third = advancedOf(hub({ ...open, now: new Date(`${modules[2].release_date}T12:00:00Z`) }));
+  assert.equal(third.modules[2].state, "awaiting-payment");
 }
 
 // Minister waiver and approved scholarship: no payment step, funding is named.

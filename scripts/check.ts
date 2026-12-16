@@ -187,21 +187,25 @@ async function main() {
   });
   const advancedReminderTiming = getPaymentReminderTiming(
     { plan: "advanced", product: "advanced" },
-    new Date("2026-11-10T15:00:00Z")
+    new Date("2027-01-11T15:00:00Z")
   );
-  check("full-program reminders use Module 2, not the free launch module", () => {
-    assert.equal(advancedReminderTiming?.startDate, "2026-12-01");
+  check("tuition reminders start with Module 3 and skip Modules 1 and 2", () => {
+    for (const open of curriculum.modules.slice(0, 2)) {
+      assert.equal(getPaymentReminderTiming({ plan: "certificate", product: open.slug }, new Date("2026-12-16T12:00:00Z")), null);
+    }
+    assert.equal(getPaymentReminderTiming({ plan: "advanced", product: "advanced" }, new Date("2026-12-16T12:00:00Z"))?.milestone, null);
+    assert.equal(advancedReminderTiming?.startDate, "2027-02-01");
     assert.equal(advancedReminderTiming?.milestone, "21-days");
     assert.equal(advancedReminderTiming?.offeringTitle, curriculum.program.title);
   });
   const moduleReminderTiming = getPaymentReminderTiming(
-    { plan: "certificate", product: curriculum.modules[1].slug },
-    new Date("2026-11-24T16:00:00Z")
+    { plan: "certificate", product: curriculum.modules[2].slug },
+    new Date("2027-01-25T16:00:00Z")
   );
   check("single-certificate reminders use that module's opening", () => {
-    assert.equal(moduleReminderTiming?.startDate, "2026-12-01");
+    assert.equal(moduleReminderTiming?.startDate, "2027-02-01");
     assert.equal(moduleReminderTiming?.milestone, "7-days");
-    assert.equal(moduleReminderTiming?.offeringTitle, "Biblical Foundations");
+    assert.equal(moduleReminderTiming?.offeringTitle, "Old Testament Survey");
   });
   check("scholarships, settled codes, processing payments, and fresh checkout are suppressed", () => {
     const oldOpenAttempt = {
@@ -287,7 +291,7 @@ async function main() {
       scholarshipUrl: "https://www.thekti.org/scholarship?enrollment=example",
     });
     assert.match(email.subject, /due in 21 days/i);
-    assert.match(email.text, /Module 1 is available to all registered students/i);
+    assert.match(email.text, /Modules 1 and 2 are open/i);
     assert.match(email.text, /\$1,000/);
     assert.ok(email.html.includes("&lt;Kay&gt;"));
     assert.ok(!email.html.includes("Hello <Kay>"));
@@ -295,7 +299,7 @@ async function main() {
   check("late registrants are told the exact remaining time, not the milestone band", () => {
     const timing = getPaymentReminderTiming(
       { plan: "advanced", product: "advanced" },
-      new Date("2026-11-21T15:00:00Z")
+      new Date("2027-01-22T15:00:00Z")
     );
     assert.equal(timing?.milestone, "21-days");
     const email = buildPaymentReminderEmail({
@@ -1055,7 +1059,7 @@ async function main() {
     assert.equal(entitlementRedirectPath([{ ...enrollmentBase, status: "refunded" }]), "/enroll")
   );
 
-  check("registered students receive only Module 1 launch access without payment mutation", () => {
+  check("Module 1 admission and administrator access open Module 2 without progress or tuition changes", () => {
     const pending = [{ ...enrollmentBase, status: "pending" as const }];
     const before = JSON.stringify(pending);
     const visitor = { id: "registered" };
@@ -1067,7 +1071,22 @@ async function main() {
     const freeProgram = { ...enrollmentBase, status: "active" as const, product: "believers-training" };
     assert.equal(hasStudyAccess(visitor, [freeProgram], module.slug, launch), false);
     assert.equal(hasStudyAccess(visitor, [freeProgram, ...pending], module.slug, launch), true);
-    assert.equal(hasStudyAccess(visitor, pending, curriculum.modules[1].slug, new Date("2026-12-01T11:00:00Z")), false);
+    const second = curriculum.modules[1].slug;
+    const start = new Date("2026-12-01T11:00:00Z");
+    assert.equal(hasStudyAccess(visitor, pending, second, new Date(start.getTime() - 1)), false);
+    assert.equal(hasStudyAccess(visitor, pending, second, start), true);
+    assert.equal(hasStudyAccess(visitor, [{ ...pending[0], product: module.slug, plan: "certificate" }], second, start), true);
+    assert.equal(hasStudyAccess(visitor, [freeProgram], second, start), false);
+    assert.equal(hasStudyAccess(visitor, [], second, start), false);
+    assert.equal(hasStudyAccess(null, pending, second, start), false);
+    assert.equal(hasStudyAccess({ ...visitor, role: "admin" }, [], second, start), true);
+    assert.equal(hasStudyAccess({ ...visitor, role: "staff" }, [], second, start), false);
+    assert.equal(hasStudyAccess(visitor, [{ ...pending[0], status: "refunded" }], second, start), false);
+    assert.equal(hasStudyAccess(visitor, [{ ...pending[0], status: "canceled" }], second, start), false);
+    assert.equal(hasStudyAccess(visitor, [...pending, { ...pending[0], status: "active", product: second, accessSuspendedAt: start.toISOString() }], second, start), false);
+    const thirdStart = new Date("2027-02-01T12:00:00Z");
+    assert.equal(hasStudyAccess(visitor, pending, curriculum.modules[2].slug, thirdStart), false);
+    assert.equal(hasStudyAccess({ ...visitor, role: "admin" }, [], curriculum.modules[2].slug, thirdStart), false);
     for (const provider of ["minister-waiver", "scholarship", "manual", "stripe"]) assert.equal(hasStudyAccess(visitor, [{ ...enrollmentBase, status: "active", provider }], curriculum.modules[1].slug, launch), true);
     assert.equal(JSON.stringify(pending), before);
   });

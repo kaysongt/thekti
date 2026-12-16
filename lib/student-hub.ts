@@ -7,10 +7,10 @@
  * testable without a request (see scripts/check-student-hub.ts).
  */
 
-import { getModuleEnrollmentState, hasMinisterWaiver, hasStudyAccess } from "./access";
+import { getModuleEnrollmentState, hasMinisterWaiver, hasStudyAccess, pendingAdvancedTuition, type StudyAccount } from "./access";
 import type { Module } from "./curriculum";
 import { formatModuleReleaseDate, getCurriculum, isModuleReleased } from "./curriculum";
-import type { AssessmentSubmission, Enrollment, ProgressRecord, ScholarshipApplication, Student } from "./db/types";
+import type { AssessmentSubmission, Enrollment, ProgressRecord, ScholarshipApplication } from "./db/types";
 import { BELIEVERS, belongsToBelievers, currentAdvancedEnrollments } from "./program-membership";
 import believersModules from "../content/believers-training/modules.json";
 import { BASIC_TRACKS, SIX_TRACK_PASS, paidProgramByProduct } from "./catalog";
@@ -136,7 +136,7 @@ export type PaidHub = {
 export type HubProgram = AdvancedHub | BelieversHub | PaidHub;
 
 export type HubInput = {
-  student: Pick<Student, "id">;
+  student: StudyAccount;
   enrollments: Enrollment[];
   progress: ProgressRecord[];
   /** Latest submission per course, any module. */
@@ -215,10 +215,13 @@ function buildAdvanced(input: HubInput, plan: Enrollment[]): AdvancedHub {
   for (const row of input.assessments) if (row) assessments.set(row.courseSlug, row);
 
   const fullProgram = plan.some((e) => e.product === "advanced");
-  const covered = getCurriculum().modules.filter((module) => fullProgram || plan.some((e) => e.product === module.slug));
+  const covered = getCurriculum().modules.filter((module) =>
+    fullProgram || plan.some((e) => e.product === module.slug) ||
+    (module.number === 2 && hasStudyAccess(student, plan, module.slug, now))
+  );
   const suspended = plan.some((e) => e.status === "active" && e.accessSuspendedAt) && !plan.some((e) => e.status === "active" && !e.accessSuspendedAt);
   const waiver = hasMinisterWaiver(plan);
-  const pendingEnrollment = waiver ? undefined : plan.find((e) => e.status === "pending");
+  const pendingEnrollment = waiver ? undefined : pendingAdvancedTuition(plan)[0];
   const activeEnrollment = plan.find((e) => e.status === "active" && !e.accessSuspendedAt);
   const scholarship = input.scholarships?.find((a) => a.status === "approved" && plan.some((e) => e.id === a.enrollmentId));
 
@@ -230,7 +233,7 @@ function buildAdvanced(input: HubInput, plan: Enrollment[]): AdvancedHub {
     const access = hasStudyAccess(student, plan, module.slug, now);
     const ready = module.courses.every((course) => courseReady.has(course.slug));
     const state: ModuleState =
-      enrollmentState === "suspended" ? "on-hold"
+      enrollmentState === "suspended" && !access ? "on-hold"
       : !isModuleReleased(module, now) ? "scheduled"
       : !access ? enrollmentState === "pending" ? "awaiting-payment" : "not-included"
       : !ready ? "in-preparation"
@@ -279,15 +282,17 @@ function buildAdvanced(input: HubInput, plan: Enrollment[]): AdvancedHub {
         }
       }
     }
-    if (pendingEnrollment) {
-      const awaiting = modules.find((m) => m.state === "awaiting-payment" || (m.state === "scheduled" && getModuleEnrollmentState(plan, m.module.slug) === "pending"));
+    const awaiting = modules.find((m) => m.module.number >= 3 && (
+      m.state === "awaiting-payment" || (m.state === "scheduled" && getModuleEnrollmentState(plan, m.module.slug) === "pending")
+    ));
+    if (pendingEnrollment && awaiting && !pendingGrading.length && !modules.some((m) =>
+      m.module.number <= 2 && (m.state === "scheduled" || m.state === "in-preparation")
+    )) {
       return {
         kind: "payment",
         label: "Complete your enrollment payment",
         href: "#complete-payment",
-        detail: awaiting
-          ? `${awaiting.module.short_title} ${awaiting.state === "scheduled" ? `opens ${formatModuleReleaseDate(awaiting.module)} and ` : ""}unlocks after tuition, an approved scholarship, or a waiver is confirmed.`
-          : "Pay by card or bank transfer, or apply for a scholarship.",
+        detail: `${awaiting.module.short_title} ${awaiting.state === "scheduled" ? `opens ${formatModuleReleaseDate(awaiting.module)} and ` : ""}unlocks after tuition, an approved scholarship, or a waiver is confirmed.`,
       };
     }
     if (pendingGrading.length) {
@@ -314,7 +319,7 @@ function buildAdvanced(input: HubInput, plan: Enrollment[]): AdvancedHub {
     return { kind: "review", label: "Review your completed modules", href: "/curriculum", detail: "Every module in your plan is complete." };
   })();
 
-  const product = fullProgram ? null : covered[0];
+  const product = fullProgram ? null : covered.find((module) => plan.some((e) => e.product === module.slug));
   return {
     kind: "advanced",
     title: "Advanced Certificate in Biblical Studies",

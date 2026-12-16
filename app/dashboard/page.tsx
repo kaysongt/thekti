@@ -9,7 +9,7 @@ import LearningModeBanner from "@/components/LearningModeBanner";
 import ModuleOneUpdate, { ModuleOneDeadline } from "@/components/ModuleOneUpdate";
 import PaymentPanel from "@/components/PaymentPanel";
 import StudentWalkthrough from "@/components/StudentWalkthrough";
-import { hasMinisterWaiver } from "@/lib/access";
+import { hasMinisterWaiver, pendingAdvancedTuition } from "@/lib/access";
 import { currentStudent, isStaff } from "@/lib/auth";
 import { getCourseStatuses, getLessonRows, getModuleStatuses } from "@/lib/content";
 import { getCurriculum } from "@/lib/curriculum";
@@ -49,7 +49,7 @@ const passwordMessages: Record<string, { tone: "good" | "warn" | "bad"; text: st
 const paymentMessages: Record<string, { tone: "good" | "warn" | "bad"; text: string }> = {
   required: {
     tone: "warn",
-    text: "Module 1 is available to all registered students from its opening time. Payment or an approved scholarship/waiver is required for later modules. See the access details above.",
+    text: "Module 1 access includes Module 2, even if you have unfinished work. Modules 3–5 require payment, an approved scholarship or a waiver.",
   },
   success: {
     tone: "good",
@@ -305,17 +305,18 @@ export default async function DashboardPage({
   const shown = selected ? [selected] : programs;
 
   const ministerWaiver = hasMinisterWaiver(advancedEnrollments);
-  const pending = ministerWaiver ? [] : advancedEnrollments.filter((e) => e.status === "pending");
+  const pending = ministerWaiver ? [] : pendingAdvancedTuition(advancedEnrollments);
   const paymentMessage = ministerWaiver
     ? { tone: "good", text: "Your ordained-minister tuition waiver is active for the full program. No tuition payment is required. Please do not use any older checkout links; contact kti@kingsword.org if you have already paid." }
     : payment ? paymentMessages[payment] ?? null : null;
   const passwordMessage = password ? passwordMessages[password] : null;
   const accessMessage = access ? accessMessages[access] : null;
   const multiple = programs.length > 1;
+  const canStartFoundations = (item: AdvancedHub) => item.modules.some((m) => m.module.number === 2 && m.state === "available");
   const statusOf = (item: (typeof programs)[number]) =>
     item.kind === "believers" ? (item.completed === 7 ? "All 7 modules complete" : `${item.completed} of 7 modules complete`)
       : item.kind === "paid" ? item.statusLabel
-        : item.enrollmentStatus === "active" ? `Enrolled · ${item.planLabel}` : item.enrollmentStatus === "pending" ? "Payment due" : "Access on hold";
+        : item.enrollmentStatus === "active" ? `Enrolled · ${item.planLabel}` : item.enrollmentStatus === "pending" ? "Study access" : "Access on hold";
   const nameOf = (item: (typeof programs)[number]) => (item.kind === "advanced" ? "Advanced Certificate in Biblical Studies" : item.title);
 
   return (
@@ -351,6 +352,9 @@ export default async function DashboardPage({
           </Link>
         ) : null}
 
+        {student.role === "admin" && (staffPreview || !inAdvanced) ? (
+          <Link className="btn primary" href="/curriculum/02-biblical-foundations">Open Module 2 · Biblical Foundations</Link>
+        ) : null}
         {staffPreview ? (
           <section className="hub-program" aria-labelledby="preview-title">
             <details className="hub-courses">
@@ -368,7 +372,7 @@ export default async function DashboardPage({
           </section>
         ) : null}
 
-        {!programs.length && !staffPreview ? (
+        {!programs.length && !staffPreview && student.role !== "admin" ? (
           <section className="hub-program hub-empty" aria-labelledby="empty-title">
             <h2 id="empty-title">You have not joined a program yet</h2>
             <NextStep action={CHOOSE_PROGRAM_ACTION} tour />
@@ -448,11 +452,17 @@ export default async function DashboardPage({
                 <h2 id="advanced-title">{item.title}</h2>
                 <p className="hub-plan">{item.planLabel}{item.fundingLabel ? ` · ${item.fundingLabel}` : ""}</p>
               </div>
-              <span className={`badge ${item.enrollmentStatus === "active" ? "open" : item.enrollmentStatus === "pending" ? "payment" : "hold"}`}>
-                {item.enrollmentStatus === "active" ? "Enrolled" : item.enrollmentStatus === "pending" ? "Payment due" : "Access on hold"}
+              <span className={`badge ${item.enrollmentStatus === "suspended" ? "hold" : "open"}`}>
+                {item.enrollmentStatus === "active" ? "Enrolled" : item.enrollmentStatus === "pending" ? "Study access" : "Access on hold"}
               </span>
             </div>
             <NextStep action={item.next} tour={index === 0 || !multiple} />
+            {!staffPreview && canStartFoundations(item) ? (
+              <div className="notice good">
+                <Link className="btn primary sm" href="/curriculum/02-biblical-foundations">Open Module 2 · Biblical Foundations</Link>
+                <p>You can start now and return to any unfinished Module 1 work later.</p>
+              </div>
+            ) : null}
             {item.modules.some((m) => m.module.number === 1 && m.state === "available") ? <ModuleOneDeadline /> : null}
             <ResultsPanel hub={item} />
 
@@ -461,7 +471,7 @@ export default async function DashboardPage({
                 <h3 id="modules-title">Your modules</h3>
                 <ModuleList modules={item.modules} />
                 {item.modules.length < getCurriculum().modules.length ? (
-                  <p className="hint">Your plan covers one certificate. <a href={`mailto:${program.contact.email}?subject=${encodeURIComponent("Add a KTI certificate")}`}>Ask KTI about adding another</a>.</p>
+                  <p className="hint"><a href={`mailto:${program.contact.email}?subject=${encodeURIComponent("Add a KTI certificate")}`}>Ask KTI about adding another</a>.</p>
                 ) : null}
               </section>
               <aside className="hub-aside">

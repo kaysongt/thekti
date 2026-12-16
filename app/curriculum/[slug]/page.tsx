@@ -40,6 +40,7 @@ export default async function ModulePage({ params }: Props) {
   const statuses = getCourseStatuses().filter((s) => s.module.slug === module.slug);
   const moduleAvailable = statuses.length > 0 && statuses.every((status) => status.available);
   const lessons = module.courses.length * module.lessons_per_course;
+  const narrated = module.courses.filter(course => getCourseAudio(course.slug)?.edition).length;
   const [progress, assessments] = actor && canReadMaterials ? await Promise.all([
     db.getProgress(actor.id),
     Promise.all(module.courses.map((course) => db.getLatestAssessmentSubmission(actor.id, course.slug))),
@@ -87,6 +88,7 @@ export default async function ModulePage({ params }: Props) {
         <div className="facts">
           <span className="tag">{module.hours} Hours</span>
           <span className="tag">{module.courses.length} Courses</span>
+          {narrated > 0 ? <a className="tag" href="#module-materials-title">{narrated} audiobooks</a> : null}
           <span className="tag">
             {module.lessons_per_course} Topics per course &middot; {lessons} total
           </span>
@@ -144,13 +146,18 @@ export default async function ModulePage({ params }: Props) {
       <section aria-labelledby="module-materials-title" style={{ marginTop: 36 }}>
         <div className="eyebrow">Your study library</div>
         <h2 id="module-materials-title">Books &amp; audiobooks</h2>
-        <p>Each book is matched to its course. Downloads open in Google Drive; if your browser previews a PDF, use its download button to save a copy.</p>
+        {narrated ? (
+          <p>Each Unlocked textbook includes computer narration. Open a course below to listen by chapter, change speed or download an MP3.</p>
+        ) : (
+          <p>Each book is matched to its course. Downloads open in Google Drive. If your browser previews a PDF, use its download button to save a copy.</p>
+        )}
         {canReadMaterials ? module.courses.map((course) => {
           const audio = getCourseAudio(course.slug);
           return <details className="notice" key={course.slug}>
             <summary><strong>{course.code} · {course.title}</strong></summary>
             <CourseBook slug={course.slug} />
-            {audio ? <p><a className="btn quiet" href={audio.folderUrl} target="_blank" rel="noopener noreferrer">Listen to audiobook ({audio.tracks.length} recordings)</a></p>
+            {audio?.edition ? <p><Link className="btn quiet" href={audio.folderUrl}>Listen to audiobook ({audio.tracks.length} tracks)</Link></p>
+              : audio ? <p><a className="btn quiet" href={audio.folderUrl} target="_blank" rel="noopener noreferrer">Listen to audiobook ({audio.tracks.length} recordings)</a></p>
               : <p>Audiobook not yet supplied for this course.</p>}
           </details>;
         }) : <div className="notice">

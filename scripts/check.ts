@@ -902,7 +902,24 @@ async function main() {
   check("unknown courses do not inherit a book or another module's audio", () => {
     assert.equal(getCourseBook("unknown"), null);
     assert.equal(getCourseBook("__proto__"), null);
-    assert.equal(getCourseAudio("bf-201"), null);
+    assert.equal(getCourseAudio("unknown"), null);
+    assert.equal(getCourseAudio("__proto__"), null);
+  });
+  check("Biblical Foundations has the full Unlocked series in reading order", () => {
+    [20, 16, 16, 20, 16, 12].forEach((count, index) => {
+      const slug = "bf-" + (201 + index);
+      const audio = getCourseAudio(slug);
+      assert.ok(audio?.edition);
+      assert.equal(audio.tracks.length, count + (index === 1 ? 3 : 2));
+      assert.equal(audio.tracks[0].title, "Preface");
+      assert.equal(audio.tracks[count + 1].title, "Epilogue");
+      if (index === 1) assert.match(audio.tracks[count + 2].title, /^Appendix/);
+      audio.tracks.forEach((track, i) => {
+        assert.ok(track.seconds && track.seconds > 0);
+        assert.equal(track.url, "/audio/" + audio.edition + "/" + slug + "-" + String(i).padStart(2, "0") + ".bin");
+        if (i > 0 && i <= count) assert.ok(track.title.startsWith("Chapter " + i + " · "));
+      });
+    });
   });
   check("st-101 audiobook is mapped chapter by chapter", () =>
     assert.ok(audio && audio.tracks.length >= 10, `${audio?.tracks.length ?? 0} recordings`)

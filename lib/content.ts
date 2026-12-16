@@ -6,6 +6,7 @@ import {
   CONTENT_DIR,
   TODO,
   getCurriculum,
+  findCourse,
   isModuleReleased,
   lessonId,
   type Course,
@@ -181,17 +182,22 @@ export function getAssessmentWrittenHtml(module: Module, course: Course): string
   return start < 0 ? "" : mdToHtml(body.slice(start));
 }
 
-export type AudioTrack = { title: string; url: string };
-export type CourseAudio = { title: string; folderUrl: string; tracks: AudioTrack[] };
+export type AudioTrack = { title: string; url: string; seconds?: number };
+export type CourseAudio = { title: string; folderUrl: string; tracks: AudioTrack[]; edition?: string };
 
-/** Chapter-by-chapter audiobook supplied for each Module I textbook. */
+/** One library per module. Only the course's own recordings are eligible. */
 export function getCourseAudio(courseSlug: string): CourseAudio | null {
-  const raw = readRaw("01-systematic-theology", "audio-library.json");
+  const found = findCourse(courseSlug);
+  if (!found) return null;
+  const raw = readRaw(found.module.slug, "audio-library.json");
   if (!raw) return null;
   try {
     const library = JSON.parse(raw) as Record<string, CourseAudio>;
+    if (!Object.hasOwn(library, courseSlug)) return null;
     const course = library[courseSlug];
-    if (!course) return null;
+    if (!course?.tracks?.length) return null;
+    // Narrated books already follow the publisher's order, including the appendix.
+    if (course.edition) return course;
     const rank = (title: string) => {
       if (/preface/i.test(title)) return 0;
       if (/epilogue/i.test(title)) return 1000;

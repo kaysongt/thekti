@@ -71,6 +71,8 @@ export default async function TopicPage({ params }: Props) {
   const chapter = row.reading;
   const book = getCourseBook(course.slug);
   const audio = getCourseAudio(course.slug);
+  const firstChapter = /^preface/i.test(chapter) ? 0 : Number(chapter.match(/chapters?\s+(\d+)/i)?.[1] ?? 0);
+  const listen = audio?.edition ? "?listen=" + firstChapter : "";
 
   return (
     <main className="shell" id="main-content" tabIndex={-1}>
@@ -91,7 +93,7 @@ export default async function TopicPage({ params }: Props) {
         </div>
         <div className="lesson-materials" aria-label="Lesson materials">
           {book ? <a className="btn sm quiet" href={book.viewUrl} target="_blank" rel="noopener noreferrer"><Icon name="book" /> Textbook</a> : null}
-          {audio ? <Link className="btn sm quiet" href={`/courses/${course.slug}#audio-library-title`}><Icon name="play" /> Audiobook</Link> : null}
+          {audio ? <Link className="btn sm quiet" href={`/courses/${course.slug}${listen}#audio-library-title`}><Icon name="play" /> {audio.edition ? "Listen to this reading" : "Audiobook"}</Link> : null}
           <a className="btn sm quiet" href="#discussion"><Icon name="message" /> Discussion</a>
         </div>
         {!staffPreview && <p className="lesson-next">

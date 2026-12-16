@@ -13,6 +13,8 @@ import { findCourse, getCurriculum } from "@/lib/curriculum";
 import { db } from "@/lib/db";
 import { earlierLessonsComplete } from "@/lib/learning-progress";
 import { CourseBook } from "@/components/CourseBook";
+import LecturePlayer from "@/components/LecturePlayer";
+import { courseLectures } from "@/lib/course-lectures";
 import AudiobookPlayer from "@/components/AudiobookPlayer";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -46,6 +48,7 @@ export default async function CoursePage({ params }: Props) {
   const rows = getLessonRows(module, course);
   const doc = getCourseDoc(module, course);
   const audio = getCourseAudio(course.slug);
+  const lecture = audio?.edition === "unlocked-v1" ? courseLectures[course.slug] : undefined;
   const progress = await db.getProgress(student.id);
   const done = new Set(progress.map((p) => p.lessonId));
   const completed = rows.filter((r) => done.has(r.id)).length;
@@ -77,6 +80,7 @@ export default async function CoursePage({ params }: Props) {
             ) : (
               <Link className="btn primary" href={`/courses/${course.slug}/assessment`}>Open assessment</Link>
             )}
+            {lecture && <a className="btn quiet" href="#course-lecture">Watch lecture</a>}
             {audio?.edition ? <a className="btn quiet" href="#audio-library-title">Listen to audiobook</a> : null}
             <a href="#course-materials">Course materials</a>
           </div>
@@ -175,6 +179,7 @@ export default async function CoursePage({ params }: Props) {
 
       <section id="course-materials" aria-labelledby="materials-title">
         <h2 id="materials-title">Course materials</h2>
+        {lecture && <LecturePlayer key={course.slug + "-lecture"} slug={course.slug} title={course.title} {...lecture} />}
         <CourseBook slug={course.slug} />
         {audio?.edition ? (
           <AudiobookPlayer key={course.slug} slug={course.slug} book={audio} />

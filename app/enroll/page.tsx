@@ -40,7 +40,6 @@ export default async function EnrollPage({
       </> : <>
         <h1>{student ? "Confirm your enrollment" : "Create your account"}</h1>
         <OrderSummary program={paid} />
-        {paid.kind === "basic" && paid.pdfFeeNote ? <p className="hint">{paid.pdfFeeNote}</p> : null}
         {paidProgramCheckoutReady(paid.product) ? <>
           <p className="sub">{student
             ? `You are signed in as ${student.email}. Confirm to reserve your place, then pay ${usd(paid.price)} securely by card.`

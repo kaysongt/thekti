@@ -5,7 +5,7 @@ import Link from "next/link";
 import CatalogLessonOutline from "@/components/CatalogLessonOutline";
 import lessons from "@/content/ministers-training/catalog-lessons.json";
 import { getCurriculum } from "@/lib/curriculum";
-import { COMBINED_CATALOG_PDF, getProgram } from "@/lib/programs";
+import { catalogSection, getProgram } from "@/lib/programs";
 import styles from "../../catalog/catalog.module.css";
 
 const program = getProgram("ministers");
@@ -25,7 +25,7 @@ export default function MinistersTrainingPage() {
             <p className="deck">{program.learn}</p>
             <div className="action-row program-actions">
               <a className="btn gold" href="#module-outline">Browse the lessons</a>
-              <a className="btn ghost" href={COMBINED_CATALOG_PDF + "#page=13"}>Read the official catalog (PDF)</a>
+              <a className="btn ghost" href={catalogSection("ministers")}>Read the official catalog (PDF)</a>
             </div>
           </div>
           <Image className="program-hero-photo" src={program.image} alt={program.imageAlt} width={834} height={469} sizes="460px" />

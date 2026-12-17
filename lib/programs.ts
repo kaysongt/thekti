@@ -14,6 +14,12 @@ export const ACADEMY_PRICE = 150;
 
 export const COMBINED_CATALOG_PDF = "/catalog/kti-combined-catalog.pdf?v=20261216";
 
+/** Opening pages in the current KTI Programs Catalog, including its cover. */
+export function catalogSection(program: ProgramSummary["key"]) {
+  const page = { believers: 5, ministers: 13, specialized: 21, basic: 24, advanced: 28 };
+  return COMBINED_CATALOG_PDF + "#page=" + page[program];
+}
+
 export type ProgramAvailability = "open" | "intake" | "presale" | "coming-soon" | "outline";
 
 export type ProgramSummary = {
@@ -57,7 +63,7 @@ export const PROGRAMS: readonly ProgramSummary[] = [
     hoursLabel: "21 program hours",
     priceLabel: "Free",
     audience: "New and growing believers, and churches training their members.",
-    learn: "Seven essential classes on the new covenant, identity in Christ, the Word, the Holy Spirit, prayer, purpose, and stewardship.",
+    learn: "Seven modules and 70 lessons on the New Covenant, identity in Christ, Scripture, the Holy Spirit, prayer, calling and stewardship.",
     next: "Work through seven modules online. Each ends with a 15-question assessment that unlocks the next.",
     fit: "Build a foundation in Scripture, prayer, and life in your local church.",
   },
@@ -100,7 +106,7 @@ export const PROGRAMS: readonly ProgramSummary[] = [
     imageAlt: "A small group discussing Scripture together",
     availability: "presale",
     hoursLabel: "40–50 program hours",
-    priceLabel: "US$250 per track",
+    priceLabel: "US$250 per certificate",
     audience: "Teenagers, ministry leaders, small group leaders, marketplace believers, and Christian creatives.",
     learn: "Six short Biblical Studies tracks, each shaped for the people it serves.",
     next: "Choose the one track written for you. US$250 covers that track.",

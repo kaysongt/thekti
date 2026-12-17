@@ -5,7 +5,7 @@ import { currentStudent } from "@/lib/auth";
 import { believersModules, believersPath } from "@/lib/believers-modules";
 import { db } from "@/lib/db";
 import { belongsToBelievers } from "@/lib/program-membership";
-import { getProgram } from "@/lib/programs";
+import { catalogSection, getProgram } from "@/lib/programs";
 import { buildBelievers } from "@/lib/student-hub";
 
 const introAsset = "/assets/programs/believers-training-intro-v1";
@@ -88,7 +88,7 @@ export default async function BelieversTrainingPage() {
       <div className="wrap section">
         <section id="classes" aria-labelledby="modules-title">
           <h2 id="modules-title" className="section-title">The seven modules</h2>
-          <p>Each module has ten lessons. Submit the 15-question assessment to unlock the next module.</p>
+          <p>Each module includes ten lessons and a review. Submit the 15-question assessment to unlock the next module.</p>
           <ol className="bt-modules">
             {(hub?.modules ?? believersModules.map((m) => ({ number: m.number, slug: m.slug, title: m.title, state: "locked" as const, score: null, href: `${believersPath}/${m.slug}` }))).map((m) => (
               <li key={m.slug} className={`is-${hub ? m.state : "preview"}`}>
@@ -98,7 +98,7 @@ export default async function BelieversTrainingPage() {
                   {!hub && (
                     <details>
                       <summary>Lesson titles</summary>
-                      <ol>{believersModules.find((module) => module.slug === m.slug)?.lessons.map((lesson) => <li key={lesson.slug}>{lesson.title}</li>)}</ol>
+                      <ol>{believersModules.find((module) => module.slug === m.slug)?.lessons.slice(0, -1).map((lesson) => <li key={lesson.slug}>{lesson.title}</li>)}</ol>
                     </details>
                   )}
                   {hub && <span className="bt-module-state">
@@ -110,7 +110,7 @@ export default async function BelieversTrainingPage() {
               </li>
             ))}
           </ol>
-          <p>The handbook closes with <em>The Blessed Hope</em>, a study of Christ’s return.</p>
+          <p>The handbook closes with <em>The Blessed Hope</em>, a study of Christ’s return. <a href={catalogSection("believers")}>Read the official catalog (PDF)</a></p>
         </section>
         {hub ? (
           <p className="hint">Studying with your church? <Link href={`${believersPath}/assessment`}>Download the printable 50-question final assessment</Link>.</p>

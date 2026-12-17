@@ -1,11 +1,11 @@
 import Link from "next/link";
 
 import Icon from "@/components/Icon";
-import { BASIC_TRACKS, PAID_AVAILABILITY, usd } from "@/lib/catalog";
+import { BASIC_PRICE, BASIC_TRACKS, PAID_AVAILABILITY, usd } from "@/lib/catalog";
 
 export const metadata = {
   title: "Basic Certificates",
-  description: "Six Basic Certificate tracks in Biblical Studies. Each track is US$250, one-time, for that track.",
+  description: `Explore six Basic Certificates in Biblical Studies. Tuition is ${usd(BASIC_PRICE)} per certificate.`,
 };
 
 export default function BasicCertificatesPage() {
@@ -16,7 +16,7 @@ export default function BasicCertificatesPage() {
           <Link className="crumb" href="/programs">All programs</Link> <span aria-hidden="true">·</span> <Link className="crumb" href="/catalog#basic-certificates">Catalog outline</Link>
           <h1>Basic Certificates</h1>
           <p className="deck">Teenagers ages 13–18 study what Christians believe and how to read the Bible in 40 program hours. Each adult track pairs 50 program hours of biblical study with practice in a particular calling, from preparing sermons to leading a team at work.</p>
-          <p className="detail-facts">{usd(250)} per track · {PAID_AVAILABILITY}</p>
+          <p className="detail-facts">{usd(BASIC_PRICE)} per certificate · {PAID_AVAILABILITY}</p>
         </div>
       </header>
       <div className="wrap section">

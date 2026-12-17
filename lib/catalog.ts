@@ -6,6 +6,7 @@ import academyFocus from "../content/academy-focus.json";
  * from here, so a student sees the same name and price at every step.
  */
 import {
+  catalogSection,
   academyHours,
   ACADEMY_OFFERS,
   BASIC_CERTIFICATES,
@@ -43,9 +44,7 @@ export type BasicTrack = {
   requirements: string;
   assessment: string[];
   brochureUrl: string | null;
-  catalogUrl: string | null;
-  /** The Teenagers PDF predates the current tuition. */
-  pdfFeeNote: string | null;
+  catalogUrl: string;
 };
 
 export type Academy = {
@@ -58,7 +57,7 @@ export type Academy = {
   price: number;
   href: string;
   outline: string[];
-  catalogUrl: string | null;
+  catalogUrl: string;
 };
 
 const drive = (id: string | undefined) => (id ? `https://drive.google.com/file/d/${id}/view` : null);
@@ -87,8 +86,7 @@ export const BASIC_TRACKS: readonly BasicTrack[] = BASIC_CERTIFICATES.map((track
     requirements: detail?.requirements ?? "",
     assessment: detail?.assessment ?? [],
     brochureUrl: drive(detail?.brochure),
-    catalogUrl: drive(detail?.catalog),
-    pdfFeeNote: track.slug === "teenagers" ? `Current tuition is ${usd(offer.amount)}. The catalog PDF lists an earlier fee.` : null,
+    catalogUrl: catalogSection("basic"),
   };
 });
 
@@ -141,7 +139,7 @@ export const ACADEMIES_CATALOG: readonly Academy[] = ACADEMY_OFFERS.map((offer) 
     price: offer.amount,
     href: `/programs/specialized-academies/${slug}`,
     outline: detail?.courses ?? [],
-    catalogUrl: drive(detail?.catalog),
+    catalogUrl: catalogSection("specialized"),
   };
 });
 

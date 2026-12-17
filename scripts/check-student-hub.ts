@@ -8,7 +8,7 @@ import path from "node:path";
 
 import { getCurriculum } from "../lib/curriculum";
 import type { AssessmentSubmission, Enrollment } from "../lib/db/types";
-import { BASIC_OFFERS, ACADEMY_OFFERS, basicCatalog, ACADEMIES, academyHours, BASIC_CERTIFICATES, PROGRAMS } from "../lib/programs";
+import { catalogSection, COMBINED_CATALOG_PDF, BASIC_OFFERS, ACADEMY_OFFERS, basicCatalog, ACADEMIES, academyHours, BASIC_CERTIFICATES, PROGRAMS } from "../lib/programs";
 import { buildBelievers, buildPaid, buildStudentHub, type AdvancedHub, type BelieversHub } from "../lib/student-hub";
 import { ACADEMIES_CATALOG, ACADEMY_DIRECTORY, ACADEMY_SUBJECTS, BASIC_TRACKS, academyBySlug, basicTrackBySlug, paidProgramState } from "../lib/catalog";
 import believersModules from "../content/believers-training/modules.json";
@@ -108,7 +108,17 @@ assert.deepEqual(hub({}), []);
   assert.equal(ACADEMY_DIRECTORY.filter((a) => !a.href).length, 8);
   assert.ok(ACADEMIES_CATALOG.every((a) => a.price === 150 && ACADEMY_SUBJECTS.includes(a.subject)));
   assert.equal(academyBySlug("grace")?.name, "Grace Academy");
-  assert.equal(basicTrackBySlug("teenagers")?.pdfFeeNote, "Current tuition is US$250. The catalog PDF lists an earlier fee.");
+  assert.equal(basicTrackBySlug("teenagers")?.price, 250);
+  assert.ok(BASIC_TRACKS.every(track => track.catalogUrl === catalogSection("basic")));
+  assert.ok(ACADEMIES_CATALOG.every(academy => academy.catalogUrl === catalogSection("specialized")));
+  assert.deepEqual(PROGRAMS.map(p => catalogSection(p.key)),
+    [5, 13, 21, 24, 28].map(page => COMBINED_CATALOG_PDF + "#page=" + page));
+  const titles: Record<string, string[]> = JSON.parse(fs.readFileSync("content/believers-training/catalog-lessons.json", "utf8"));
+  for (const module of believersModules) {
+    assert.equal(module.lessons.at(-1)?.slug, "module-review-and-personal-integration");
+    assert.equal(titles[module.title].length, 10);
+    assert.deepEqual(module.lessons.slice(0, -1).map(lesson => lesson.title), titles[module.title]);
+  }
 
   // Enrollment keeps the chosen program through sign-in and lands on it in My studies.
   const enrollPage = fs.readFileSync(path.join(process.cwd(), "app/enroll/page.tsx"), "utf8");

@@ -41,12 +41,10 @@ export default async function AcademyPage({ params }: Props) {
           )}
         </section>
         <aside className="detail-aside">
-          {academy.catalogUrl ? (
-            <section aria-labelledby="docs-title">
-              <h2 id="docs-title">Documents</h2>
-              <ul className="doc-links"><li><a href={academy.catalogUrl} target="_blank" rel="noopener noreferrer">Academy catalog (PDF)</a></li></ul>
-            </section>
-          ) : null}
+          <section aria-labelledby="docs-title">
+            <h2 id="docs-title">Documents</h2>
+            <ul className="doc-links"><li><a href={academy.catalogUrl} target="_blank" rel="noopener noreferrer">Official program catalog (PDF)</a></li></ul>
+          </section>
         </aside>
       </div>
     </main>

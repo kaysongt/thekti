@@ -65,9 +65,8 @@ export default async function BasicTrackPage({ params }: Props) {
             <h2 id="docs-title">Documents</h2>
             <ul className="doc-links">
               {track.brochureUrl ? <li><a href={track.brochureUrl} target="_blank" rel="noopener noreferrer">Program brochure (PDF)</a></li> : null}
-              {track.catalogUrl ? <li><a href={track.catalogUrl} target="_blank" rel="noopener noreferrer">Full course catalog (PDF)</a></li> : null}
+              <li><a href={track.catalogUrl} target="_blank" rel="noopener noreferrer">Official program catalog (PDF)</a></li>
             </ul>
-            {track.pdfFeeNote ? <p className="notice warn">{track.pdfFeeNote}</p> : null}
           </section>
         </aside>
       </div>

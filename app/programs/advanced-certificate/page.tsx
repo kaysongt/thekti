@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { formatRegistrationDeadline, getRegistrationDeadline, isRegistrationOpen } from "@/lib/registration";
 
+import { catalogSection } from "@/lib/programs";
 import { getModuleStatuses } from "@/lib/content";
 import Icon from "@/components/Icon";
 import { currentStudent } from "@/lib/auth";
@@ -341,7 +342,7 @@ export default async function AdvancedCertificatePage() {
         <div className="wide faq-layout">
           <div className="faq-heading">
             <h2>Program details</h2>
-            <p><a href="https://drive.google.com/file/d/1Yrnrv8giS8hsRffReOmCZNJFKVVcNYy4/view">Course catalog</a> · <a href="https://drive.google.com/file/d/1-cq9MM3iocHAR7mn3EoOm46kSLnmzDtZ/view">Brochure</a></p>
+            <p><a href={catalogSection("advanced")}>Official program catalog (PDF)</a> · <a href="https://drive.google.com/file/d/1-cq9MM3iocHAR7mn3EoOm46kSLnmzDtZ/view">Brochure</a></p>
           </div>
           <div className="faq">
             <details>

@@ -12,7 +12,7 @@ status: template
 
 ## [FROM BOOK] Lesson Title
 
-*Rest Mode — The End of Spiritual Hustle* · 1 hour
+*Prayer, Not Religion — Prayer Lifestyle* · 1 hour
 
 ---
 

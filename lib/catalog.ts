@@ -1,3 +1,4 @@
+import academyFocus from "../content/academy-focus.json";
 /**
  * The paid-program catalog in one shape: every Basic Certificate track and
  * every Specialized Academy with its exact name, one-time price, link, and
@@ -144,7 +145,7 @@ export const ACADEMIES_CATALOG: readonly Academy[] = ACADEMY_OFFERS.map((offer) 
   };
 });
 
-/** These academies appear in the combined catalog and have no online enrollment offer yet. */
+/** These academies appear in the KTI Programs Catalog and have no online enrollment offer yet. */
 const additionalAcademies: readonly { name: string; subject: AcademySubject }[] = [
   { name: "Biblical Exegesis Academy", subject: "Bible, history and doctrine" },
   { name: "Church Planting Academy", subject: "Ministry and leadership" },
@@ -159,7 +160,10 @@ const additionalAcademies: readonly { name: string; subject: AcademySubject }[] 
 export const ACADEMY_DIRECTORY = [
   ...ACADEMIES_CATALOG.map(({ name, subject, hours, href }) => ({ name, subject, hours, href })),
   ...additionalAcademies.map(({ name, subject }) => ({ name, subject, hours: academyHours(name), href: null })),
-].sort((a, b) => a.name.localeCompare(b.name));
+].map(academy => ({
+  ...academy,
+  focus: academyFocus[academy.name as keyof typeof academyFocus],
+})).sort((a, b) => a.name.localeCompare(b.name));
 
 export type PaidProgram = BasicTrack | Academy;
 

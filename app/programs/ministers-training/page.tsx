@@ -25,7 +25,7 @@ export default function MinistersTrainingPage() {
             <p className="deck">{program.learn}</p>
             <div className="action-row program-actions">
               <a className="btn gold" href="#module-outline">Browse the lessons</a>
-              <a className="btn ghost" href={COMBINED_CATALOG_PDF + "#page=3"}>Read the official catalog (PDF)</a>
+              <a className="btn ghost" href={COMBINED_CATALOG_PDF + "#page=13"}>Read the official catalog (PDF)</a>
             </div>
           </div>
           <Image className="program-hero-photo" src={program.image} alt={program.imageAlt} width={834} height={469} sizes="460px" />

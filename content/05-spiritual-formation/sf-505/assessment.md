@@ -8,7 +8,7 @@ status: template
 
 # SF 505 — Course Assessment
 
-*Authorized: The Dynamics of Exousia*
+*A Higher Order: Expressing Heaven’s Government on Earth*
 
 ---
 

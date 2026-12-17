@@ -1,8 +1,8 @@
 ---
 type: course
 code: SF 501
-title: Not Conformed
-subtitle: The Power of a Renewed Mind
+title: The Dynamics of Eternal Life
+subtitle: Experiencing and Expressing the God-Kind of Life
 module: Spiritual Formation
 hours: 4
 lessons: 4
@@ -10,9 +10,9 @@ status: template
 ---
 
 
-# SF 501 — Not Conformed
+# SF 501 — The Dynamics of Eternal Life
 
-### The Power of a Renewed Mind
+### Experiencing and Expressing the God-Kind of Life
 
 **Module V: Spiritual Formation** · 4 Hours · 4 Lessons
 
@@ -20,7 +20,7 @@ status: template
 
 ## Course Description
 
-Learn how renewing your mind through God's Word transforms your thinking, decisions, and daily life, breaking old patterns shaped by the world. This course examines the biblical process of mental and spiritual transformation, teaching students to identify unbiblical thought patterns and replace them with truth. Students discover practical tools for sustained renewal, including Scripture meditation and prayer, and understand why a renewed mind is essential to living a surrendered, Spirit-led life that reflects Christ rather than culture.
+Explore what it means to receive eternal life in Christ and how that life shapes our relationships, decisions and service.
 
 ## Course Learning Outcomes
 

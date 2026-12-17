@@ -1,3 +1,5 @@
+import { ACADEMY_DIRECTORY } from "../lib/catalog";
+import { getProgram } from "../lib/programs";
 /**
  * Smoke checks for the content pipeline and storage layer.
  * Run with: npm run check
@@ -105,12 +107,27 @@ async function main() {
   console.log("\ncurriculum");
   const curriculum = getCurriculum();
   check("five modules load", () => assert.equal(curriculum.modules.length, 5));
-  check("32 courses total", () =>
+  check("catalog course count matches the curriculum", () =>
     assert.equal(
       curriculum.modules.reduce((n, m) => n + m.courses.length, 0),
       curriculum.program.total_courses
     )
   );
+  check("KTI Programs Catalog totals and Spiritual Formation match the approved edition", () => {
+    const { modules, program } = curriculum;
+    assert.deepEqual([program.total_certificates, program.total_courses, program.total_textbooks, program.total_hours], [5, 30, 30, 164]);
+    assert.equal(modules.reduce((sum, item) => sum + item.hours, 0), program.total_hours);
+    assert.equal(getProgram("advanced").hoursLabel, "164 program hours");
+    const formation = modules[4];
+    assert.equal(formation.hours, 32);
+    assert.equal(formation.courses.length * formation.hours_per_course, formation.hours);
+    assert.deepEqual(formation.courses.map(x => x.title), [
+      "The Dynamics of Eternal Life", "Finding Truth", "The Identity Crisis", "Uiothesia",
+      "A Higher Order", "Life On Point", "Prayer, Not Religion", "God Mode",
+    ]);
+    assert.equal(new Set(ACADEMY_DIRECTORY.map(a => a.name)).size, 32);
+    for (const item of ACADEMY_DIRECTORY) assert.ok(item.focus?.trim(), item.name);
+  });
   check("all assessments use the confirmed 80% pass mark", () =>
     assert.equal(curriculum.grading.pass_mark, 80)
   );
@@ -892,17 +909,24 @@ async function main() {
     assert.ok(assessmentBank.every((question) => question.options.filter((option) => option.correct).length === 1))
   );
   const audio = getCourseAudio(course.slug);
-  check("all 32 courses have distinct matched book downloads", () => {
+  check("every supplied book has a distinct download and the new titles never use the retired books", () => {
     const courses = getCurriculum().modules.flatMap((item) => item.courses);
-    const urls = courses.map((item) => {
+    const awaitingFiles = ["sf-501", "sf-503", "sf-505"];
+    assert.deepEqual(courses.filter(x => !getCourseBook(x.slug)).map(x => x.slug), awaitingFiles);
+    assert.equal(getCourseBook("sf-509"), null);
+    assert.equal(getCourseBook("sf-510"), null);
+    assert.equal(getCourseBook("sf-504")?.title, "UIOTHESIA");
+    assert.equal(getCourseBook("sf-507")?.title, "PRAYER, NOT RELIGION");
+    assert.equal(getCourseBook("sf-508")?.title, "GOD MODE");
+    const urls = courses.filter(x => !awaitingFiles.includes(x.slug)).map((item) => {
       const book = getCourseBook(item.slug);
       assert.ok(book, item.slug);
       assert.ok(book.title.trim());
       assert.equal(new URL(book.downloadUrl).protocol, "https:");
       return book.downloadUrl;
     });
-    assert.equal(urls.length, 32);
-    assert.equal(new Set(urls).size, 32);
+    assert.equal(urls.length, 27);
+    assert.equal(new Set(urls).size, urls.length);
   });
   check("Life On Point exports its own source document as PDF", () => {
     assert.match(getCourseBook("sf-506")!.title, /LIFE ON POINT/);

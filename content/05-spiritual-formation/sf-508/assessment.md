@@ -8,7 +8,7 @@ status: template
 
 # SF 508 — Course Assessment
 
-*Prayer, Not Religion: Prayer Lifestyle*
+*God Mode: Supernatural Lifestyle*
 
 ---
 

@@ -12,7 +12,7 @@ status: template
 
 ## [FROM BOOK] Lesson Title
 
-*Not Conformed — The Power of a Renewed Mind* · 1 hour
+*The Dynamics of Eternal Life — Experiencing and Expressing the God-Kind of Life* · 1 hour
 
 ---
 

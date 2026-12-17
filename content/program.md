@@ -6,7 +6,7 @@ title: Advanced Certificate in Biblical Studies
 
 # Advanced Certificate in Biblical Studies
 
-**KingsWord Training Institute:** *172 Hours. Five Certificates. One Foundation.*
+**KingsWord Training Institute:** *Five certificates. 164 program hours. One integrated biblical foundation.*
 
 ## About the Institute
 
@@ -16,7 +16,7 @@ KingsWord Training Institute exists to raise a generation of believers who know 
 
 ## The Program
 
-The Advanced Certificate in Biblical Studies is a comprehensive, Bible-centered training program designed to equip believers with a solid understanding of Scripture, sound doctrine, biblical interpretation, and practical Christian living, offering a balanced theological and practical foundation for lifelong discipleship and Kingdom impact.
+The Advanced Certificate in Biblical Studies is a comprehensive, Bible-centered program in Scripture, Christian doctrine, biblical interpretation and practical Christian living. Five certificates, 30 course units and 30 textbooks develop theological clarity, biblical literacy, spiritual formation and confidence in Christian service.
 
 ## Founder & President
 
@@ -41,8 +41,8 @@ The Advanced Certificate in Biblical Studies is a comprehensive, Bible-centered 
 | II | Biblical Foundations | Unlocked Series | 6 | 36 |
 | III | Old Testament Survey | Exploring the Foundations of Redemption | 5 | 30 |
 | IV | New Testament Survey | The Fulfillment of God's Redemptive Plan | 5 | 30 |
-| V | Spiritual Formation | Essentials of Spiritual Growth | 10 | 40 |
-| | **Total** | | **32** | **172** |
+| V | Spiritual Formation | Essentials of Spiritual Growth | 8 | 32 |
+| | **Total** | | **30** | **164** |
 
 ## Program Outcomes
 

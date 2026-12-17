@@ -12,7 +12,7 @@ status: template
 
 ## [FROM BOOK] Lesson Title
 
-*Prayer, Not Religion — Prayer Lifestyle* · 1 hour
+*God Mode — Supernatural Lifestyle* · 1 hour
 
 ---
 

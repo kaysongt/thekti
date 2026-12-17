@@ -1,8 +1,8 @@
 ---
 type: course
 code: SF 503
-title: Uiothesia
-subtitle: The Adoption of Sons
+title: The Identity Crisis
+subtitle: Rediscovering The Foundation of Dominion
 module: Spiritual Formation
 hours: 4
 lessons: 4
@@ -10,9 +10,9 @@ status: template
 ---
 
 
-# SF 503 — Uiothesia
+# SF 503 — The Identity Crisis
 
-### The Adoption of Sons
+### Rediscovering The Foundation of Dominion
 
 **Module V: Spiritual Formation** · 4 Hours · 4 Lessons
 
@@ -20,7 +20,7 @@ status: template
 
 ## Course Description
 
-Discover your identity as a mature son or daughter of God and learn to live confidently from your inheritance in Christ. This course explores the biblical concept of adoption, examining the rights, privileges, and responsibilities that come with being fully welcomed into God's family. Students move beyond an orphan mindset of fear and striving into a secure identity rooted in sonship, learning to walk in the confidence, authority, and intimacy that flow naturally from knowing who they are in Christ.
+Study how our identity in Christ shapes the way we understand and exercise God-given authority.
 
 ## Course Learning Outcomes
 

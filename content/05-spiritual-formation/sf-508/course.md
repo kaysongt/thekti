@@ -1,8 +1,8 @@
 ---
 type: course
 code: SF 508
-title: Prayer, Not Religion
-subtitle: Prayer Lifestyle
+title: God Mode
+subtitle: Supernatural Lifestyle
 module: Spiritual Formation
 hours: 4
 lessons: 4
@@ -10,9 +10,9 @@ status: template
 ---
 
 
-# SF 508 — Prayer, Not Religion
+# SF 508 — God Mode
 
-### Prayer Lifestyle
+### Supernatural Lifestyle
 
 **Module V: Spiritual Formation** · 4 Hours · 4 Lessons
 
@@ -20,7 +20,7 @@ status: template
 
 ## Course Description
 
-Develop a vibrant prayer life rooted in genuine relationship, intimacy, faith, and ongoing fellowship with God rather than religious routine or empty ritual. This course distinguishes authentic, Spirit-led prayer from performative religious activity, teaching students how to approach God with confidence, honesty, and expectancy. Students explore various biblical models and postures of prayer, including intercession, worship, and listening prayer, developing a sustainable, joy-filled communication with God that flows from relationship rather than obligation or fear.
+Learn to live from your heavenly identity through faith, wisdom, spiritual discernment, and the power of the Holy Spirit as a normal way of life. This capstone course integrates the module's core themes, renewed thinking, sonship, authority, and rest, into a consistent, sustainable supernatural lifestyle. Students learn to walk in the miraculous as an overflow of relationship with God rather than performance, finishing the program equipped to live and minister from continual dependence on the Spirit.
 
 ## Course Learning Outcomes
 

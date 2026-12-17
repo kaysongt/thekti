@@ -3,13 +3,13 @@ type: module
 numeral: V
 title: Certificate in Spiritual Formation
 series: Essentials of Spiritual Growth
-hours: 40
+hours: 32
 ---
 
 
 # Module V — Certificate in Spiritual Formation
 
-**Essentials of Spiritual Growth** · 40 Hours · 10 Courses
+**Essentials of Spiritual Growth** · 32 Program Hours · 8 Courses
 
 ## Module Overview
 
@@ -17,7 +17,7 @@ Move beyond biblical knowledge to personal transformation. This module develops 
 
 ## What Students Gain
 
-Move beyond information into transformation: a renewed mind, a secure identity, and a Spirit-empowered, supernatural lifestyle you can sustain for the long term.
+Move from biblical knowledge to a renewed mind, secure identity, spiritual maturity and a Spirit-empowered way of life.
 
 ## Module Learning Outcomes
 
@@ -32,33 +32,29 @@ Move beyond information into transformation: a renewed mind, a secure identity, 
 
 | Code | Course | Focus | Hrs | Lessons |
 |---|---|---|---|---|
-| SF 501 | [Not Conformed](sf-501/course.md) | The Power of a Renewed Mind | 4 | 4 |
+| SF 501 | [The Dynamics of Eternal Life](sf-501/course.md) | Experiencing and Expressing the God-Kind of Life | 4 | 4 |
 | SF 502 | [Finding Truth](sf-502/course.md) | Living from Reality as God Sees It | 4 | 4 |
-| SF 503 | [Uiothesia](sf-503/course.md) | The Adoption of Sons | 4 | 4 |
-| SF 504 | [Powered](sf-504/course.md) | The Dynamics of Dunamis | 4 | 4 |
-| SF 505 | [Authorized](sf-505/course.md) | The Dynamics of Exousia | 4 | 4 |
+| SF 503 | [The Identity Crisis](sf-503/course.md) | Rediscovering The Foundation of Dominion | 4 | 4 |
+| SF 504 | [Uiothesia](sf-504/course.md) | The Adoption of Sons | 4 | 4 |
+| SF 505 | [A Higher Order](sf-505/course.md) | Expressing Heaven’s Government on Earth | 4 | 4 |
 | SF 506 | [Life On Point](sf-506/course.md) | Purposeful Living | 4 | 4 |
-| SF 507 | [Rest Mode](sf-507/course.md) | The End of Spiritual Hustle | 4 | 4 |
-| SF 508 | [Prayer, Not Religion](sf-508/course.md) | Prayer Lifestyle | 4 | 4 |
-| SF 509 | [Built Differently](sf-509/course.md) | Faith Lifestyle | 4 | 4 |
-| SF 510 | [God Mode](sf-510/course.md) | Supernatural Lifestyle | 4 | 4 |
+| SF 507 | [Prayer, Not Religion](sf-507/course.md) | Prayer Lifestyle | 4 | 4 |
+| SF 508 | [God Mode](sf-508/course.md) | Supernatural Lifestyle | 4 | 4 |
 
 ## Required Textbooks
 
-- **SF 501** — [FROM BOOK] Textbook title, author, edition
-- **SF 502** — [FROM BOOK] Textbook title, author, edition
-- **SF 503** — [FROM BOOK] Textbook title, author, edition
-- **SF 504** — [FROM BOOK] Textbook title, author, edition
-- **SF 505** — [FROM BOOK] Textbook title, author, edition
-- **SF 506** — [FROM BOOK] Textbook title, author, edition
-- **SF 507** — [FROM BOOK] Textbook title, author, edition
-- **SF 508** — [FROM BOOK] Textbook title, author, edition
-- **SF 509** — [FROM BOOK] Textbook title, author, edition
-- **SF 510** — [FROM BOOK] Textbook title, author, edition
+- **SF 501** — The Dynamics of Eternal Life: Experiencing and Expressing the God-Kind of Life
+- **SF 502** — Finding Truth: Living from Reality as God Sees It
+- **SF 503** — The Identity Crisis: Rediscovering The Foundation of Dominion
+- **SF 504** — Uiothesia: The Adoption of Sons
+- **SF 505** — A Higher Order: Expressing Heaven’s Government on Earth
+- **SF 506** — Life On Point: Purposeful Living
+- **SF 507** — Prayer, Not Religion: Prayer Lifestyle
+- **SF 508** — God Mode: Supernatural Lifestyle
 
 ## Certificate Requirements
 
-- Complete all 10 courses (40 contact hours)
+- Complete all 8 courses (32 program hours)
 - Pass every lesson quiz and course assessment at 80% or above
 - Submit all required course assignments
 

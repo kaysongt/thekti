@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-type Item = { name: string; subject: string; hours: number; href: string | null };
+type Item = { name: string; focus: string; subject: string; hours: number; href: string | null };
 
-/** Scan academies by name or subject; typing filters both. */
+/** Scan academies by name, subject or study focus. */
 export default function AcademyFinder({ academies, subjects }: { academies: Item[]; subjects: readonly string[] }) {
   const [query, setQuery] = useState("");
   const [subject, setSubject] = useState<string>("All");
   const q = query.trim().toLowerCase();
   const visible = useMemo(
-    () => academies.filter((a) => (subject === "All" || a.subject === subject) && (!q || a.name.toLowerCase().includes(q) || a.subject.toLowerCase().includes(q))),
+    () => academies.filter((a) => (subject === "All" || a.subject === subject) && (!q || a.name.toLowerCase().includes(q) || a.subject.toLowerCase().includes(q) || a.focus.toLowerCase().includes(q))),
     [academies, subject, q],
   );
 
@@ -38,6 +38,7 @@ export default function AcademyFinder({ academies, subjects }: { academies: Item
               <>
                 <span className="academy-name">{a.name}</span>
                 <span className="academy-subject">{a.subject} · {a.hours} program hours</span>
+                <span>{a.focus}</span>
               </>
             );
             return (

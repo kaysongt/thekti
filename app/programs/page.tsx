@@ -55,7 +55,7 @@ export default async function ProgramsPage() {
       <header className="band page-band">
         <div className="wrap">
           <h1>Choose a program</h1>
-          <Link href="/catalog" className="btn ghost">Browse the combined catalog</Link>
+          <Link href="/catalog" className="btn ghost">Browse the KTI Programs Catalog</Link>
         </div>
       </header>
 

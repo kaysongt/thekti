@@ -12,7 +12,7 @@ status: template
 
 ## [FROM BOOK] Lesson Title
 
-*Authorized — The Dynamics of Exousia* · 1 hour
+*A Higher Order — Expressing Heaven’s Government on Earth* · 1 hour
 
 ---
 

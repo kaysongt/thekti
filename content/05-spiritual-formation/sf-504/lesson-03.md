@@ -12,7 +12,7 @@ status: template
 
 ## [FROM BOOK] Lesson Title
 
-*Powered — The Dynamics of Dunamis* · 1 hour
+*Uiothesia — The Adoption of Sons* · 1 hour
 
 ---
 

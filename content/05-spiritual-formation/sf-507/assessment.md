@@ -8,7 +8,7 @@ status: template
 
 # SF 507 — Course Assessment
 
-*Rest Mode: The End of Spiritual Hustle*
+*Prayer, Not Religion: Prayer Lifestyle*
 
 ---
 

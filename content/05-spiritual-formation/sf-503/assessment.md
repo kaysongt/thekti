@@ -8,7 +8,7 @@ status: template
 
 # SF 503 — Course Assessment
 
-*Uiothesia: The Adoption of Sons*
+*The Identity Crisis: Rediscovering The Foundation of Dominion*
 
 ---
 

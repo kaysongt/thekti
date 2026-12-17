@@ -1,8 +1,8 @@
 ---
 type: course
 code: SF 507
-title: Rest Mode
-subtitle: The End of Spiritual Hustle
+title: Prayer, Not Religion
+subtitle: Prayer Lifestyle
 module: Spiritual Formation
 hours: 4
 lessons: 4
@@ -10,9 +10,9 @@ status: template
 ---
 
 
-# SF 507 — Rest Mode
+# SF 507 — Prayer, Not Religion
 
-### The End of Spiritual Hustle
+### Prayer Lifestyle
 
 **Module V: Spiritual Formation** · 4 Hours · 4 Lessons
 
@@ -20,7 +20,7 @@ status: template
 
 ## Course Description
 
-Experience freedom from striving by learning to live from Christ's finished work and the grace of God rather than constant spiritual effort. This course addresses the exhaustion of performance-based faith, teaching students the biblical difference between resting in grace and working from grace. Students discover practical rhythms of Sabbath, trust, and surrender that replace anxious hustle with peace, learning to minister and serve from a place of restored identity and abundance rather than fear or self-effort.
+Develop a vibrant prayer life rooted in genuine relationship, intimacy, faith, and ongoing fellowship with God rather than religious routine or empty ritual. This course distinguishes authentic, Spirit-led prayer from performative religious activity, teaching students how to approach God with confidence, honesty, and expectancy. Students explore various biblical models and postures of prayer, including intercession, worship, and listening prayer, developing a sustainable, joy-filled communication with God that flows from relationship rather than obligation or fear.
 
 ## Course Learning Outcomes
 

@@ -1,8 +1,8 @@
 ---
 type: course
 code: SF 504
-title: Powered
-subtitle: The Dynamics of Dunamis
+title: Uiothesia
+subtitle: The Adoption of Sons
 module: Spiritual Formation
 hours: 4
 lessons: 4
@@ -10,9 +10,9 @@ status: template
 ---
 
 
-# SF 504 — Powered
+# SF 504 — Uiothesia
 
-### The Dynamics of Dunamis
+### The Adoption of Sons
 
 **Module V: Spiritual Formation** · 4 Hours · 4 Lessons
 
@@ -20,7 +20,7 @@ status: template
 
 ## Course Description
 
-Understand how the Holy Spirit empowers believers for holy living, effective ministry, and supernatural impact through the biblical concept of dunamis, God's miraculous power. This course examines the Spirit's enabling presence for signs, wonders, and everyday faithfulness, teaching students to move beyond information into Spirit-empowered action. Students learn to recognize and steward this power responsibly, growing in boldness and effectiveness as they minister to others and represent Christ's Kingdom with genuine supernatural authority and grace.
+Discover your identity as a mature son or daughter of God and learn to live confidently from your inheritance in Christ. This course explores the biblical concept of adoption, examining the rights, privileges, and responsibilities that come with being fully welcomed into God's family. Students move beyond an orphan mindset of fear and striving into a secure identity rooted in sonship, learning to walk in the confidence, authority, and intimacy that flow naturally from knowing who they are in Christ.
 
 ## Course Learning Outcomes
 

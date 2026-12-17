@@ -8,7 +8,7 @@ status: template
 
 # SF 504 — Course Assessment
 
-*Powered: The Dynamics of Dunamis*
+*Uiothesia: The Adoption of Sons*
 
 ---
 

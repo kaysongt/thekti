@@ -2,8 +2,8 @@
   "program": {
     "institute": "KingsWord Training Institute",
     "title": "Advanced Certificate in Biblical Studies",
-    "tagline": "172 Hours. Five Certificates. One Foundation.",
-    "summary": "The Advanced Certificate in Biblical Studies is a comprehensive, Bible-centered training program designed to equip believers with a solid understanding of Scripture, sound doctrine, biblical interpretation, and practical Christian living, offering a balanced theological and practical foundation for lifelong discipleship and Kingdom impact.",
+    "tagline": "Five certificates. 164 program hours. One integrated biblical foundation.",
+    "summary": "The Advanced Certificate in Biblical Studies is a comprehensive, Bible-centered program in Scripture, Christian doctrine, biblical interpretation and practical Christian living. Five certificates, 30 course units and 30 textbooks develop theological clarity, biblical literacy, spiritual formation and confidence in Christian service.",
     "about": "KingsWord Training Institute exists to raise a generation of believers who know God's Word, walk in the Spirit, and communicate the Gospel with confidence. The Institute delivers rich, professionally produced theological training that fits into the rhythm of everyday life, whether at home, at work, or on the go, moving students beyond information into lasting transformation and effective ministry.",
     "motto": "Equipping Believers. Establishing Truth. Raising a people of the Word & Spirit.",
     "founder": {
@@ -25,10 +25,10 @@
       "duration": "4:55",
       "poster": "/assets/kti-course-welcome-2026-poster.jpg"
     },
-    "total_hours": 172,
+    "total_hours": 164,
     "total_certificates": 5,
-    "total_courses": 32,
-    "total_textbooks": 32,
+    "total_courses": 30,
+    "total_textbooks": 30,
     "audience": [
       "Pastors",
       "Ministry Leaders",
@@ -442,19 +442,19 @@
       "short_title": "Spiritual Formation",
       "release_date": "2027-06-01",
       "series": "Essentials of Spiritual Growth",
-      "hours": 40,
+      "hours": 32,
       "overview": "Move beyond biblical knowledge to personal transformation. This module develops Christlike character, spiritual maturity, Kingdom identity, and a supernatural lifestyle by equipping students to think biblically, walk in the Spirit, live from their new creation identity, and fulfill God's purpose with wisdom, power, and unwavering faith.",
-      "catalog_blurb": "Move beyond information into transformation: a renewed mind, a secure identity, and a Spirit-empowered, supernatural lifestyle you can sustain for the long term.",
+      "catalog_blurb": "Move from biblical knowledge to a renewed mind, secure identity, spiritual maturity and a Spirit-empowered way of life.",
       "hours_per_course": 4,
       "lessons_per_course": 4,
       "courses": [
         {
           "code": "SF 501",
           "slug": "sf-501",
-          "title": "Not Conformed",
-          "subtitle": "The Power of a Renewed Mind",
+          "title": "The Dynamics of Eternal Life",
+          "subtitle": "Experiencing and Expressing the God-Kind of Life",
           "series_line": "",
-          "description": "Learn how renewing your mind through God's Word transforms your thinking, decisions, and daily life, breaking old patterns shaped by the world. This course examines the biblical process of mental and spiritual transformation, teaching students to identify unbiblical thought patterns and replace them with truth. Students discover practical tools for sustained renewal, including Scripture meditation and prayer, and understand why a renewed mind is essential to living a surrendered, Spirit-led life that reflects Christ rather than culture."
+          "description": "Explore what it means to receive eternal life in Christ and how that life shapes our relationships, decisions and service."
         },
         {
           "code": "SF 502",
@@ -467,26 +467,26 @@
         {
           "code": "SF 503",
           "slug": "sf-503",
+          "title": "The Identity Crisis",
+          "subtitle": "Rediscovering The Foundation of Dominion",
+          "series_line": "",
+          "description": "Study how our identity in Christ shapes the way we understand and exercise God-given authority."
+        },
+        {
+          "code": "SF 504",
+          "slug": "sf-504",
           "title": "Uiothesia",
           "subtitle": "The Adoption of Sons",
           "series_line": "",
           "description": "Discover your identity as a mature son or daughter of God and learn to live confidently from your inheritance in Christ. This course explores the biblical concept of adoption, examining the rights, privileges, and responsibilities that come with being fully welcomed into God's family. Students move beyond an orphan mindset of fear and striving into a secure identity rooted in sonship, learning to walk in the confidence, authority, and intimacy that flow naturally from knowing who they are in Christ."
         },
         {
-          "code": "SF 504",
-          "slug": "sf-504",
-          "title": "Powered",
-          "subtitle": "The Dynamics of Dunamis",
-          "series_line": "",
-          "description": "Understand how the Holy Spirit empowers believers for holy living, effective ministry, and supernatural impact through the biblical concept of dunamis, God's miraculous power. This course examines the Spirit's enabling presence for signs, wonders, and everyday faithfulness, teaching students to move beyond information into Spirit-empowered action. Students learn to recognize and steward this power responsibly, growing in boldness and effectiveness as they minister to others and represent Christ's Kingdom with genuine supernatural authority and grace."
-        },
-        {
           "code": "SF 505",
           "slug": "sf-505",
-          "title": "Authorized",
-          "subtitle": "The Dynamics of Exousia",
+          "title": "A Higher Order",
+          "subtitle": "Expressing Heaven’s Government on Earth",
           "series_line": "",
-          "description": "Learn how to exercise the spiritual authority Christ has given every believer with humility, wisdom, and confidence through the biblical concept of exousia, delegated authority. This course examines the believer's position in Christ and the practical implications of that authority over sin, sickness, and spiritual opposition. Students explore how authority differs from power and why both matter for effective ministry, growing in the confidence to walk out their calling boldly while remaining rooted in humility."
+          "description": "Consider how God’s rule shapes the way we lead, serve others and take responsibility in daily life."
         },
         {
           "code": "SF 506",
@@ -499,30 +499,14 @@
         {
           "code": "SF 507",
           "slug": "sf-507",
-          "title": "Rest Mode",
-          "subtitle": "The End of Spiritual Hustle",
-          "series_line": "",
-          "description": "Experience freedom from striving by learning to live from Christ's finished work and the grace of God rather than constant spiritual effort. This course addresses the exhaustion of performance-based faith, teaching students the biblical difference between resting in grace and working from grace. Students discover practical rhythms of Sabbath, trust, and surrender that replace anxious hustle with peace, learning to minister and serve from a place of restored identity and abundance rather than fear or self-effort."
-        },
-        {
-          "code": "SF 508",
-          "slug": "sf-508",
           "title": "Prayer, Not Religion",
           "subtitle": "Prayer Lifestyle",
           "series_line": "",
           "description": "Develop a vibrant prayer life rooted in genuine relationship, intimacy, faith, and ongoing fellowship with God rather than religious routine or empty ritual. This course distinguishes authentic, Spirit-led prayer from performative religious activity, teaching students how to approach God with confidence, honesty, and expectancy. Students explore various biblical models and postures of prayer, including intercession, worship, and listening prayer, developing a sustainable, joy-filled communication with God that flows from relationship rather than obligation or fear."
         },
         {
-          "code": "SF 509",
-          "slug": "sf-509",
-          "title": "Built Differently",
-          "subtitle": "Faith Lifestyle",
-          "series_line": "",
-          "description": "Understand the basic principles of the God-kind of faith and how it operates differently from natural, human reasoning. This course examines faith as a spiritual force, exploring how believers can develop and exercise faith the way God does to overcome obstacles and walk in victory. Students grow in their identity as a new creation in Christ, learning practical steps to build unwavering faith that produces tangible results in every area of life, family, and ministry."
-        },
-        {
-          "code": "SF 510",
-          "slug": "sf-510",
+          "code": "SF 508",
+          "slug": "sf-508",
           "title": "God Mode",
           "subtitle": "Supernatural Lifestyle",
           "series_line": "Capstone Course",

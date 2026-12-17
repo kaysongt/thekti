@@ -1,8 +1,8 @@
 ---
 type: course
 code: SF 505
-title: Authorized
-subtitle: The Dynamics of Exousia
+title: A Higher Order
+subtitle: Expressing Heaven’s Government on Earth
 module: Spiritual Formation
 hours: 4
 lessons: 4
@@ -10,9 +10,9 @@ status: template
 ---
 
 
-# SF 505 — Authorized
+# SF 505 — A Higher Order
 
-### The Dynamics of Exousia
+### Expressing Heaven’s Government on Earth
 
 **Module V: Spiritual Formation** · 4 Hours · 4 Lessons
 
@@ -20,7 +20,7 @@ status: template
 
 ## Course Description
 
-Learn how to exercise the spiritual authority Christ has given every believer with humility, wisdom, and confidence through the biblical concept of exousia, delegated authority. This course examines the believer's position in Christ and the practical implications of that authority over sin, sickness, and spiritual opposition. Students explore how authority differs from power and why both matter for effective ministry, growing in the confidence to walk out their calling boldly while remaining rooted in humility.
+Consider how God’s rule shapes the way we lead, serve others and take responsibility in daily life.
 
 ## Course Learning Outcomes
 

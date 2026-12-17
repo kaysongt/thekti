@@ -1,3 +1,4 @@
+import curriculum from "../curriculum.json";
 import sourceCatalogs from "../content/program-catalogs.json";
 
 /**
@@ -11,7 +12,7 @@ import sourceCatalogs from "../content/program-catalogs.json";
 
 export const ACADEMY_PRICE = 150;
 
-export const COMBINED_CATALOG_PDF = "/catalog/kti-combined-catalog.pdf";
+export const COMBINED_CATALOG_PDF = "/catalog/kti-combined-catalog.pdf?v=20261216";
 
 export type ProgramAvailability = "open" | "intake" | "presale" | "coming-soon" | "outline";
 
@@ -113,7 +114,7 @@ export const PROGRAMS: readonly ProgramSummary[] = [
     image: "/assets/programs/advanced-2026.webp",
     imageAlt: "An instructor teaching from an open Bible to a class",
     availability: "intake",
-    hoursLabel: "172 program hours",
+    hoursLabel: `${curriculum.program.total_hours} program hours`,
     priceLabel: "US$250 per certificate · US$1,000 full program",
     audience: "Pastors, ministry leaders, Bible teachers, church workers, small group leaders, missionaries, and new believers.",
     learn: "Five certificates: Systematic Theology, Biblical Foundations, Old Testament Survey, New Testament Survey, and Spiritual Formation.",
@@ -175,7 +176,7 @@ export const BASIC_CERTIFICATES: readonly BasicCertificate[] = [
       { title: "Biblical Interpretation & Discernment", hours: 10 },
       { title: "Fivefold Foundations in the Old Testament", hours: 6 },
       { title: "The Offices & Their Gifts in the New Testament", hours: 8 },
-      { title: "Apostolic, Prophetic & Evangelistic Ministry Essentials", hours: 10 },
+      { title: "Apostolic, Prophetic & Evangelistic Essentials", hours: 10 },
       { title: "Spiritual Formation & Responsible Leadership", hours: 8 },
     ],
   },

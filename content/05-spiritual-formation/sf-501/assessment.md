@@ -8,7 +8,7 @@ status: template
 
 # SF 501 — Course Assessment
 
-*Not Conformed: The Power of a Renewed Mind*
+*The Dynamics of Eternal Life: Experiencing and Expressing the God-Kind of Life*
 
 ---
 

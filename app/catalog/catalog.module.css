@@ -15,6 +15,9 @@
 .academies { list-style: none; padding: 0; columns: 2; column-gap: 2rem; }
 .academies li { break-inside: avoid; display: flex; justify-content: space-between; gap: .75rem; padding: .45rem 0; border-bottom: 1px solid #d3d9da; }
 .academies li > :last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.focus { display: block; line-height: 1.5; font-size: .93rem; margin: .25rem 0 .5rem; }
+.fees > div { display: flex; justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; padding-block: .8rem; border-bottom: 1px solid #d3d9da; }
+.fees dd { margin: 0; font-variant-numeric: tabular-nums; }
 @media (max-width: 42rem) { .academies { columns: 1; } }
 @media print {
   :global(body):has(.page) > :not(.page) { display: none !important; }

@@ -12,7 +12,7 @@ status: template
 
 ## [FROM BOOK] Lesson Title
 
-*Uiothesia — The Adoption of Sons* · 1 hour
+*The Identity Crisis — Rediscovering The Foundation of Dominion* · 1 hour
 
 ---
 

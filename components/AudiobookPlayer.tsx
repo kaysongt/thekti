@@ -108,7 +108,7 @@ export default function AudiobookPlayer({ books }: { books: ListeningBook[] }) {
     <section className={styles.panel} ref={section} id="audio-library-title" aria-labelledby="audiobook-name">
       <div className={styles.kicker}>{all ? "Book " + (current.bookIndex + 1) + " of " + books.length : "Full audiobook"} · {book.tracks.length} recordings · {listeningTime(book.tracks.reduce((n, t) => n + (t.seconds ?? 0), 0))}</div>
       <h3 id="audiobook-name" aria-live="polite">{book.title}</h3>
-      <p className={styles.credit}>Written by Dr. Kay Ijisesan · Computer narration in English</p>
+      <p className={styles.credit}>Written by Dr. Kay Ijisesan · Narrated in English with three AI voices</p>
       {all && <>
         <label className={styles.label} htmlFor="kti-audio-book">Choose a book</label>
         <select className={styles.chapters} id="kti-audio-book" value={current.bookIndex}

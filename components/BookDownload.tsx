@@ -15,7 +15,7 @@ export default function BookDownload({ books }: { books: ListeningBook[] }) {
   const all = books.length > 1;
   const count = books.reduce((n, book) => n + book.tracks.length, 0);
   const seconds = books.reduce((n, book) => n + book.tracks.reduce((s, t) => s + (t.seconds ?? 0), 0), 0);
-  const size = Math.ceil(seconds * 4000 / 1e6);
+  const size = Math.ceil(seconds * 8000 / 1e6);
   const name = all ? "KTI-Module-2-Biblical-Foundations" : books[0].slug.toUpperCase() + "-" + books[0].title.replace(/\s+/g, "-");
 
   useEffect(() => () => { pending.current?.abort(); }, []);

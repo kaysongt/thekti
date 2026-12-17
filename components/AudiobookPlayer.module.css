@@ -38,3 +38,22 @@
   .controls a { margin: 5px 0 0; flex-basis: 100%; }
   .controls button { font-size: 14px; padding-inline: 9px; }
 }
+
+.panel audio[hidden] { display: none; }
+.panel { min-width: 0; width: 100%; box-sizing: border-box; }
+.directory, .offline { border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 14px; }
+.directory summary { cursor: pointer; font-size: 16px; font-weight: 650; padding: 7px 0; }
+.directory ol { margin: 6px 0; list-style: none; padding: 0; }
+.directory li { margin: 0; }
+.directory li button { display: flex; text-align: left; justify-content: space-between; gap: 10px; width: 100%; border: 0; line-height: 1.4; font-weight: 400; font-size: 15px; align-items: baseline; }
+.directory li button[aria-current] { background: var(--gold-wash); font-weight: 700; box-shadow: inset 3px 0 var(--gold-line); }
+.directory button span:last-child { font-size: 14px; font-variant-numeric: tabular-nums; }
+.download { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; }
+.download progress { max-width: 100%; }
+.download button, .download a { font-size: 15px; white-space: normal; text-align: center; }
+.download button { border-color: var(--gold-line); }
+.download [role="alert"] { width: 100%; color: var(--ink); }
+@media (max-width: 500px) {
+  .download button, .download a { width: 100%; padding-inline: 6px; }
+  .directory li button { padding-inline: 7px; }
+}

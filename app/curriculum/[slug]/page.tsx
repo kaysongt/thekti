@@ -46,6 +46,9 @@ export default async function ModulePage({ params }: Props) {
   ).length;
   const lessons = module.courses.length * module.lessons_per_course;
   const narrated = module.courses.filter(course => getCourseAudio(course.slug)?.edition).length;
+  const fullAudio = module.number === 2 && narrated === module.courses.length &&
+    (moduleAvailable || (staffPreview && statuses.every(s => s.complete)));
+  const audioPath = `/curriculum/${module.slug}/audiobook`;
   const [progress, assessments] = actor && canReadMaterials ? await Promise.all([
     db.getProgress(actor.id),
     Promise.all(module.courses.map((course) => db.getLatestAssessmentSubmission(actor.id, course.slug))),
@@ -99,6 +102,13 @@ export default async function ModulePage({ params }: Props) {
             {module.lessons_per_course} Topics per course &middot; {lessons} total
           </span>
         </div>
+        {fullAudio && (canReadMaterials || !actor) ? (
+          <div className="action-row" style={{ marginTop: 18 }}>
+            <Link className="btn primary" prefetch={false} href={audioPath}>
+              {actor ? "Listen to the full Module 2 audiobook" : "Sign in to hear the full Module 2 audiobook"}
+            </Link>
+          </div>
+        ) : null}
       </div>
 
       {staffPreview ? (
@@ -177,6 +187,9 @@ export default async function ModulePage({ params }: Props) {
         ) : (
           <p>Each book is matched to its course. Downloads open in Google Drive. If your browser previews a PDF, use its download button to save a copy.</p>
         )}
+        {fullAudio && canReadMaterials ? (
+          <p><Link className="btn primary" href={audioPath}>Play or download all six audiobooks</Link></p>
+        ) : null}
         {canReadMaterials ? module.courses.map((course) => {
           const audio = getCourseAudio(course.slug);
           return <details className="notice" key={course.slug}>

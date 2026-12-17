@@ -182,7 +182,12 @@ export default async function CoursePage({ params }: Props) {
         {lecture && <LecturePlayer key={course.slug + "-lecture"} slug={course.slug} title={course.title} {...lecture} />}
         <CourseBook slug={course.slug} />
         {audio?.edition ? (
-          <AudiobookPlayer key={course.slug} slug={course.slug} book={audio} />
+          <>
+            <AudiobookPlayer key={course.slug} books={[{ slug: course.slug, ...audio }]} />
+            {module.number === 2 && (
+              <p><Link href={`/curriculum/${module.slug}/audiobook`}>Open the full Module 2 audiobook · All six books</Link></p>
+            )}
+          </>
         ) : audio ? (
           <section className="audio-library" aria-labelledby="audio-library-title">
             <div>

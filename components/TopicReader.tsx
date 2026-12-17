@@ -17,6 +17,7 @@ type NavTarget = { href: string; title: string } | null;
 
 type Props = {
   html: string;
+  afterTeaching?: React.ReactNode;
   courseSlug: string;
   lessonId: string;
   passMark: number;
@@ -32,6 +33,7 @@ type Props = {
 
 export default function TopicReader({
   html,
+  afterTeaching,
   courseSlug,
   lessonId,
   passMark,
@@ -136,6 +138,7 @@ export default function TopicReader({
   return (
     <>
       <LessonBody html={sections.teaching} passMark={passMark} />
+      {afterTeaching}
       {preview ? <LessonBody html={sections.quiz} passMark={passMark} /> : <section className="timed-quiz" aria-label="Timed lesson assessment">
         <h2>Lesson assessment</h2>
         <p>Answer every question within <strong>5 minutes</strong>. Pass mark: <strong>{passMark}%</strong>. The timer keeps running if you leave or refresh. An expired or failed attempt has a one-hour wait before you can try again.</p>

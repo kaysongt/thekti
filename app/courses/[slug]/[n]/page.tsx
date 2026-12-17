@@ -74,6 +74,13 @@ export default async function TopicPage({ params }: Props) {
   const audio = getCourseAudio(course.slug);
   const firstChapter = /^preface/i.test(chapter) ? 0 : Number(chapter.match(/chapters?\s+(\d+)/i)?.[1] ?? 0);
   const listen = audio?.edition ? "?listen=" + firstChapter : "";
+  const isModuleTwo = module.number === 2;
+  const watchTopic = courseLectures[course.slug] ? (
+    <Link className="btn sm quiet" href={`/courses/${course.slug}?lecture=${index}#course-lecture`}>
+      <Icon name="play" /> Watch this topic
+    </Link>
+  ) : null;
+  const discussion = <a className="btn sm quiet" href="#discussion"><Icon name="message" /> Discussion</a>;
 
   return (
     <main className="shell" id="main-content" tabIndex={-1}>
@@ -94,9 +101,9 @@ export default async function TopicPage({ params }: Props) {
         </div>
         <div className="lesson-materials" aria-label="Lesson materials">
           {book ? <a className="btn sm quiet" href={book.viewUrl} target="_blank" rel="noopener noreferrer"><Icon name="book" /> Textbook</a> : null}
-          {courseLectures[course.slug] ? <Link className="btn sm quiet" href={`/courses/${course.slug}?lecture=${index}#course-lecture`}><Icon name="play" /> Watch this topic</Link> : null}
-          {audio ? <Link className="btn sm quiet" href={`/courses/${course.slug}${listen}#audio-library-title`}><Icon name="play" /> {audio.edition ? "Listen to this reading" : "Audiobook"}</Link> : null}
-          <a className="btn sm quiet" href="#discussion"><Icon name="message" /> Discussion</a>
+          {!isModuleTwo && watchTopic}
+          {audio ? <Link className="btn sm quiet" href={`/courses/${course.slug}${listen}#audio-library-title`}><Icon name="play" /> Audiobook</Link> : null}
+          {!isModuleTwo && discussion}
         </div>
         {!staffPreview && <p className="lesson-next">
           {done.has(row.id)
@@ -132,6 +139,12 @@ export default async function TopicPage({ params }: Props) {
       <TopicReader
         preview={staffPreview}
         html={lesson.html}
+        afterTeaching={isModuleTwo ? (
+          <div className="lesson-materials">
+            {watchTopic}
+            {discussion}
+          </div>
+        ) : null}
         courseSlug={course.slug}
         lessonId={lessonId(course.slug, index)}
         passMark={grading.pass_mark}

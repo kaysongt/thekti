@@ -150,12 +150,14 @@ export default async function ModulePage({ params }: Props) {
       {actor && canReadMaterials ? <p><Link className="btn" href={`/curriculum/${module.slug}/thesis`}>Module thesis status and instructions</Link></p> : null}
       <div className="stack">
         {statuses.map(({ course, available, complete }) => {
+          const lecture = (available || (staffPreview && complete)) ? courseLectures[course.slug] : undefined;
           const contents = (
             <>
               <span className="code">{course.code}</span>
               <span className="body">
                 <span className="t">{course.title}</span>
                 <span className="s">{course.subtitle}</span>
+                {lecture && <span className="s">Video lecture · {Math.floor(lecture.duration / 60)}:{String(Math.floor(lecture.duration % 60)).padStart(2, "0")}</span>}
               </span>
               <span className="meta">
                 <span className={`avail ${available ? "now" : "soon"}`}>
@@ -181,7 +183,7 @@ export default async function ModulePage({ params }: Props) {
         <div className="eyebrow">Your study library</div>
         <h2 id="module-materials-title">{lectures ? "Lectures, books and audiobooks" : "Books and audiobooks"}</h2>
         {lectures ? (
-          <p>Each course includes a video lecture with slides and captions, a transcript and a chapter-by-chapter audiobook.</p>
+          <p>Watch the in-depth lecture for each course or listen to the audio version. Each topic includes a practice exercise and a worked example. Follow along with captions, open the transcript or jump to the assigned audiobook chapter.</p>
         ) : narrated ? (
           <p>Each Unlocked textbook includes computer narration. Open a course below to listen by chapter, change speed or download an MP3.</p>
         ) : (
@@ -195,7 +197,7 @@ export default async function ModulePage({ params }: Props) {
           return <details className="notice" key={course.slug}>
             <summary><strong>{course.code} · {course.title}</strong></summary>
             {lectures > 0 && courseLectures[course.slug] ? (
-              <p><Link className="btn quiet" href={`/courses/${course.slug}#course-lecture`}>Watch lecture with slides</Link></p>
+              <p><Link className="btn quiet" href={`/courses/${course.slug}#course-lecture`}>Watch or listen to the lecture</Link></p>
             ) : null}
             <CourseBook slug={course.slug} />
             {audio?.edition ? <p><Link className="btn quiet" href={audio.folderUrl}>Listen to audiobook ({audio.tracks.length} tracks)</Link></p>

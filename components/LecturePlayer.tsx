@@ -5,16 +5,17 @@ import styles from "./LecturePlayer.module.css";
 
 type Cue = {
   at: number; title: string; ref: string; body: string; topic: number;
-  role: "recording" | "teaching" | "practice";
+  role: "recording" | "teaching" | "practice" | "example";
   reading?: string; chapter?: number; lesson?: string; prompt?: string;
 };
 type Mode = "video" | "audio";
 type Source = { mode: Mode; media: string; captions: string; cues: Cue[] };
-type Props = { slug: string; title: string; video: string; audio: string; duration: number };
+type Recording = string | readonly string[];
+type Props = { slug: string; title: string; video: Recording; audio: Recording; duration: number };
 
 const clock = (time: number) => Math.floor(time / 60) + ":" + String(Math.floor(time % 60)).padStart(2, "0");
 
-async function loadRecording(slug: string, file: string, mode: Mode, signal: AbortSignal) {
+async function loadRecording(slug: string, file: Recording, mode: Mode, signal: AbortSignal) {
   const access = await fetch("/api/course-audio/" + slug, { cache: "no-store", signal });
   if (access.status === 401 || access.status === 403) throw new Error("access");
   if (!access.ok) throw new Error("unavailable");
@@ -22,9 +23,22 @@ async function loadRecording(slug: string, file: string, mode: Mode, signal: Abo
   const key = await crypto.subtle.importKey(
     "raw", Uint8Array.from(atob(data.material), c => c.charCodeAt(0)), "AES-GCM", false, ["decrypt"]
   );
-  const response = await fetch("/audio/unlocked-v1/" + file, { signal });
-  if (!response.ok) throw new Error("recording");
-  const bytes = new Uint8Array(await response.arrayBuffer());
+  // Larger lectures are delivered in two parts. The full recording is
+  // authenticated as one message before making any media available.
+  const names = typeof file === "string" ? [file] : file;
+  const parts = await Promise.all(names.map(async name => {
+    const response = await fetch("/audio/unlocked-v1/" + name, { signal });
+    if (!response.ok) throw new Error("recording");
+    return new Uint8Array(await response.arrayBuffer());
+  }));
+  const bytes = parts.length === 1 ? parts[0] : new Uint8Array(parts.reduce((sum, part) => sum + part.byteLength, 0));
+  if (parts.length > 1) {
+    let offset = 0;
+    for (const part of parts) {
+      bytes.set(part, offset);
+      offset += part.byteLength;
+    }
+  }
   const clear = await crypto.subtle.decrypt(
     { name: "AES-GCM", iv: bytes.slice(0, 12) }, key, bytes.subarray(12)
   );
@@ -52,6 +66,7 @@ export default function LecturePlayer({ slug, title, video, audio, duration }: P
   const current = ready?.cues[active];
   const topic = current?.topic ?? 0;
   const practice = ready?.cues.find(c => c.topic === topic && c.role === "practice");
+  const example = ready?.cues.find(c => c.topic === topic && c.role === "example");
 
   useEffect(() => {
     const target = Number(new URLSearchParams(window.location.search).get("lecture"));
@@ -124,8 +139,8 @@ export default function LecturePlayer({ slug, title, video, audio, duration }: P
 
   return (
     <section className={styles.lecture} id="course-lecture" aria-labelledby="lecture-title">
-      <h3 id="lecture-title">Guided course lecture</h3>
-      <p>{clock(duration)} · Six topics with practice<br />Dr. Kay Ijisesan opens with a recorded message. AI voices narrate the teaching and exercises.</p>
+      <h3 id="lecture-title">In-depth course lecture</h3>
+      <p>{clock(duration)} · Six topics with guided practice and worked examples<br />Based on Dr. Kay Ijisesan’s course materials. The same AI voice narrates all six lectures.</p>
       <div className={styles.choices}>
         <button type="button" aria-pressed={mode === "video"} disabled={mode === "video" && !error}
           onClick={() => select("video")}>Watch with slides</button>
@@ -168,6 +183,7 @@ export default function LecturePlayer({ slug, title, video, audio, duration }: P
           <strong>Topic {topic} · {practice.ref}</strong>
           <p>{practice.prompt}</p>
           <button type="button" onClick={() => jump(practice.at)}>Play the exercise</button>
+          {example && <button type="button" onClick={() => jump(example.at)}>Hear a worked example</button>}
           <a href={`/courses/${slug}?listen=${current.chapter}#audio-library-title`}
              onClick={() => player.current?.pause()}>Listen to the reading · {current.reading}</a>
         </section>}
@@ -175,7 +191,7 @@ export default function LecturePlayer({ slug, title, video, audio, duration }: P
           <summary>Lecture transcript and Scripture references</summary>
           {ready.cues.map(cue => (
             <div key={cue.at}>
-              <button type="button" onClick={() => jump(cue.at)}>{clock(cue.at)} · {cue.role === "practice" ? "Practice · " : ""}{cue.ref}</button>
+              <button type="button" onClick={() => jump(cue.at)}>{clock(cue.at)} · {cue.role === "practice" ? "Practice · " : cue.role === "example" ? "Worked example · " : ""}{cue.title} · {cue.ref}</button>
               <p>{cue.body}</p>
             </div>
           ))}
